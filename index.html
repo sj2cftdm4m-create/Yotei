@@ -3,1195 +3,1180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>COYS - 目標管理＆ミッションダッシュボード</title>
+  <meta name="theme-color" content="#132257">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPUR">
+  <link id="dynamic-manifest" rel="manifest" href="">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23132257'/%3E%3Ccircle cx='90' cy='90' r='62' fill='none' stroke='%23D4AF37' stroke-width='5'/%3E%3Ctext x='90' y='105' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-weight='900' font-size='44' letter-spacing='4'%3ESPUR%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23132257'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-weight='900' font-size='16' letter-spacing='1'%3ESPUR%3C/text%3E%3C/svg%3E">
+  <title>SPUR - ミッション＆目標管理</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
           colors: {
             spurs: {
               navy: '#132257',
-              navyLight: '#1E3378',
-              navyDark: '#0B1437',
+              navyLight: '#1E347A',
               white: '#FFFFFF',
-              bg: '#F4F6F9',
-              green: '#00B06B',
-              greenDark: '#008E56',
+              ice: '#F4F6FA',
+              green: '#10B981',
+              greenDark: '#059669',
               gold: '#D4AF37',
-              sky: '#38BDF8',
+              goldLight: '#FDE68A'
             }
-          },
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
           }
         }
       }
-    }
+    };
   </script>
   <style>
+    * { -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: #F4F6F9;
+      background-color: #F4F6FA;
       color: #132257;
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    /* Custom scrollbar hide for horizontal tag list */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Animations */
-    @keyframes popIn {
-      0% { transform: scale(0.9); opacity: 0; }
-      70% { transform: scale(1.03); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop {
-      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
     }
-    .animate-slide-up {
-      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .animate-slide-up { animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    .bingo-cell {
+      aspect-ratio: 1 / 1;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    @keyframes toastIn {
-      0% { transform: translate(-50%, -20px); opacity: 0; }
-      100% { transform: translate(-50%, 0); opacity: 1; }
-    }
-    .animate-toast {
-      animation: toastIn 0.3s ease forwards;
-    }
-    /* Card Diagonal Accent */
-    .spurs-stripe {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255,255,255,0.04),
-        rgba(255,255,255,0.04) 10px,
-        transparent 10px,
-        transparent 20px
-      );
-    }
-    .bingo-completed {
-      background: linear-gradient(135deg, #00B06B 0%, #059669 100%);
-      color: white;
-      border-color: #008E56;
-    }
-    /* Safe area bottom padding for mobile */
-    .pb-safe {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-    }
+    .bingo-cell:active { transform: scale(0.95); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+<body class="min-h-screen flex flex-col bg-spurs-ice text-spurs-navy">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-spurs-navy text-white shadow-lg spurs-stripe">
-    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-full bg-white text-spurs-navy flex items-center justify-center font-black text-lg shadow-sm border-2 border-spurs-gold">
-          <i class="fa-solid fa-trophy text-sm"></i>
+  <header class="sticky top-0 z-30 bg-spurs-navy text-white shadow-lg border-b border-white/10">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white text-spurs-navy font-black text-xs tracking-wider flex items-center justify-center shadow shrink-0 border-2 border-spurs-gold">
+          <span id="brand-badge">SPUR</span>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-black text-base tracking-widest leading-tight">COYS</h1>
-            <span id="save-status-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">保存済み</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="brand-title" class="font-black text-base tracking-widest leading-tight">SPUR</h1>
+            <button type="button" onclick="openStorageModal()" id="save-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 active:scale-95 transition">
+              保存済 --:--
+            </button>
           </div>
-          <p id="current-date-display" class="text-[11px] text-sky-200 font-bold tracking-wide">読み込み中...</p>
+          <p id="date-display" class="text-[11px] text-sky-200 font-bold tracking-wide truncate">読み込み中...</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- Points Badge -->
-        <button onclick="switchTab('rewards')" class="flex items-center gap-1.5 bg-spurs-navyDark/80 border border-spurs-gold/60 rounded-full px-3 py-1.5 shadow-inner active:scale-95 transition">
-          <i class="fa-solid fa-coins text-spurs-gold text-sm"></i>
-          <span id="header-points" class="font-black text-sm text-white tabular-nums">0</span>
-          <span class="text-[10px] font-bold text-spurs-gold">PT</span>
-        </button>
-        <!-- Settings Button -->
-        <button onclick="openSettingsModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition active:scale-95" title="設定・バックアップ">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="bg-white/10 border border-spurs-gold/50 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+          <i class="fa-solid fa-coins text-spurs-gold text-xs"></i>
+          <span id="header-points" class="font-black text-sm text-spurs-goldLight tabular-nums">0</span>
+          <span class="text-[10px] font-bold text-white/80">PT</span>
+        </div>
+        <button type="button" onclick="openSettingsModal()" aria-label="設定" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition">
           <i class="fa-solid fa-gear text-sm"></i>
         </button>
       </div>
     </div>
+
+    <!-- Tag Filter Bar -->
+    <div class="bg-spurs-navyLight/90 border-t border-white/10">
+      <div id="tag-filter-bar" class="max-w-xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 w-full max-w-lg mx-auto px-3.5 pt-4 pb-safe">
-    
-    <!-- Dynamic Banner / Gauge Section -->
-    <section id="progress-section" class="mb-4"></section>
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 pt-4 pb-28 space-y-4">
+    <!-- Period Progress Banner (Daily / Weekly / Monthly) -->
+    <section id="period-banner" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80"></section>
 
-    <!-- Filter & View Bar (Hidden on Rewards tab) -->
-    <section id="filter-section" class="mb-3 hidden">
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <div id="tag-filter-list" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 flex-1"></div>
-        <div id="weekly-view-toggle" class="hidden shrink-0 bg-white rounded-lg p-0.5 shadow-sm border border-slate-200 flex">
-          <button onclick="setWeeklyView('list')" id="btn-view-list" class="px-2.5 py-1 rounded-md text-xs font-bold transition">
-            <i class="fa-solid fa-list"></i>
-          </button>
-          <button onclick="setWeeklyView('grid')" id="btn-view-grid" class="px-2.5 py-1 rounded-md text-xs font-bold transition">
-            <i class="fa-solid fa-table-cells"></i>
-          </button>
-        </div>
+    <!-- Weekly View Switcher -->
+    <div id="weekly-view-bar" class="hidden flex items-center justify-between">
+      <span class="text-xs font-extrabold text-slate-500 tracking-wide">ウィークリー表示形式</span>
+      <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+        <button type="button" id="btn-view-list" onclick="setWeeklyView('list')" class="px-3 py-1 rounded-lg text-xs font-bold bg-spurs-navy text-white transition">リスト</button>
+        <button type="button" id="btn-view-grid" onclick="setWeeklyView('grid')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-500 transition">ビンゴ</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Content Area (Missions or Rewards) -->
-    <section id="content-area" class="space-y-3"></section>
+    <!-- Missions Container -->
+    <section id="missions-container" class="space-y-3"></section>
 
+    <!-- Rewards Container -->
+    <section id="rewards-container" class="hidden space-y-4"></section>
   </main>
 
-  <!-- Floating Action Button (Add Mission or Reward) -->
-  <button id="fab-add" onclick="handleFabClick()" class="fixed bottom-20 right-4 z-30 w-14 h-14 rounded-full bg-spurs-navy text-white shadow-xl shadow-spurs-navy/30 border-2 border-white flex items-center justify-center text-xl active:scale-90 transition hover:bg-spurs-navyLight">
-    <i class="fa-solid fa-plus"></i>
+  <!-- Floating Add Button -->
+  <button type="button" id="fab-add" onclick="handleFabClick()" aria-label="追加" class="fixed right-5 bottom-24 z-30 w-14 h-14 rounded-2xl bg-spurs-navy text-white shadow-xl border-2 border-spurs-gold flex items-center justify-center hover:bg-spurs-navyLight active:scale-90 transition">
+    <i class="fa-solid fa-plus text-xl"></i>
   </button>
 
-  <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(19,34,87,0.06)]">
-    <div class="max-w-lg mx-auto grid grid-cols-5 h-16 px-1">
-      <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
-        <i class="fa-solid fa-bolt text-lg"></i>
-        <span class="text-[10px] font-bold">デイリー</span>
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_20px_rgba(19,34,87,0.08)]">
+    <div class="max-w-xl mx-auto grid grid-cols-5 px-1 py-1.5">
+      <button type="button" data-tab="daily" onclick="switchTab('daily')" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-spurs-navy bg-spurs-ice font-extrabold transition">
+        <i class="fa-solid fa-bolt text-sm mb-0.5"></i>
+        <span class="text-[10px]">デイリー</span>
       </button>
-      <button onclick="switchTab('weekly')" data-tab="weekly" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
-        <i class="fa-solid fa-calendar-week text-lg"></i>
-        <span class="text-[10px] font-bold">ウィークリー</span>
+      <button type="button" data-tab="weekly" onclick="switchTab('weekly')" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400 font-bold transition">
+        <i class="fa-solid fa-calendar-week text-sm mb-0.5"></i>
+        <span class="text-[10px]">ウィーク</span>
       </button>
-      <button onclick="switchTab('monthly')" data-tab="monthly" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
-        <i class="fa-solid fa-calendar-days text-lg"></i>
-        <span class="text-[10px] font-bold">マンスリー</span>
+      <button type="button" data-tab="monthly" onclick="switchTab('monthly')" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400 font-bold transition">
+        <i class="fa-solid fa-calendar-days text-sm mb-0.5"></i>
+        <span class="text-[10px]">マンスリ</span>
       </button>
-      <button onclick="switchTab('final')" data-tab="final" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
-        <i class="fa-solid fa-flag-checkered text-lg"></i>
-        <span class="text-[10px] font-bold">最終目標</span>
+      <button type="button" data-tab="goal" onclick="switchTab('goal')" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400 font-bold transition">
+        <i class="fa-solid fa-trophy text-sm mb-0.5"></i>
+        <span class="text-[10px]">最終目標</span>
       </button>
-      <button onclick="switchTab('rewards')" data-tab="rewards" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
-        <i class="fa-solid fa-gift text-lg"></i>
-        <span class="text-[10px] font-bold">ご褒美</span>
+      <button type="button" data-tab="rewards" onclick="switchTab('rewards')" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400 font-bold transition">
+        <i class="fa-solid fa-gift text-sm mb-0.5"></i>
+        <span class="text-[10px]">ご褒美</span>
       </button>
     </div>
   </nav>
 
-  <!-- Modal: Add / Edit Mission -->
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none px-4 py-2.5 rounded-2xl text-xs font-black text-white shadow-xl bg-spurs-navy border border-spurs-gold/60 whitespace-nowrap"></div>
+
+  <!-- Modal: Mission Add/Edit -->
   <div id="mission-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-slide-up shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="mission-modal-title" class="text-lg font-black text-spurs-navy">ミッションを追加</h2>
-        <button onclick="closeModal('mission-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+        <h2 id="mission-modal-title" class="text-lg font-black text-spurs-navy">ミッション追加</h2>
+        <button type="button" onclick="closeModal('mission-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      
-      <form id="mission-form" onsubmit="saveMission(event)" class="space-y-4">
+      <form id="mission-form" onsubmit="saveMission(event)" class="space-y-3.5">
         <input type="hidden" id="mission-id">
-        
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">種別</label>
-          <select id="mission-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-            <option value="daily">デイリーミッション</option>
-            <option value="weekly">ウィークリーミッション</option>
-            <option value="monthly">マンスリーミッション</option>
-            <option value="final">最終目標 (2027)</option>
-          </select>
+          <label class="block text-xs font-bold text-slate-600 mb-1">タイトル</label>
+          <input type="text" id="mission-title" required placeholder="例：ランニングする / 読書15分" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:border-spurs-navy">
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">ミッション名 <span class="text-rose-500">*</span></label>
-          <input type="text" id="mission-title" required placeholder="例: ジムに行く / ITパスポート過去問1年分" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">獲得ポイント (PT)</label>
-            <input type="number" id="mission-points" min="0" value="100" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">目標回数 (例: 1, 2, 5)</label>
-            <input type="number" id="mission-target" min="1" value="1" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">現在の達成回数</label>
-            <input type="number" id="mission-current" min="0" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">ステータス</label>
-            <select id="mission-status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-              <option value="todo">未着手</option>
-              <option value="doing">進行中</option>
-              <option value="done">完了</option>
+            <label class="block text-xs font-bold text-slate-600 mb-1">種別</label>
+            <select id="mission-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy">
+              <option value="daily">デイリー</option>
+              <option value="weekly">ウィークリー</option>
+              <option value="monthly">マンスリー</option>
+              <option value="goal">最終目標</option>
             </select>
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">カテゴリ / タグ（複数選択可）</label>
-          <div id="mission-tags-selector" class="flex flex-wrap gap-1.5 mb-2"></div>
-          <div class="flex gap-2">
-            <input type="text" id="new-tag-input" placeholder="新しいタグを追加 (例: 美容)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-            <button type="button" onclick="addNewTagFromModal()" class="px-3 py-2 bg-spurs-navy text-white rounded-xl text-xs font-bold hover:bg-spurs-navyLight">追加</button>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">報酬ポイント</label>
+            <input type="number" id="mission-points" min="0" step="10" value="100" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy">
           </div>
         </div>
-
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">目標回数 (カウンター)</label>
+            <input type="number" id="mission-target" min="1" value="1" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">現在の進捗</label>
+            <input type="number" id="mission-current" min="0" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">タグ（紐付け）</label>
+          <div id="mission-tag-picker" class="flex flex-wrap gap-1.5"></div>
+        </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">メモ（任意）</label>
-          <textarea id="mission-note" rows="2" placeholder="具体的なやり方や意識することなど..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-spurs-navy"></textarea>
+          <textarea id="mission-memo" rows="2" placeholder="具体的な行動基準など" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-spurs-navy"></textarea>
         </div>
-
-        <div class="flex gap-2 pt-2">
-          <button type="button" id="btn-delete-mission" onclick="deleteCurrentMission()" class="hidden px-4 py-3 bg-rose-50 text-rose-600 rounded-xl text-sm font-bold hover:bg-rose-100">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-          <button type="submit" class="flex-1 py-3 bg-spurs-navy text-white rounded-xl text-sm font-black shadow-lg shadow-spurs-navy/25 hover:bg-spurs-navyLight active:scale-[0.98] transition">
-            保存する
-          </button>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="btn-delete-mission" onclick="deleteCurrentMission()" class="hidden px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-black text-xs border border-rose-200">削除</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-spurs-navy text-white font-black text-sm hover:bg-spurs-navyLight active:scale-[0.99] transition">保存する</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Add / Edit Reward -->
+  <!-- Modal: Reward Add/Edit -->
   <div id="reward-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
-    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-slide-up shadow-2xl">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="reward-modal-title" class="text-lg font-black text-spurs-navy">ご褒美を追加</h2>
-        <button onclick="closeModal('reward-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+        <h2 id="reward-modal-title" class="text-lg font-black text-spurs-navy">ご褒美追加</h2>
+        <button type="button" onclick="closeModal('reward-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      
-      <form id="reward-form" onsubmit="saveReward(event)" class="space-y-4">
+      <form id="reward-form" onsubmit="saveReward(event)" class="space-y-3.5">
         <input type="hidden" id="reward-id">
-        
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">ご褒美名 <span class="text-rose-500">*</span></label>
-          <input type="text" id="reward-title" required placeholder="例: 好きなラーメンを食べる / ゲーム1時間" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-spurs-navy">
+          <label class="block text-xs font-bold text-slate-600 mb-1">ご褒美名</label>
+          <input type="text" id="reward-title" required placeholder="例：スタバ新作 / ゼンゼロ課金" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy">
         </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">必要ポイント (PT) <span class="text-rose-500">*</span></label>
-            <input type="number" id="reward-cost" min="1" value="300" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-spurs-navy focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">カテゴリ</label>
-            <input type="text" id="reward-category" placeholder="例: グルメ / 趣味" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-spurs-navy">
-          </div>
-        </div>
-
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">説明・メモ（任意）</label>
-          <textarea id="reward-desc" rows="2" placeholder="自分へのご褒美ルールなど" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-spurs-navy"></textarea>
+          <label class="block text-xs font-bold text-slate-600 mb-1">必要ポイント</label>
+          <input type="number" id="reward-cost" min="10" step="10" value="500" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-spurs-navy">
         </div>
-
-        <div class="flex gap-2 pt-2">
-          <button type="button" id="btn-delete-reward" onclick="deleteCurrentReward()" class="hidden px-4 py-3 bg-rose-50 text-rose-600 rounded-xl text-sm font-bold hover:bg-rose-100">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-          <button type="submit" class="flex-1 py-3 bg-spurs-navy text-white rounded-xl text-sm font-black shadow-lg shadow-spurs-navy/25 hover:bg-spurs-navyLight active:scale-[0.98] transition">
-            保存する
-          </button>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="btn-delete-reward" onclick="deleteCurrentReward()" class="hidden px-4 py-3 rounded-xl bg-rose-50 text-rose-600 font-black text-xs border border-rose-200">削除</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl bg-spurs-gold text-spurs-navy font-black text-sm active:scale-[0.99] transition">保存する</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Settings & Data Management -->
+  <!-- Modal: Settings & Backup -->
   <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-slide-up shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-black text-spurs-navy">設定・データ管理</h2>
-        <button onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center hover:bg-slate-200">
+        <h2 class="text-lg font-black text-spurs-navy">設定・バックアップ</h2>
+        <button type="button" onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
       <div class="space-y-4">
-        <!-- Period Caps Settings -->
+        <!-- Brand 4-letter -->
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2">
+          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider">アプリ表示（英字4文字）</h3>
+          <div class="flex gap-2">
+            <input type="text" id="setting-brand" maxlength="4" placeholder="SPUR" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-black uppercase text-spurs-navy">
+            <button type="button" onclick="saveBrandSetting()" class="px-4 py-2 bg-spurs-navy text-white rounded-xl text-xs font-bold">反映</button>
+          </div>
+        </div>
+
+        <!-- Point Caps -->
         <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
-          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider">期間別ポイント上限値 (目標活躍度)</h3>
+          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider">期間別ポイント上限</h3>
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-[10px] font-bold text-slate-500 mb-1">デイリー</label>
-              <input type="number" id="setting-daily-max" min="50" step="50" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-spurs-navy">
+              <input type="number" id="setting-cap-daily" min="50" step="50" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-spurs-navy">
             </div>
             <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-1">ウィークリー</label>
-              <input type="number" id="setting-weekly-max" min="50" step="50" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-spurs-navy">
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">ウィーク</label>
+              <input type="number" id="setting-cap-weekly" min="100" step="100" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-spurs-navy">
             </div>
             <div>
-              <label class="block text-[10px] font-bold text-slate-500 mb-1">マンスリー</label>
-              <input type="number" id="setting-monthly-max" min="50" step="100" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-spurs-navy">
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">マンスリ</label>
+              <input type="number" id="setting-cap-monthly" min="200" step="100" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-spurs-navy">
             </div>
           </div>
-          <button onclick="savePeriodCaps()" class="w-full py-2 bg-spurs-navy text-white rounded-xl text-xs font-bold hover:bg-spurs-navyLight">上限値を保存</button>
+          <button type="button" onclick="saveCapsSetting()" class="w-full py-2 bg-spurs-navy text-white rounded-xl text-xs font-bold">上限値を保存</button>
         </div>
 
         <!-- Tag Management -->
-        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
-          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider mb-2">タグ管理（追加・削除）</h3>
-          <div class="flex gap-2 mb-2.5">
-            <input type="text" id="settings-new-tag" placeholder="例: #筋トレ" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
-            <button onclick="addTagFromSettings()" class="px-3.5 py-2 bg-spurs-navy text-white rounded-xl text-xs font-bold">追加</button>
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider">タグ管理</h3>
+          <div class="flex gap-2">
+            <input type="text" id="new-tag-input" placeholder="例：#スパーズ" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-spurs-navy">
+            <button type="button" onclick="addTagFromSettings()" class="px-3.5 py-2 bg-spurs-green text-white rounded-xl text-xs font-bold">追加</button>
           </div>
-          <div id="settings-tag-list" class="flex flex-wrap gap-1.5"></div>
+          <div id="settings-tags-list" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Bulk Reset -->
-        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
-          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider mb-1">期間リセット（進捗を0に戻す）</h3>
-          <p class="text-[11px] text-slate-500 mb-3">※獲得済みの所持ポイントは維持されます。</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="resetPeriod('daily')" class="py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-spurs-navy hover:bg-slate-100 active:scale-95 transition">
-              デイリー
-            </button>
-            <button onclick="resetPeriod('weekly')" class="py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-spurs-navy hover:bg-slate-100 active:scale-95 transition">
-              ウィークリー
-            </button>
-            <button onclick="resetPeriod('monthly')" class="py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-spurs-navy hover:bg-slate-100 active:scale-95 transition">
-              マンスリー
-            </button>
-          </div>
-        </div>
-
-        <!-- Backup / Export / Import -->
-        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
-          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider mb-2">バックアップ (JSON)</h3>
+        <!-- Export / Import + Text Fallback -->
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2">
+          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider">バックアップ (JSON / コピペ)</h3>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="exportData()" class="py-2.5 bg-spurs-navy text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-spurs-navyLight">
+            <button type="button" onclick="exportJSON()" class="py-2.5 bg-spurs-navy text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-download"></i> エクスポート
             </button>
-            <label class="py-2.5 bg-white border border-slate-300 text-spurs-navy rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-100">
+            <label class="py-2.5 bg-white border border-slate-300 text-spurs-navy rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-upload"></i> インポート
-              <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+              <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
             </label>
           </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyBackupText()" class="py-2 bg-white border border-slate-200 text-spurs-navy rounded-xl text-[11px] font-bold">JSONをコピー</button>
+            <button type="button" onclick="togglePasteBox()" class="py-2 bg-white border border-slate-200 text-spurs-navy rounded-xl text-[11px] font-bold">JSONを貼り付け復元</button>
+          </div>
+          <div id="json-paste-box" class="hidden space-y-1.5 pt-1">
+            <textarea id="json-paste-area" rows="3" placeholder="ここにバックアップJSONを貼り付け" class="w-full bg-white border border-slate-300 rounded-xl p-2 text-[10px] font-mono text-spurs-navy"></textarea>
+            <button type="button" onclick="importFromPasteBox()" class="w-full py-2 bg-spurs-green text-white rounded-xl text-xs font-black">貼り付け内容で復元</button>
+          </div>
+        </div>
+
+        <!-- Danger Zone: Reset All to Default -->
+        <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200 space-y-2">
+          <h3 class="text-xs font-black text-rose-700 uppercase tracking-wider">初期化（全データ削除）</h3>
+          <p class="text-[11px] text-rose-600">全ミッション・ポイント・履歴を初期サンプル状態に戻します。</p>
+          <button type="button" onclick="resetAllToDefault()" class="w-full py-2.5 bg-rose-600 text-white rounded-xl text-xs font-black">初期状態にリセット</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Confirmation Dialog Modal (Instead of native confirm()) -->
-  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl animate-pop">
-      <h3 id="confirm-title" class="text-base font-black text-spurs-navy mb-2">確認</h3>
-      <p id="confirm-message" class="text-xs text-slate-600 mb-5 leading-relaxed"></p>
+  <!-- Modal: Storage Diagnostics -->
+  <div id="storage-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 animate-slide-up shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-black text-spurs-navy">保存ステータス</h2>
+        <button type="button" onclick="closeModal('storage-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="storage-diag-body" class="space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+      <h3 id="confirm-title" class="text-base font-black text-spurs-navy">確認</h3>
+      <p id="confirm-message" class="text-xs text-slate-600 leading-relaxed"></p>
       <div class="flex gap-2">
-        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-600 rounded-xl text-xs font-bold">キャンセル</button>
-        <button id="confirm-ok-btn" class="flex-1 py-2.5 bg-spurs-navy text-white rounded-xl text-xs font-bold">OK</button>
+        <button type="button" onclick="closeModal('confirm-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">キャンセル</button>
+        <button type="button" id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-spurs-navy text-white font-black text-xs">実行</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ==========================================
-    // State Management & Default Data
-    // ==========================================
-    const STORAGE_KEY_V2 = 'coys_mission_v2';
-    const STORAGE_KEY_V1 = 'coys_mission_2027_v1';
+    // =========================================================
+    // PWA Manifest & Service Worker (Safe protocol check)
+    // =========================================================
+    function setupPWA(brandCode = 'SPUR') {
+      try {
+        const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23132257'/><circle cx='256' cy='256' r='176' fill='none' stroke='%23D4AF37' stroke-width='14'/><text x='256' y='296' text-anchor='middle' fill='%23FFFFFF' font-family='Inter,sans-serif' font-weight='900' font-size='124' letter-spacing='10'>${brandCode}</text></svg>`;
+        const manifest = {
+          name: `${brandCode} Mission Dashboard`,
+          short_name: brandCode,
+          start_url: './',
+          display: 'standalone',
+          background_color: '#132257',
+          theme_color: '#132257',
+          icons: [
+            {
+              src: `data:image/svg+xml,${iconSvg}`,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.getElementById('dynamic-manifest');
+        if (link) link.setAttribute('href', url);
+      } catch (_) {}
 
-    const DEFAULT_TAGS = ['#理想', '#趣味', '#ボディメイク', '#経験', '#仕事', '#彼女', '#生活'];
-
-    let memoryFallbackStorage = null;
-    let lastSaveTimer = null;
-
-    function getDateKey(date = new Date()) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      const isHttp = location.protocol === 'https:' || location.protocol === 'http:';
+      if (isHttp && 'serviceWorker' in navigator) {
+        try {
+          const swCode = `
+            const CACHE = 'spur-pwa-v2';
+            self.addEventListener('install', e => { self.skipWaiting(); });
+            self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request).then(res => {
+                  const copy = res.clone();
+                  caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (_) {}
+      }
     }
 
-    function getWeekKey(date = new Date()) {
-      const copy = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-      const dayNum = copy.getUTCDay() || 7;
-      copy.setUTCDate(copy.getUTCDate() + 4 - dayNum);
-      const yearStart = new Date(Date.UTC(copy.getUTCFullYear(), 0, 1));
-      const weekNo = Math.ceil((((copy - yearStart) / 86400000) + 1) / 7);
-      return `${copy.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
-    }
+    // =========================================================
+    // Multi-Tier Persistence (localStorage + window.name + IndexedDB)
+    // =========================================================
+    const LS_PRIMARY = 'spur_state_v1';
+    const LS_BACKUP = 'spur_state_backup_v1';
+    const LEGACY_KEYS = ['spur_mission_pwa_v1', 'grit_mission_v3', 'coys_mission_v2', 'coys_mission_2027_v1'];
+    const WINDOW_NAME_PREFIX = 'SPUR_STATE_V1:';
+    const IDB_NAME = 'spur_db';
+    const IDB_STORE = 'state';
+    const DEFAULT_TAGS = ['#理想', '#趣味', '#ボディメイク', '#仕事', '#彼女', '#生活'];
 
-    function getMonthKey(date = new Date()) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      return `${y}-${m}`;
-    }
-
-    function formatJapaneseDate(date = new Date()) {
-      const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-      return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日（${weekdays[date.getDay()]}）`;
-    }
-
-    let state = {
-      version: 2,
-      points: 0,
-      caps: {
-        daily: 400,
-        weekly: 1200,
-        monthly: 3000
-      },
-      lastKeys: {
-        day: getDateKey(),
-        week: getWeekKey(),
-        month: getMonthKey()
-      },
-      dailyBonusClaimedDate: null,
-      tags: [...DEFAULT_TAGS],
-      missions: [],
-      rewards: [],
-      history: [] // { id, rewardTitle, cost, date }
+    let hydrated = false;
+    let lastSavedTime = null;
+    let memorySnapshot = null;
+    let storageHealth = {
+      ls: false,
+      windowName: false,
+      idb: false,
+      source: 'default',
+      lastError: null
     };
 
-    let currentTab = 'daily';
-    let activeTagFilter = 'ALL';
-    let weeklyViewMode = 'list'; // 'list' or 'grid'
-    let selectedModalTags = [];
-    let confirmCallback = null;
-
-    function setSaveStatus(label, isError = false) {
-      const badge = document.getElementById('save-status-badge');
-      if (!badge) return;
-      badge.textContent = label;
-      badge.className = isError
-        ? 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40'
-        : 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-    }
-
-    // Load data from localStorage (with v1 migration & memory fallback)
-    function loadState() {
-      try {
-        let raw = localStorage.getItem(STORAGE_KEY_V2);
-        if (!raw) {
-          raw = localStorage.getItem(STORAGE_KEY_V1);
-        }
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            version: 2,
-            points: Number(parsed.points) || 0,
-            caps: {
-              daily: Number(parsed.caps?.daily ?? parsed.dailyMax ?? 400) || 400,
-              weekly: Number(parsed.caps?.weekly ?? 1200) || 1200,
-              monthly: Number(parsed.caps?.monthly ?? 3000) || 3000
-            },
-            lastKeys: {
-              day: parsed.lastKeys?.day || getDateKey(),
-              week: parsed.lastKeys?.week || getWeekKey(),
-              month: parsed.lastKeys?.month || getMonthKey()
-            },
-            dailyBonusClaimedDate: parsed.dailyBonusClaimedDate || null,
-            tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : [...DEFAULT_TAGS],
-            missions: Array.isArray(parsed.missions) ? parsed.missions : [],
-            rewards: Array.isArray(parsed.rewards) ? parsed.rewards : [],
-            history: Array.isArray(parsed.history) ? parsed.history : []
-          };
-          saveState(true);
-        }
-      } catch (e) {
-        console.error('Failed to load state:', e);
-        if (memoryFallbackStorage) {
-          state = JSON.parse(memoryFallbackStorage);
-        }
-        setSaveStatus('メモリ保存', true);
-      }
-    }
-
-    function saveState(silent = false) {
-      const payload = JSON.stringify(state);
-      memoryFallbackStorage = payload;
-      try {
-        localStorage.setItem(STORAGE_KEY_V2, payload);
-        setSaveStatus('保存済み', false);
-        if (!silent) {
-          clearTimeout(lastSaveTimer);
-          lastSaveTimer = setTimeout(() => setSaveStatus('保存済み', false), 1200);
-        }
-      } catch (e) {
-        console.error('Failed to save state:', e);
-        setSaveStatus('保存エラー', true);
-        if (!silent) showToast('ストレージ保存に失敗しました（バックアップ推奨）', 'error');
-      }
-    }
-
-    function updateDateDisplay() {
-      const el = document.getElementById('current-date-display');
-      if (el) el.textContent = formatJapaneseDate(new Date());
-    }
-
-    function checkAndHandleRollover(notify = false) {
-      const now = new Date();
-      const dayKey = getDateKey(now);
-      const weekKey = getWeekKey(now);
-      const monthKey = getMonthKey(now);
-
-      const last = state.lastKeys || { day: dayKey, week: weekKey, month: monthKey };
-      const resetTypes = [];
-
-      if (last.day !== dayKey) resetTypes.push('daily');
-      if (last.week !== weekKey) resetTypes.push('weekly');
-      if (last.month !== monthKey) resetTypes.push('monthly');
-
-      if (resetTypes.length > 0) {
-        state.missions.forEach(m => {
-          if (resetTypes.includes(m.type)) {
-            m.current = 0;
-            m.status = 'todo';
-          }
-        });
-        if (resetTypes.includes('daily')) {
-          state.dailyBonusClaimedDate = null;
-        }
-        state.lastKeys = { day: dayKey, week: weekKey, month: monthKey };
-        saveState(true);
-        if (notify) {
-          const labels = resetTypes.map(t => t === 'daily' ? 'デイリー' : t === 'weekly' ? 'ウィークリー' : 'マンスリー');
-          showToast(`日付変更を検知：${labels.join('・')}を自動リセットしました`, 'info');
-        }
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Failed to save state:', e);
-        showToast('保存に失敗しました', 'error');
-      }
-    }
-
-    // Generate unique ID
     function uid() {
-      return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+      return 'id_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
     }
 
-    // Escape HTML to prevent XSS
     function esc(str) {
-      if (!str) return '';
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // ==========================================
-    // UI Helpers (Toast & Confirm Modal)
-    // ==========================================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const bg = type === 'success' ? 'bg-spurs-green text-white' :
-                 type === 'points' ? 'bg-spurs-navy text-white border border-spurs-gold' :
-                 type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white';
-      const icon = type === 'success' ? 'fa-circle-check' :
-                   type === 'points' ? 'fa-coins text-spurs-gold' :
-                   type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
-      
-      el.className = `${bg} px-4 py-2.5 rounded-2xl shadow-xl flex items-center justify-center gap-2 text-xs font-bold animate-toast`;
-      el.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${esc(message)}</span>`;
-      container.appendChild(el);
-
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translate(-50%, -10px)';
-        el.style.transition = 'all 0.25s ease';
-        setTimeout(() => el.remove(), 250);
-      }, 2400);
+    function sanitize4Letters(v) {
+      const cleaned = String(v || 'SPUR').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 4);
+      return cleaned.padEnd(4, 'R').slice(0, 4);
     }
 
-    function showConfirm(title, message, onOk) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      confirmCallback = onOk;
-      document.getElementById('confirm-modal').classList.remove('hidden');
+    function getDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function closeConfirmModal() {
-      document.getElementById('confirm-modal').classList.add('hidden');
-      confirmCallback = null;
+    function getMondayWeekKey(d = new Date()) {
+      const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const diff = (dt.getDay() + 6) % 7;
+      dt.setDate(dt.getDate() - diff);
+      return `W-${getDateKey(dt)}`;
     }
 
-    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-      if (confirmCallback) confirmCallback();
-      closeConfirmModal();
-    });
+    function getMonthKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatJPDate(d = new Date()) {
+      const w = ['日', '月', '火', '水', '木', '金', '土'];
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${w[d.getDay()]}）`;
+    }
+
+    function formatHHMM(d = new Date()) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function createInitialMissions() {
+      return [
+        { id: uid(), type: 'daily', title: '水を2L飲む', points: 100, target: 1, current: 0, tags: ['#ボディメイク'], memo: '' },
+        { id: uid(), type: 'weekly', title: 'ジムまたはランニング', points: 300, target: 2, current: 0, tags: ['#ボディメイク'], memo: '週2回ペース' },
+        { id: uid(), type: 'monthly', title: '本を1冊読み切る', points: 800, target: 1, current: 0, tags: ['#仕事'], memo: '' },
+        { id: uid(), type: 'goal', title: '理想の自分に近づく', points: 0, target: 100, current: 0, tags: ['#理想'], memo: '日々のミッションを積み上げる' }
+      ];
+    }
+
+    function createInitialRewards() {
+      return [
+        { id: uid(), title: 'カフェで好きなドリンク', cost: 300 },
+        { id: uid(), title: 'ゲーム・趣味の時間', cost: 800 }
+      ];
+    }
+
+    function createDefaultState() {
+      return {
+        brand: 'SPUR',
+        rev: 0,
+        updatedAt: 0,
+        points: 0,
+        caps: { daily: 400, weekly: 1200, monthly: 3000 },
+        lastKeys: { day: getDateKey(), week: getMondayWeekKey(), month: getMonthKey() },
+        tags: [...DEFAULT_TAGS],
+        missions: createInitialMissions(),
+        rewards: createInitialRewards(),
+        history: []
+      };
+    }
+
+    function normalizeState(raw) {
+      const p = raw && typeof raw === 'object' ? raw : {};
+      return {
+        brand: sanitize4Letters(p.brand || p.brandCode || 'SPUR'),
+        rev: Number(p.rev) || 0,
+        updatedAt: Number(p.updatedAt) || 0,
+        points: Number(p.points) || 0,
+        caps: {
+          daily: Number(p.caps?.daily) || 400,
+          weekly: Number(p.caps?.weekly) || 1200,
+          monthly: Number(p.caps?.monthly) || 3000
+        },
+        lastKeys: {
+          day: p.lastKeys?.day || getDateKey(),
+          week: p.lastKeys?.week || getMondayWeekKey(),
+          month: p.lastKeys?.month || getMonthKey()
+        },
+        tags: Array.isArray(p.tags) && p.tags.length ? p.tags : [...DEFAULT_TAGS],
+        missions: Array.isArray(p.missions) ? p.missions : [],
+        rewards: Array.isArray(p.rewards) ? p.rewards : [],
+        history: Array.isArray(p.history) ? p.history : []
+      };
+    }
+
+    function parseCandidate(rawStr, sourceLabel) {
+      if (!rawStr || typeof rawStr !== 'string') return null;
+      let str = rawStr;
+      if (sourceLabel === 'window.name') {
+        const idx = str.indexOf(WINDOW_NAME_PREFIX);
+        if (idx === -1) return null;
+        str = str.slice(idx + WINDOW_NAME_PREFIX.length);
+      }
+      try {
+        const parsed = JSON.parse(str);
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.missions)) return null;
+        return { state: normalizeState(parsed), source: sourceLabel };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function pickNewestCandidate(candidates) {
+      const valid = candidates.filter(Boolean);
+      if (valid.length === 0) return null;
+      valid.sort((a, b) => {
+        if (b.state.rev !== a.state.rev) return b.state.rev - a.state.rev;
+        return b.state.updatedAt - a.state.updatedAt;
+      });
+      return valid[0];
+    }
+
+    function readLocalStorageCandidates() {
+      const out = [];
+      try {
+        const keys = [LS_PRIMARY, LS_BACKUP, ...LEGACY_KEYS];
+        for (const k of keys) {
+          const val = localStorage.getItem(k);
+          if (val) {
+            const c = parseCandidate(val, `localStorage:${k}`);
+            if (c) out.push(c);
+          }
+        }
+        storageHealth.ls = true;
+      } catch (e) {
+        storageHealth.ls = false;
+        storageHealth.lastError = e?.message || 'localStorage read failed';
+      }
+      return out;
+    }
+
+    function readWindowNameCandidate() {
+      try {
+        const c = parseCandidate(window.name, 'window.name');
+        storageHealth.windowName = true;
+        return c;
+      } catch (_) {
+        storageHealth.windowName = false;
+        return null;
+      }
+    }
+
+    function writeWindowNameSync(serialized) {
+      try {
+        const encoded = WINDOW_NAME_PREFIX + serialized;
+        if (encoded.length < 1800000) {
+          window.name = encoded;
+          storageHealth.windowName = true;
+          return true;
+        }
+      } catch (_) {
+        storageHealth.windowName = false;
+      }
+      return false;
+    }
+
+    function writeLocalStorageSync(serialized) {
+      try {
+        localStorage.setItem(LS_PRIMARY, serialized);
+        localStorage.setItem(LS_BACKUP, serialized);
+        storageHealth.ls = true;
+        storageHealth.lastError = null;
+        return true;
+      } catch (e) {
+        storageHealth.ls = false;
+        storageHealth.lastError = e?.message || 'localStorage write failed';
+        return false;
+      }
+    }
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+            req.result.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function readIDBCandidate() {
+      try {
+        const db = await openIDB();
+        const val = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get('current');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        storageHealth.idb = true;
+        return parseCandidate(val, 'IndexedDB');
+      } catch (_) {
+        storageHealth.idb = false;
+        return null;
+      }
+    }
+
+    async function writeIDBMirror(serialized) {
+      try {
+        const db = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(serialized, 'current');
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        storageHealth.idb = true;
+        return true;
+      } catch (_) {
+        storageHealth.idb = false;
+        return false;
+      }
+    }
+
+    // Synchronous boot hydration before any render or default seed
+    let state = createDefaultState();
+    let currentTab = 'daily';
+    let activeTag = 'ALL';
+    let weeklyView = 'list';
+    let modalTags = [];
+    let confirmAction = null;
+
+    (function hydrateSync() {
+      const candidates = [
+        ...readLocalStorageCandidates(),
+        readWindowNameCandidate()
+      ];
+      const best = pickNewestCandidate(candidates);
+      if (best) {
+        state = best.state;
+        storageHealth.source = best.source;
+        lastSavedTime = state.updatedAt ? new Date(state.updatedAt) : new Date();
+      } else {
+        state = createDefaultState();
+        state.updatedAt = Date.now();
+        state.rev = 1;
+        storageHealth.source = 'default-seed';
+      }
+      hydrated = true;
+    })();
+
+    function updateSaveBadge(mode = 'saved') {
+      const el = document.getElementById('save-badge');
+      if (!el) return;
+      if (mode === 'error') {
+        el.textContent = '要確認';
+        el.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/50 active:scale-95 transition';
+      } else {
+        const t = lastSavedTime ? formatHHMM(lastSavedTime) : formatHHMM();
+        el.textContent = `保存済 ${t}`;
+        el.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 active:scale-95 transition';
+      }
+    }
+
+    function flushSync(bumpRev = false) {
+      if (!hydrated) return false;
+      if (bumpRev) {
+        state.rev = (Number(state.rev) || 0) + 1;
+        state.updatedAt = Date.now();
+      } else if (!state.updatedAt) {
+        state.updatedAt = Date.now();
+      }
+      const serialized = JSON.stringify(state);
+      memorySnapshot = serialized;
+
+      const lsOk = writeLocalStorageSync(serialized);
+      const wnOk = writeWindowNameSync(serialized);
+      writeIDBMirror(serialized).catch(() => {});
+
+      if (lsOk || wnOk) {
+        lastSavedTime = new Date(state.updatedAt);
+        updateSaveBadge('saved');
+        return true;
+      }
+      updateSaveBadge('error');
+      return false;
+    }
+
+    function commitMutation() {
+      flushSync(true);
+    }
+
+    async function reconcileIDBOnBoot() {
+      const idbCand = await readIDBCandidate();
+      if (!idbCand) {
+        flushSync(false);
+        return;
+      }
+      const currentBest = pickNewestCandidate([
+        { state, source: storageHealth.source },
+        idbCand
+      ]);
+      if (currentBest && currentBest.source === 'IndexedDB' && (
+        currentBest.state.rev > state.rev ||
+        (currentBest.state.rev === state.rev && currentBest.state.updatedAt > state.updatedAt)
+      )) {
+        state = currentBest.state;
+        storageHealth.source = 'IndexedDB (reconciled)';
+        lastSavedTime = state.updatedAt ? new Date(state.updatedAt) : new Date();
+        flushSync(false);
+        applyBrand();
+        render();
+      } else {
+        flushSync(false);
+      }
+    }
+
+    // =========================================================
+    // Date & Auto Rollover
+    // =========================================================
+    function updateDateText() {
+      const el = document.getElementById('date-display');
+      if (el) el.textContent = formatJPDate(new Date());
+    }
+
+    function checkRollover(showNotify = false) {
+      if (!hydrated) return;
+      const now = new Date();
+      const dKey = getDateKey(now);
+      const wKey = getMondayWeekKey(now);
+      const mKey = getMonthKey(now);
+      const changed = [];
+
+      if (state.lastKeys.day !== dKey) changed.push('daily');
+      if (state.lastKeys.week !== wKey) changed.push('weekly');
+      if (state.lastKeys.month !== mKey) changed.push('monthly');
+
+      if (changed.length > 0) {
+        state.missions.forEach(m => {
+          if (changed.includes(m.type)) m.current = 0;
+        });
+        state.lastKeys = { day: dKey, week: wKey, month: mKey };
+        commitMutation();
+        if (showNotify) {
+          const labels = changed.map(t => t === 'daily' ? 'デイリー' : t === 'weekly' ? 'ウィークリー' : 'マンスリー');
+          showToast(`${labels.join('・')}を自動リセットしました`);
+        }
+      }
+    }
+
+    // =========================================================
+    // UI Rendering
+    // =========================================================
+    function applyBrand() {
+      document.getElementById('brand-badge').textContent = state.brand;
+      document.getElementById('brand-title').textContent = state.brand;
+      document.title = `${state.brand} - ミッション＆目標管理`;
+      setupPWA(state.brand);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
     }
 
-    // ==========================================
-    // Navigation & Rendering
-    // ==========================================
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmAction = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      const fn = confirmAction;
+      confirmAction = null;
+      closeModal('confirm-modal');
+      if (typeof fn === 'function') fn();
+    });
+
     function switchTab(tab) {
       currentTab = tab;
-      activeTagFilter = 'ALL';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-btn flex flex-col items-center py-1.5 rounded-xl text-spurs-navy bg-spurs-ice font-extrabold transition'
+          : 'nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400 font-bold transition';
+      });
       render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function setWeeklyView(mode) {
-      weeklyViewMode = mode;
+      weeklyView = mode;
+      document.getElementById('btn-view-list').className = mode === 'list'
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-spurs-navy text-white transition'
+        : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 transition';
+      document.getElementById('btn-view-grid').className = mode === 'grid'
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-spurs-navy text-white transition'
+        : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-500 transition';
       render();
     }
 
-    function render() {
-      // Header points
-      document.getElementById('header-points').textContent = state.points.toLocaleString();
-
-      // Update Nav Buttons
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === currentTab;
-        btn.classList.toggle('text-spurs-navy', isActive);
-        btn.classList.toggle('text-slate-400', !isActive);
-        btn.classList.toggle('scale-105', isActive);
-      });
-
-      const filterSection = document.getElementById('filter-section');
-      const weeklyToggle = document.getElementById('weekly-view-toggle');
-
-      if (currentTab === 'rewards') {
-        filterSection.classList.add('hidden');
-        renderRewardsView();
-      } else {
-        filterSection.classList.remove('hidden');
-        weeklyToggle.classList.toggle('hidden', currentTab !== 'weekly');
-        if (currentTab === 'weekly') {
-          document.getElementById('btn-view-list').className = `px-2.5 py-1 rounded-md text-xs font-bold transition ${weeklyViewMode === 'list' ? 'bg-spurs-navy text-white' : 'text-slate-400'}`;
-          document.getElementById('btn-view-grid').className = `px-2.5 py-1 rounded-md text-xs font-bold transition ${weeklyViewMode === 'grid' ? 'bg-spurs-navy text-white' : 'text-slate-400'}`;
-        }
-        renderTagFilters();
-        renderProgressBanner();
-        renderMissionsView();
-      }
-    }
-
-    function renderTagFilters() {
-      const container = document.getElementById('tag-filter-list');
-      const allTags = ['ALL', ...state.tags];
-      container.innerHTML = allTags.map(tag => {
-        const active = activeTagFilter === tag;
+    function renderTagBar() {
+      const bar = document.getElementById('tag-filter-bar');
+      const items = ['ALL', ...state.tags];
+      bar.innerHTML = items.map(tag => {
+        const active = activeTag === tag;
         const label = tag === 'ALL' ? 'すべて' : tag;
-        return `<button onclick="setTagFilter('${esc(tag)}')" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold transition border ${active ? 'bg-spurs-navy text-white border-spurs-navy shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${esc(label)}</button>`;
+        return `<button type="button" onclick="selectTagFilter('${esc(tag)}')" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${active ? 'bg-spurs-gold text-spurs-navy' : 'bg-white/10 text-white/80 hover:bg-white/20'}">${esc(label)}</button>`;
       }).join('');
     }
 
-    function setTagFilter(tag) {
-      activeTagFilter = tag;
+    function selectTagFilter(tag) {
+      activeTag = tag;
       render();
     }
 
-    // ZZZ Style Progress Gauge Banner
-    function renderProgressBanner() {
-      const container = document.getElementById('progress-section');
-      const items = state.missions.filter(m => m.type === currentTab);
-      const completedCount = items.filter(m => m.current >= m.target).length;
-      const totalCount = items.length;
-      const percent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
-      const earnedPoints = items.reduce((sum, m) => sum + (m.current >= m.target ? Number(m.points) : 0), 0);
-
-      if (currentTab === 'daily' || currentTab === 'weekly' || currentTab === 'monthly') {
-        const cap = state.caps[currentTab] || (currentTab === 'daily' ? 400 : currentTab === 'weekly' ? 1200 : 3000);
-        const gaugePct = Math.min(100, Math.round((earnedPoints / cap) * 100));
-        const milestones = [0.25, 0.5, 0.75, 1].map(r => Math.round(cap * r));
-        const labels = {
-          daily: { top: '本日の活躍度', unit: 'デイリー上限' },
-          weekly: { top: '今週の活躍度', unit: 'ウィークリー上限' },
-          monthly: { top: '今月の活躍度', unit: 'マンスリー上限' }
-        }[currentTab];
-
-        container.innerHTML = `
-          <div class="bg-spurs-navy rounded-2xl p-4 text-white shadow-lg spurs-stripe relative overflow-hidden">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <p class="text-[10px] font-bold text-sky-300 uppercase tracking-widest">${labels.top}</p>
-                <div class="flex items-baseline gap-1.5 mt-0.5">
-                  <span class="text-2xl font-black text-white tabular-nums">${earnedPoints.toLocaleString()}</span>
-                  <span class="text-xs font-bold text-slate-300">/ ${cap.toLocaleString()} PT</span>
-                  <button onclick="openQuickCapEdit('${currentTab}')" class="ml-1 text-[10px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-full font-bold text-sky-200 transition">
-                    <i class="fa-solid fa-sliders mr-0.5"></i>上限変更
-                  </button>
-                </div>
-              </div>
-              <div class="text-right">
-                <span class="inline-flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-full text-[11px] font-bold">
-                  <i class="fa-solid fa-check text-spurs-green"></i> ${completedCount} / ${totalCount} 完了
-                </span>
-              </div>
-            </div>
-            
-            <!-- Gauge Bar -->
-            <div class="relative h-3 bg-spurs-navyDark rounded-full overflow-hidden border border-white/10 mb-2">
-              <div class="h-full bg-gradient-to-r from-sky-400 via-spurs-green to-emerald-400 transition-all duration-500 rounded-full" style="width: ${gaugePct}%"></div>
-            </div>
-            
-            <!-- Milestones -->
-            <div class="flex justify-between text-[10px] font-bold px-0.5">
-              ${milestones.map(ms => {
-                const reached = earnedPoints >= ms;
-                return `<span class="${reached ? 'text-spurs-gold' : 'text-slate-400'} flex items-center gap-1">
-                  <i class="fa-solid ${reached ? 'fa-circle-check text-spurs-green' : 'fa-circle text-[6px]'}"></i>${ms.toLocaleString()}
-                </span>`;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      } else {
-        container.innerHTML = `
-          <div class="bg-spurs-navy rounded-2xl p-4 text-white shadow-lg spurs-stripe">
-            <div class="flex items-center justify-between mb-2.5">
-              <div>
-                <p class="text-[10px] font-bold text-sky-300 uppercase tracking-widest">FINAL GOALS</p>
-                <p class="text-sm font-black mt-0.5">最終目標の達成状況</p>
-              </div>
-              <div class="text-right">
-                <span class="text-2xl font-black tabular-nums">${percent}<span class="text-xs ml-0.5">%</span></span>
-              </div>
-            </div>
-            <div class="h-2.5 bg-spurs-navyDark rounded-full overflow-hidden border border-white/10">
-              <div class="h-full bg-gradient-to-r from-sky-400 to-spurs-green transition-all duration-500 rounded-full" style="width: ${percent}%"></div>
-            </div>
-            <p class="text-[11px] font-bold text-slate-300 mt-2 flex items-center justify-between">
-              <span>達成済み: ${completedCount} / ${totalCount}</span>
-              <span>恒久管理モード</span>
-            </p>
-          </div>
-        `;
-      }
+    function getEarnedPoints(type) {
+      return state.missions
+        .filter(m => m.type === type && m.current >= m.target)
+        .reduce((sum, m) => sum + (Number(m.points) || 0), 0);
     }
 
-    function renderMissionsView() {
-      const container = document.getElementById('content-area');
-      let list = state.missions.filter(m => m.type === currentTab);
-      if (activeTagFilter !== 'ALL') {
-        list = list.filter(m => Array.isArray(m.tags) && m.tags.includes(activeTagFilter));
+    function renderBanner() {
+      const banner = document.getElementById('period-banner');
+      if (!['daily', 'weekly', 'monthly'].includes(currentTab)) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      const labels = { daily: 'デイリー活躍度', weekly: 'ウィークリー活躍度', monthly: 'マンスリー活躍度' };
+      const earned = getEarnedPoints(currentTab);
+      const cap = state.caps[currentTab] || 400;
+      const pct = Math.min(100, Math.round((earned / cap) * 100));
+
+      banner.innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${labels[currentTab]}</p>
+            <p class="text-lg font-black text-spurs-navy tabular-nums">${earned.toLocaleString()} <span class="text-xs font-bold text-slate-400">/ ${cap.toLocaleString()} PT</span></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-black ${pct >= 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-spurs-ice text-spurs-navy'}">${pct}%</span>
+            <button type="button" onclick="openSettingsModal()" class="text-[11px] font-bold text-spurs-navy underline">上限変更</button>
+          </div>
+        </div>
+        <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-300 ${pct >= 100 ? 'bg-spurs-green' : 'bg-spurs-navy'}" style="width:${pct}%"></div>
+        </div>
+      `;
+    }
+
+    function renderMissions() {
+      const missionsEl = document.getElementById('missions-container');
+      const rewardsEl = document.getElementById('rewards-container');
+      const weeklyBar = document.getElementById('weekly-view-bar');
+
+      if (currentTab === 'rewards') {
+        missionsEl.classList.add('hidden');
+        weeklyBar.classList.add('hidden');
+        rewardsEl.classList.remove('hidden');
+        renderRewards();
+        return;
       }
 
+      rewardsEl.classList.add('hidden');
+      missionsEl.classList.remove('hidden');
+      weeklyBar.classList.toggle('hidden', currentTab !== 'weekly');
+
+      const list = state.missions.filter(m => {
+        if (m.type !== currentTab) return false;
+        if (activeTag !== 'ALL' && !(m.tags || []).includes(activeTag)) return false;
+        return true;
+      });
+
       if (list.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center border border-dashed border-slate-300 shadow-sm mt-2">
-            <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 text-spurs-navy flex items-center justify-center text-2xl mb-3">
-              <i class="fa-solid fa-clipboard-list"></i>
-            </div>
-            <p class="text-sm font-black text-spurs-navy mb-1">まだミッションがありません</p>
-            <p class="text-xs text-slate-500 mb-4 leading-relaxed">右下の「＋」ボタンから<br>自分だけのミッションを追加しましょう！</p>
-            <button onclick="openMissionModal()" class="px-5 py-2.5 bg-spurs-navy text-white rounded-full text-xs font-bold shadow-md hover:bg-spurs-navyLight active:scale-95 transition">
-              <i class="fa-solid fa-plus mr-1"></i> 最初のミッションを追加
-            </button>
+        missionsEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300">
+            <i class="fa-solid fa-flag text-2xl text-slate-300 mb-2"></i>
+            <p class="text-sm font-bold text-slate-500">このタブのミッションはありません</p>
+            <p class="text-xs text-slate-400 mt-1">右下の「＋」から追加しましょう</p>
           </div>
         `;
         return;
       }
 
-      if (currentTab === 'weekly' && weeklyViewMode === 'grid') {
-        container.innerHTML = `
-          <div class="grid grid-cols-3 gap-2">
-            ${list.map(m => renderMissionBingoCard(m)).join('')}
+      if (currentTab === 'weekly' && weeklyView === 'grid') {
+        const cells = Array.from({ length: 9 }, (_, i) => list[i] || null);
+        missionsEl.innerHTML = `
+          <div class="grid grid-cols-3 gap-2.5">
+            ${cells.map((m, idx) => {
+              if (!m) {
+                return `<button type="button" onclick="openMissionModal(null, 'weekly')" class="bingo-cell rounded-2xl bg-white/70 border border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400">
+                  <i class="fa-solid fa-plus text-sm mb-1"></i>
+                  <span class="text-[10px] font-bold">空きマス</span>
+                </button>`;
+              }
+              const done = m.current >= m.target;
+              return `<button type="button" onclick="stepMission('${m.id}', 1)" class="bingo-cell rounded-2xl p-2.5 flex flex-col justify-between text-left border shadow-sm ${done ? 'bg-spurs-green text-white border-emerald-500' : 'bg-white text-spurs-navy border-slate-200'}">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-black opacity-70">#${idx + 1}</span>
+                  <span class="text-[10px] font-black ${done ? 'text-white' : 'text-spurs-gold'}">+${m.points}</span>
+                </div>
+                <p class="text-[11px] font-extrabold leading-tight line-clamp-2">${esc(m.title)}</p>
+                <p class="text-[10px] font-bold opacity-85">${done ? 'BINGO!' : `${m.current}/${m.target}`}</p>
+              </button>`;
+            }).join('')}
           </div>
         `;
-      } else {
-        container.innerHTML = list.map(m => renderMissionCard(m)).join('');
+        return;
       }
-    }
 
-    function renderMissionCard(m) {
-      const isDone = m.current >= m.target;
-      const pct = Math.min(100, Math.round((m.current / m.target) * 100));
-      const remain = Math.max(0, m.target - m.current);
+      missionsEl.innerHTML = list.map(m => {
+        const target = Math.max(1, Number(m.target) || 1);
+        const current = Math.max(0, Number(m.current) || 0);
+        const pct = Math.min(100, Math.round((current / target) * 100));
+        const done = current >= target;
+        const left = Math.max(0, target - current);
 
-      const statusBadge = isDone
-        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-spurs-greenDark">完了</span>`
-        : m.current > 0 || m.status === 'doing'
-        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-700">進行中 ${pct}%</span>`
-        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">未着手</span>`;
-
-      const tagsHtml = (m.tags || []).map(t => `<span class="text-[10px] font-bold text-spurs-navy bg-slate-100 px-2 py-0.5 rounded-md">${esc(t)}</span>`).join('');
-
-      return `
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border transition-all ${isDone ? 'border-spurs-green/50 bg-emerald-50/30' : 'border-slate-200/80'} animate-pop">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center flex-wrap gap-1.5 mb-1">
-                ${statusBadge}
-                <span class="inline-flex items-center gap-0.5 text-[10px] font-black text-amber-600 bg-amber-50 border border-amber-200/70 px-1.5 py-0.5 rounded-full">
-                  <i class="fa-solid fa-coins text-[9px] text-spurs-gold"></i>+${m.points} PT
-                </span>
+        return `
+          <article class="bg-white rounded-2xl p-4 shadow-sm border ${done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200/80'} space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  ${m.points > 0 ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">+${m.points} PT</span>` : ''}
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${done ? '達成' : `${pct}%`}</span>
+                  ${(m.tags || []).map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-spurs-ice text-spurs-navy">${esc(t)}</span>`).join('')}
+                </div>
+                <h3 class="text-sm font-black text-spurs-navy ${done ? 'line-through opacity-70' : ''}">${esc(m.title)}</h3>
+                ${m.memo ? `<p class="text-[11px] text-slate-500 mt-0.5">${esc(m.memo)}</p>` : ''}
               </div>
-              <h3 class="text-sm font-black leading-snug break-words ${isDone ? 'text-slate-500 line-through' : 'text-spurs-navy'}">${esc(m.title)}</h3>
-              ${m.note ? `<p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${esc(m.note)}</p>` : ''}
-            </div>
-            <button onclick="openMissionModal('${m.id}')" class="w-8 h-8 shrink-0 rounded-full text-slate-400 hover:bg-slate-100 hover:text-spurs-navy flex items-center justify-center transition">
-              <i class="fa-solid fa-pen text-xs"></i>
-            </button>
-          </div>
-
-          ${tagsHtml ? `<div class="flex flex-wrap gap-1 mb-3">${tagsHtml}</div>` : ''}
-
-          <!-- Progress Bar & Counter -->
-          <div class="flex items-center gap-3 pt-1">
-            <div class="flex-1">
-              <div class="flex justify-between text-[10px] font-bold mb-1">
-                <span class="${isDone ? 'text-spurs-greenDark' : 'text-slate-500'}">
-                  ${isDone ? 'ミッションクリア！' : `あと ${remain} 回`}
-                </span>
-                <span class="text-spurs-navy tabular-nums">${m.current} / ${m.target} (${pct}%)</span>
-              </div>
-              <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full transition-all duration-300 ${isDone ? 'bg-spurs-green' : 'bg-spurs-navy'}" style="width: ${pct}%"></div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="updateProgress('${m.id}', -1)" ${m.current <= 0 ? 'disabled' : ''} class="w-9 h-9 rounded-xl border border-slate-200 bg-white text-spurs-navy font-black flex items-center justify-center active:scale-90 transition disabled:opacity-30">
-                <i class="fa-solid fa-minus text-xs"></i>
-              </button>
-              <button onclick="updateProgress('${m.id}', 1)" ${m.current >= m.target ? 'disabled' : ''} class="w-9 h-9 rounded-xl ${isDone ? 'bg-spurs-green text-white' : 'bg-spurs-navy text-white'} font-black flex items-center justify-center shadow-sm active:scale-90 transition disabled:opacity-80">
-                <i class="fa-solid ${isDone ? 'fa-check' : 'fa-plus'} text-xs"></i>
+              <button type="button" onclick="openMissionModal('${m.id}')" aria-label="編集" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-pen text-xs"></i>
               </button>
             </div>
-          </div>
-        </div>
-      `;
-    }
 
-    // ZZZ Bingo Style Card for Weekly Grid View
-    function renderMissionBingoCard(m) {
-      const isDone = m.current >= m.target;
-      const pct = Math.min(100, Math.round((m.current / m.target) * 100));
-      return `
-        <div onclick="updateProgress('${m.id}', ${isDone ? -1 : 1})" class="relative aspect-square rounded-2xl p-2 flex flex-col items-center justify-between text-center border-2 cursor-pointer active:scale-95 transition shadow-sm ${isDone ? 'bingo-completed' : 'bg-white border-slate-200 text-spurs-navy'}">
-          <button onclick="event.stopPropagation(); openMissionModal('${m.id}')" class="absolute top-1 right-1 w-6 h-6 rounded-full flex items-center justify-center text-[10px] ${isDone ? 'text-white/80' : 'text-slate-400'}">
-            <i class="fa-solid fa-ellipsis-vertical"></i>
-          </button>
-          <div class="text-[9px] font-black px-1.5 py-0.5 rounded-full ${isDone ? 'bg-white/20 text-white' : 'bg-amber-50 text-amber-600'}">
-            +${m.points}
-          </div>
-          <p class="text-[11px] font-black leading-tight line-clamp-3 px-0.5">${esc(m.title)}</p>
-          <div class="w-full">
-            <span class="text-[10px] font-bold ${isDone ? 'text-white' : 'text-slate-500'}">
-              ${isDone ? 'CLEAR!' : `${m.current}/${m.target} (${pct}%)`}
-            </span>
-          </div>
-        </div>
-      `;
-    }
-
-    // Rewards View
-    function renderRewardsView() {
-      const progressSection = document.getElementById('progress-section');
-      progressSection.innerHTML = `
-        <div class="bg-spurs-navy rounded-2xl p-4 text-white shadow-lg spurs-stripe flex items-center justify-between">
-          <div>
-            <p class="text-[10px] font-bold text-spurs-gold uppercase tracking-widest">現在の所持ポイント</p>
-            <div class="flex items-baseline gap-1.5 mt-0.5">
-              <i class="fa-solid fa-coins text-spurs-gold text-xl"></i>
-              <span class="text-3xl font-black tabular-nums">${state.points.toLocaleString()}</span>
-              <span class="text-xs font-bold text-slate-300">PT</span>
-            </div>
-          </div>
-          <button onclick="openRewardModal()" class="px-3.5 py-2 bg-spurs-green text-white rounded-xl text-xs font-black shadow-md active:scale-95 transition">
-            <i class="fa-solid fa-plus mr-1"></i>ご褒美追加
-          </button>
-        </div>
-      `;
-
-      const container = document.getElementById('content-area');
-      let html = '';
-
-      if (state.rewards.length === 0) {
-        html += `
-          <div class="bg-white rounded-3xl p-8 text-center border border-dashed border-slate-300 shadow-sm">
-            <div class="w-14 h-14 mx-auto rounded-full bg-amber-50 text-spurs-gold flex items-center justify-center text-2xl mb-3">
-              <i class="fa-solid fa-gift"></i>
-            </div>
-            <p class="text-sm font-black text-spurs-navy mb-1">ご褒美がまだ登録されていません</p>
-            <p class="text-xs text-slate-500 mb-4 leading-relaxed">ポイントを貯めて交換したい<br>自分へのご褒美を設定しましょう！</p>
-            <button onclick="openRewardModal()" class="px-5 py-2.5 bg-spurs-navy text-white rounded-full text-xs font-bold shadow-md">
-              <i class="fa-solid fa-plus mr-1"></i> 最初のご褒美を追加
-            </button>
-          </div>
-        `;
-      } else {
-        html += state.rewards.map(r => {
-          const canAfford = state.points >= r.cost;
-          return `
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between gap-3 animate-pop">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5 mb-1">
-                  ${r.category ? `<span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${esc(r.category)}</span>` : ''}
-                  <span class="text-xs font-black text-amber-600 flex items-center gap-1">
-                    <i class="fa-solid fa-coins text-spurs-gold"></i>${r.cost.toLocaleString()} PT
-                  </span>
-                </div>
-                <h3 class="text-sm font-black text-spurs-navy truncate">${esc(r.title)}</h3>
-                ${r.desc ? `<p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${esc(r.desc)}</p>` : ''}
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                <span>${done ? '完了済み' : `あと ${left} 回`}</span>
+                <span class="tabular-nums">${current} / ${target}</span>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openRewardModal('${r.id}')" class="w-8 h-8 rounded-full text-slate-400 hover:bg-slate-100 flex items-center justify-center">
-                  <i class="fa-solid fa-pen text-xs"></i>
-                </button>
-                <button onclick="redeemReward('${r.id}')" ${!canAfford ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl text-xs font-black transition active:scale-95 ${canAfford ? 'bg-spurs-green text-white shadow-sm hover:bg-spurs-greenDark' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
-                  引き換える
-                </button>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${done ? 'bg-spurs-green' : 'bg-spurs-navy'}" style="width:${pct}%"></div>
               </div>
             </div>
-          `;
-        }).join('');
-      }
 
-      // Redemption History
-      if (state.history.length > 0) {
-        html += `
-          <div class="pt-4">
-            <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider mb-2 px-1 flex items-center gap-1.5">
-              <i class="fa-solid fa-clock-rotate-left text-slate-400"></i> 引き換え履歴
-            </h3>
-            <div class="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
-              ${state.history.slice(0, 20).map(h => `
-                <div class="px-3.5 py-2.5 flex items-center justify-between text-xs">
-                  <div>
-                    <p class="font-bold text-spurs-navy">${esc(h.rewardTitle)}</p>
-                    <p class="text-[10px] text-slate-400">${esc(h.date)}</p>
-                  </div>
-                  <span class="font-black text-rose-500">-${h.cost} PT</span>
-                </div>
-              `).join('')}
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" onclick="stepMission('${m.id}', -1)" class="w-10 h-9 rounded-xl bg-slate-100 text-spurs-navy font-black text-sm active:scale-95">-</button>
+              <button type="button" onclick="stepMission('${m.id}', 1)" class="px-4 h-9 rounded-xl font-black text-xs text-white active:scale-95 transition ${done ? 'bg-spurs-green' : 'bg-spurs-navy'}">
+                ${done ? '達成済' : '+1 進める'}
+              </button>
             </div>
-          </div>
+          </article>
         `;
-      }
-
-      container.innerHTML = html;
-    }
-
-    // ==========================================
-    // Mission Logic
-    // ==========================================
-    function updateProgress(id, delta) {
-      const m = state.missions.find(x => x.id === id);
-      if (!m) return;
-
-      const wasDone = m.current >= m.target;
-      const next = Math.max(0, Math.min(m.target, m.current + delta));
-      if (next === m.current) return;
-
-      m.current = next;
-      const isNowDone = m.current >= m.target;
-
-      if (isNowDone) {
-        m.status = 'done';
-        if (!wasDone) {
-          state.points += Number(m.points);
-          showToast(`達成！ +${m.points} PT 獲得！`, 'points');
-        }
-      } else {
-        m.status = m.current > 0 ? 'doing' : 'todo';
-        if (wasDone) {
-          state.points = Math.max(0, state.points - Number(m.points));
-          showToast(`完了を取り消しました (-${m.points} PT)`, 'info');
-        }
-      }
-
-      saveState();
-      render();
-    }
-
-    function handleFabClick() {
-      if (currentTab === 'rewards') {
-        openRewardModal();
-      } else {
-        openMissionModal();
-      }
-    }
-
-    function openMissionModal(id = null) {
-      const form = document.getElementById('mission-form');
-      form.reset();
-      const deleteBtn = document.getElementById('btn-delete-mission');
-
-      if (id) {
-        const m = state.missions.find(x => x.id === id);
-        if (!m) return;
-        document.getElementById('mission-modal-title').textContent = 'ミッションを編集';
-        document.getElementById('mission-id').value = m.id;
-        document.getElementById('mission-type').value = m.type;
-        document.getElementById('mission-title').value = m.title;
-        document.getElementById('mission-points').value = m.points;
-        document.getElementById('mission-target').value = m.target;
-        document.getElementById('mission-current').value = m.current;
-        document.getElementById('mission-status').value = m.status;
-        document.getElementById('mission-note').value = m.note || '';
-        selectedModalTags = Array.isArray(m.tags) ? [...m.tags] : [];
-        deleteBtn.classList.remove('hidden');
-      } else {
-        document.getElementById('mission-modal-title').textContent = 'ミッションを追加';
-        document.getElementById('mission-id').value = '';
-        document.getElementById('mission-type').value = currentTab === 'rewards' ? 'daily' : currentTab;
-        document.getElementById('mission-points').value = currentTab === 'daily' ? 100 : currentTab === 'weekly' ? 200 : 500;
-        document.getElementById('mission-target').value = 1;
-        document.getElementById('mission-current').value = 0;
-        document.getElementById('mission-status').value = 'todo';
-        selectedModalTags = [];
-        deleteBtn.classList.add('hidden');
-      }
-
-      renderModalTags();
-      document.getElementById('mission-modal').classList.remove('hidden');
-    }
-
-    function renderModalTags() {
-      const container = document.getElementById('mission-tags-selector');
-      container.innerHTML = state.tags.map(tag => {
-        const selected = selectedModalTags.includes(tag);
-        return `<button type="button" onclick="toggleModalTag('${esc(tag)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${selected ? 'bg-spurs-navy text-white border-spurs-navy' : 'bg-white text-slate-600 border-slate-200'}">${esc(tag)}</button>`;
       }).join('');
     }
 
-    function toggleModalTag(tag) {
-      if (selectedModalTags.includes(tag)) {
-        selectedModalTags = selectedModalTags.filter(t => t !== tag);
-      } else {
-        selectedModalTags.push(tag);
-      }
-      renderModalTags();
+    function renderRewards() {
+      const el = document.getElementById('rewards-container');
+      const cards = state.rewards.length === 0
+        ? `<div class="bg-white rounded-2xl p-6 text-center border border-dashed border-slate-300 text-xs font-bold text-slate-400">ご褒美はまだ登録されていません</div>`
+        : state.rewards.map(r => {
+            const canBuy = state.points >= r.cost;
+            return `
+              <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-sm font-black text-spurs-navy truncate">${esc(r.title)}</p>
+                  <p class="text-xs font-extrabold text-amber-600 mt-0.5">${Number(r.cost).toLocaleString()} PT</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="openRewardModal('${r.id}')" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center">
+                    <i class="fa-solid fa-pen text-xs"></i>
+                  </button>
+                  <button type="button" onclick="redeemReward('${r.id}')" ${canBuy ? '' : 'disabled'} class="px-3.5 h-9 rounded-xl text-xs font-black transition ${canBuy ? 'bg-spurs-gold text-spurs-navy active:scale-95' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                    交換
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const hist = state.history.length === 0
+        ? `<p class="text-xs text-slate-400">引き換え履歴はありません</p>`
+        : state.history.slice(0, 15).map(h => `
+            <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0 text-xs">
+              <div>
+                <p class="font-bold text-spurs-navy">${esc(h.title)}</p>
+                <p class="text-[10px] text-slate-400">${esc(h.date)}</p>
+              </div>
+              <span class="font-black text-rose-500">-${Number(h.cost).toLocaleString()} PT</span>
+            </div>
+          `).join('');
+
+      el.innerHTML = `
+        <div class="space-y-2.5">${cards}</div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <h3 class="text-xs font-black text-spurs-navy uppercase tracking-wider mb-2">交換履歴</h3>
+          ${hist}
+        </div>
+      `;
     }
 
-    function addNewTagFromModal() {
-      const input = document.getElementById('new-tag-input');
-      let val = input.value.trim();
-      if (!val) return;
-      if (!val.startsWith('#')) val = '#' + val;
-      if (!state.tags.includes(val)) {
-        state.tags.push(val);
-        saveState();
+    function render() {
+      document.getElementById('header-points').textContent = Number(state.points).toLocaleString();
+      renderTagBar();
+      renderBanner();
+      renderMissions();
+    }
+
+    // =========================================================
+    // Actions: Mission & Reward CRUD
+    // =========================================================
+    function handleFabClick() {
+      if (currentTab === 'rewards') {
+        openRewardModal(null);
+      } else {
+        openMissionModal(null, currentTab);
       }
-      if (!selectedModalTags.includes(val)) {
-        selectedModalTags.push(val);
+    }
+
+    function renderMissionTagPicker() {
+      const el = document.getElementById('mission-tag-picker');
+      el.innerHTML = state.tags.map(t => {
+        const active = modalTags.includes(t);
+        return `<button type="button" onclick="toggleModalTag('${esc(t)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${active ? 'bg-spurs-navy text-white border-spurs-navy' : 'bg-slate-50 text-slate-600 border-slate-200'}">${esc(t)}</button>`;
+      }).join('');
+    }
+
+    function toggleModalTag(t) {
+      if (modalTags.includes(t)) {
+        modalTags = modalTags.filter(x => x !== t);
+      } else {
+        modalTags.push(t);
       }
-      input.value = '';
-      renderModalTags();
+      renderMissionTagPicker();
+    }
+
+    function openMissionModal(id, defaultType = 'daily') {
+      const m = id ? state.missions.find(x => x.id === id) : null;
+      document.getElementById('mission-modal-title').textContent = m ? 'ミッション編集' : 'ミッション追加';
+      document.getElementById('mission-id').value = m ? m.id : '';
+      document.getElementById('mission-title').value = m ? m.title : '';
+      document.getElementById('mission-type').value = m ? m.type : defaultType;
+      document.getElementById('mission-points').value = m ? m.points : (defaultType === 'goal' ? 0 : 100);
+      document.getElementById('mission-target').value = m ? m.target : 1;
+      document.getElementById('mission-current').value = m ? m.current : 0;
+      document.getElementById('mission-memo').value = m ? (m.memo || '') : '';
+      modalTags = m ? [...(m.tags || [])] : (activeTag !== 'ALL' ? [activeTag] : []);
+      renderMissionTagPicker();
+      document.getElementById('btn-delete-mission').classList.toggle('hidden', !m);
+      document.getElementById('mission-modal').classList.remove('hidden');
     }
 
     function saveMission(e) {
       e.preventDefault();
       const id = document.getElementById('mission-id').value;
-      const target = Math.max(1, parseInt(document.getElementById('mission-target').value) || 1);
-      const current = Math.max(0, Math.min(target, parseInt(document.getElementById('mission-current').value) || 0));
-      let status = document.getElementById('mission-status').value;
-      if (current >= target) status = 'done';
-      else if (current > 0 && status === 'todo') status = 'doing';
-
-      const data = {
-        type: document.getElementById('mission-type').value,
-        title: document.getElementById('mission-title').value.trim(),
-        points: Math.max(0, parseInt(document.getElementById('mission-points').value) || 0),
-        target,
-        current,
-        status,
-        tags: [...selectedModalTags],
-        note: document.getElementById('mission-note').value.trim()
-      };
+      const title = document.getElementById('mission-title').value.trim();
+      if (!title) return;
+      const type = document.getElementById('mission-type').value;
+      const points = Math.max(0, Number(document.getElementById('mission-points').value) || 0);
+      const target = Math.max(1, Number(document.getElementById('mission-target').value) || 1);
+      const current = Math.max(0, Number(document.getElementById('mission-current').value) || 0);
+      const memo = document.getElementById('mission-memo').value.trim();
 
       if (id) {
         const idx = state.missions.findIndex(x => x.id === id);
-        if (idx !== -1) state.missions[idx] = { ...state.missions[idx], ...data };
-        showToast('ミッションを更新しました');
+        if (idx >= 0) {
+          state.missions[idx] = { ...state.missions[idx], title, type, points, target, current, memo, tags: [...modalTags] };
+        }
       } else {
-        state.missions.push({ id: uid(), ...data });
-        showToast('ミッションを追加しました');
+        state.missions.unshift({ id: uid(), title, type, points, target, current, memo, tags: [...modalTags] });
       }
-
-      saveState();
+      commitMutation();
       closeModal('mission-modal');
+      showToast('保存しました');
       render();
     }
 
     function deleteCurrentMission() {
       const id = document.getElementById('mission-id').value;
       if (!id) return;
-      showConfirm('ミッションの削除', 'このミッションを削除しますか？', () => {
+      openConfirm('ミッション削除', 'このミッションを削除しますか？', () => {
         state.missions = state.missions.filter(x => x.id !== id);
-        saveState();
+        commitMutation();
         closeModal('mission-modal');
-        showToast('削除しました', 'info');
+        showToast('削除しました');
         render();
       });
     }
 
-    // ==========================================
-    // Rewards Logic
-    // ==========================================
-    function openRewardModal(id = null) {
-      document.getElementById('reward-form').reset();
-      const deleteBtn = document.getElementById('btn-delete-reward');
+    function stepMission(id, delta) {
+      const m = state.missions.find(x => x.id === id);
+      if (!m) return;
+      const wasDone = m.current >= m.target;
+      const next = Math.max(0, Math.min(m.target, m.current + delta));
+      m.current = next;
+      const isDone = m.current >= m.target;
 
-      if (id) {
-        const r = state.rewards.find(x => x.id === id);
-        if (!r) return;
-        document.getElementById('reward-modal-title').textContent = 'ご褒美を編集';
-        document.getElementById('reward-id').value = r.id;
-        document.getElementById('reward-title').value = r.title;
-        document.getElementById('reward-cost').value = r.cost;
-        document.getElementById('reward-category').value = r.category || '';
-        document.getElementById('reward-desc').value = r.desc || '';
-        deleteBtn.classList.remove('hidden');
-      } else {
-        document.getElementById('reward-modal-title').textContent = 'ご褒美を追加';
-        document.getElementById('reward-id').value = '';
-        document.getElementById('reward-cost').value = 300;
-        deleteBtn.classList.add('hidden');
+      if (!wasDone && isDone && m.points > 0) {
+        state.points += Number(m.points) || 0;
+        showToast(`達成！ +${m.points} PT 獲得`);
+      } else if (wasDone && !isDone && m.points > 0) {
+        state.points = Math.max(0, state.points - (Number(m.points) || 0));
       }
+      commitMutation();
+      render();
+    }
+
+    function openRewardModal(id) {
+      const r = id ? state.rewards.find(x => x.id === id) : null;
+      document.getElementById('reward-modal-title').textContent = r ? 'ご褒美編集' : 'ご褒美追加';
+      document.getElementById('reward-id').value = r ? r.id : '';
+      document.getElementById('reward-title').value = r ? r.title : '';
+      document.getElementById('reward-cost').value = r ? r.cost : 500;
+      document.getElementById('btn-delete-reward').classList.toggle('hidden', !r);
       document.getElementById('reward-modal').classList.remove('hidden');
     }
 
     function saveReward(e) {
       e.preventDefault();
       const id = document.getElementById('reward-id').value;
-      const data = {
-        title: document.getElementById('reward-title').value.trim(),
-        cost: Math.max(1, parseInt(document.getElementById('reward-cost').value) || 1),
-        category: document.getElementById('reward-category').value.trim(),
-        desc: document.getElementById('reward-desc').value.trim()
-      };
-
+      const title = document.getElementById('reward-title').value.trim();
+      const cost = Math.max(1, Number(document.getElementById('reward-cost').value) || 100);
+      if (!title) return;
       if (id) {
         const idx = state.rewards.findIndex(x => x.id === id);
-        if (idx !== -1) state.rewards[idx] = { ...state.rewards[idx], ...data };
-        showToast('ご褒美を更新しました');
+        if (idx >= 0) state.rewards[idx] = { ...state.rewards[idx], title, cost };
       } else {
-        state.rewards.push({ id: uid(), ...data });
-        showToast('ご褒美を追加しました');
+        state.rewards.unshift({ id: uid(), title, cost });
       }
-      saveState();
+      commitMutation();
       closeModal('reward-modal');
+      showToast('ご褒美を保存しました');
       render();
     }
 
     function deleteCurrentReward() {
       const id = document.getElementById('reward-id').value;
       if (!id) return;
-      showConfirm('ご褒美の削除', 'このご褒美を削除しますか？', () => {
+      openConfirm('ご褒美削除', 'このご褒美を削除しますか？', () => {
         state.rewards = state.rewards.filter(x => x.id !== id);
-        saveState();
+        commitMutation();
         closeModal('reward-modal');
-        showToast('削除しました', 'info');
+        showToast('削除しました');
         render();
       });
     }
@@ -1199,184 +1184,226 @@
     function redeemReward(id) {
       const r = state.rewards.find(x => x.id === id);
       if (!r || state.points < r.cost) return;
-
-      showConfirm('ご褒美の引き換え', `「${r.title}」を ${r.cost} PT で引き換えますか？`, () => {
+      openConfirm('ご褒美の引き換え', `「${r.title}」を ${r.cost} PT で引き換えますか？`, () => {
         state.points -= r.cost;
         const now = new Date();
-        const dateStr = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-        state.history.unshift({ id: uid(), rewardTitle: r.title, cost: r.cost, date: dateStr });
-        saveState();
-        showToast(`「${r.title}」を引き換えました！`, 'points');
+        state.history.unshift({
+          id: uid(),
+          title: r.title,
+          cost: r.cost,
+          date: `${formatJPDate(now)} ${formatHHMM(now)}`
+        });
+        commitMutation();
+        showToast(`「${r.title}」を引き換えました`);
         render();
       });
     }
 
-    // ==========================================
-    // Settings & Backup Logic
-    // ==========================================
+    // =========================================================
+    // Settings, Tags, Export/Import & Storage Diagnostics
+    // =========================================================
     function openSettingsModal() {
-      document.getElementById('setting-daily-max').value = state.caps.daily;
-      document.getElementById('setting-weekly-max').value = state.caps.weekly;
-      document.getElementById('setting-monthly-max').value = state.caps.monthly;
+      document.getElementById('setting-brand').value = state.brand;
+      document.getElementById('setting-cap-daily').value = state.caps.daily;
+      document.getElementById('setting-cap-weekly').value = state.caps.weekly;
+      document.getElementById('setting-cap-monthly').value = state.caps.monthly;
+      document.getElementById('json-paste-box').classList.add('hidden');
       renderSettingsTags();
       document.getElementById('settings-modal').classList.remove('hidden');
     }
 
-    function openQuickCapEdit(period) {
-      openSettingsModal();
-      const inputMap = {
-        daily: 'setting-daily-max',
-        weekly: 'setting-weekly-max',
-        monthly: 'setting-monthly-max'
-      };
-      const el = document.getElementById(inputMap[period]);
-      if (el) {
-        el.focus();
-        el.select();
-      }
+    function saveBrandSetting() {
+      state.brand = sanitize4Letters(document.getElementById('setting-brand').value);
+      document.getElementById('setting-brand').value = state.brand;
+      applyBrand();
+      commitMutation();
+      showToast(`表示を ${state.brand} に変更しました`);
     }
 
-    function savePeriodCaps() {
-      const daily = parseInt(document.getElementById('setting-daily-max').value);
-      const weekly = parseInt(document.getElementById('setting-weekly-max').value);
-      const monthly = parseInt(document.getElementById('setting-monthly-max').value);
-
-      if (!daily || daily < 50 || !weekly || weekly < 50 || !monthly || monthly < 50) {
-        showToast('上限値は50以上の数値を入力してください', 'error');
-        return;
-      }
-
-      state.caps = { daily, weekly, monthly };
-      saveState();
+    function saveCapsSetting() {
+      state.caps.daily = Math.max(10, Number(document.getElementById('setting-cap-daily').value) || 400);
+      state.caps.weekly = Math.max(50, Number(document.getElementById('setting-cap-weekly').value) || 1200);
+      state.caps.monthly = Math.max(100, Number(document.getElementById('setting-cap-monthly').value) || 3000);
+      commitMutation();
       closeModal('settings-modal');
-      showToast('期間別ポイント上限値を更新しました');
+      showToast('上限値を保存しました');
       render();
     }
 
     function renderSettingsTags() {
-      const container = document.getElementById('settings-tag-list');
-      if (!container) return;
-      container.innerHTML = state.tags.map(tag => `
-        <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-spurs-navy text-[11px] font-bold px-2.5 py-1 rounded-full">
-          ${esc(tag)}
-          <button onclick="removeTagFromSettings('${esc(tag)}')" class="text-slate-400 hover:text-rose-500" title="削除">
-            <i class="fa-solid fa-xmark text-[10px]"></i>
-          </button>
+      const el = document.getElementById('settings-tags-list');
+      el.innerHTML = state.tags.map(t => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-spurs-navy">
+          ${esc(t)}
+          <button type="button" onclick="removeTag('${esc(t)}')" class="text-slate-400 hover:text-rose-500"><i class="fa-solid fa-xmark text-[10px]"></i></button>
         </span>
       `).join('');
     }
 
     function addTagFromSettings() {
-      const input = document.getElementById('settings-new-tag');
-      let val = input.value.trim();
-      if (!val) return;
-      if (!val.startsWith('#')) val = '#' + val;
-      if (!state.tags.includes(val)) {
-        state.tags.push(val);
-        saveState();
+      const input = document.getElementById('new-tag-input');
+      let v = input.value.trim();
+      if (!v) return;
+      if (!v.startsWith('#')) v = '#' + v;
+      if (!state.tags.includes(v)) {
+        state.tags.push(v);
+        commitMutation();
         renderSettingsTags();
-        render();
-        showToast(`タグ ${val} を追加しました`);
+        renderTagBar();
       }
       input.value = '';
     }
 
-    function removeTagFromSettings(tag) {
-      showConfirm('タグの削除', `タグ「${tag}」を削除しますか？（ミッション側の紐付けは残ります）`, () => {
-        state.tags = state.tags.filter(t => t !== tag);
-        if (activeTagFilter === tag) activeTagFilter = 'ALL';
-        saveState();
-        renderSettingsTags();
-        render();
-        showToast('タグを削除しました', 'info');
-      });
+    function removeTag(t) {
+      state.tags = state.tags.filter(x => x !== t);
+      if (activeTag === t) activeTag = 'ALL';
+      commitMutation();
+      renderSettingsTags();
+      render();
     }
 
-    function resetPeriod(period) {
-      const names = { daily: 'デイリー', weekly: 'ウィークリー', monthly: 'マンスリー' };
-      showConfirm('進捗リセット', `${names[period]}ミッションの進捗をすべて0に戻しますか？（所持ポイントは減りません）`, () => {
-        state.missions.forEach(m => {
-          if (m.type === period) {
-            m.current = 0;
-            m.status = 'todo';
-          }
-        });
-        if (period === 'daily') state.dailyBonusClaimedDate = null;
-        saveState();
-        closeModal('settings-modal');
-        showToast(`${names[period]}をリセットしました`);
-        render();
-      });
-    }
-
-    function exportData() {
+    function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `coys_mission_backup_${getDateKey()}.json`;
+      a.download = `${state.brand.toLowerCase()}-backup-${getDateKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('バックアップを保存しました');
+      showToast('バックアップを書き出しました');
     }
 
-    function importData(e) {
-      const file = e.target.files[0];
+    function copyBackupText() {
+      const text = JSON.stringify(state);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('JSONをクリップボードにコピーしました');
+      } catch (_) {
+        showToast('コピーに失敗しました');
+      }
+    }
+
+    function togglePasteBox() {
+      document.getElementById('json-paste-box').classList.toggle('hidden');
+    }
+
+    function importFromPasteBox() {
+      const raw = document.getElementById('json-paste-area').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.missions)) {
+          showToast('無効なJSONです');
+          return;
+        }
+        const nextRev = Math.max(state.rev, Number(parsed.rev) || 0) + 1;
+        state = normalizeState(parsed);
+        state.rev = nextRev;
+        state.updatedAt = Date.now();
+        applyBrand();
+        flushSync(false);
+        closeModal('settings-modal');
+        showToast('貼り付け内容から復元しました');
+        render();
+      } catch (_) {
+        showToast('JSONの解析に失敗しました');
+      }
+    }
+
+    function importJSON(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.missions)) {
-            state = {
-              version: 2,
-              points: Number(parsed.points) || 0,
-              caps: {
-                daily: Number(parsed.caps?.daily ?? parsed.dailyMax ?? 400) || 400,
-                weekly: Number(parsed.caps?.weekly ?? 1200) || 1200,
-                monthly: Number(parsed.caps?.monthly ?? 3000) || 3000
-              },
-              lastKeys: parsed.lastKeys || { day: getDateKey(), week: getWeekKey(), month: getMonthKey() },
-              dailyBonusClaimedDate: parsed.dailyBonusClaimedDate || null,
-              tags: Array.isArray(parsed.tags) && parsed.tags.length > 0 ? parsed.tags : [...DEFAULT_TAGS],
-              missions: parsed.missions,
-              rewards: Array.isArray(parsed.rewards) ? parsed.rewards : [],
-              history: Array.isArray(parsed.history) ? parsed.history : []
-            };
-            saveState();
-            closeModal('settings-modal');
-            showToast('データを復元しました！');
-            render();
-          } else {
-            showToast('無効なファイル形式です', 'error');
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.missions)) {
+            showToast('無効なJSONファイルです');
+            return;
           }
-        } catch (err) {
-          showToast('読み込みに失敗しました', 'error');
+          const nextRev = Math.max(state.rev, Number(parsed.rev) || 0) + 1;
+          state = normalizeState(parsed);
+          state.rev = nextRev;
+          state.updatedAt = Date.now();
+          applyBrand();
+          flushSync(false);
+          closeModal('settings-modal');
+          showToast('データを復元しました');
+          render();
+        } catch (_) {
+          showToast('読み込みに失敗しました');
         }
       };
       reader.readAsText(file);
       e.target.value = '';
     }
 
-    // Initialize App
-    loadState();
-    updateDateDisplay();
-    checkAndHandleRollover(false);
+    function resetAllToDefault() {
+      openConfirm('初期状態にリセット', '本当にすべてのミッション・ポイント・履歴を削除して初期状態に戻しますか？', () => {
+        const prevRev = Number(state.rev) || 0;
+        const brand = state.brand;
+        state = createDefaultState();
+        state.brand = brand;
+        state.rev = prevRev + 1;
+        state.updatedAt = Date.now();
+        flushSync(false);
+        closeModal('settings-modal');
+        showToast('初期状態にリセットしました');
+        render();
+      });
+    }
+
+    async function openStorageModal() {
+      flushSync(false);
+      await writeIDBMirror(JSON.stringify(state));
+      const body = document.getElementById('storage-diag-body');
+      body.innerHTML = `
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5">
+          <div class="flex justify-between"><span class="text-slate-500 font-bold">localStorage (主+副)</span><span class="font-black ${storageHealth.ls ? 'text-emerald-600' : 'text-rose-600'}">${storageHealth.ls ? '有効' : '制限中'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500 font-bold">window.name (タスク切替耐性)</span><span class="font-black ${storageHealth.windowName ? 'text-emerald-600' : 'text-amber-600'}">${storageHealth.windowName ? '有効' : '制限中'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500 font-bold">IndexedDB ミラー</span><span class="font-black ${storageHealth.idb ? 'text-emerald-600' : 'text-amber-600'}">${storageHealth.idb ? '有効' : '非対応/制限中'}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500 font-bold">復元元</span><span class="font-black text-spurs-navy">${esc(storageHealth.source)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500 font-bold">リビジョン / 最終保存</span><span class="font-black text-spurs-navy">rev.${state.rev} / ${lastSavedTime ? formatHHMM(lastSavedTime) : '--:--'}</span></div>
+          ${storageHealth.lastError ? `<p class="text-[10px] text-rose-600 pt-1">${esc(storageHealth.lastError)}</p>` : ''}
+        </div>
+        <button type="button" onclick="flushSync(true); showToast('即時フラッシュ保存しました'); openStorageModal();" class="w-full py-2.5 rounded-xl bg-spurs-green text-white font-black">今すぐ同期保存</button>
+      `;
+      document.getElementById('storage-modal').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // Boot & Synchronous Teardown Flushes
+    // =========================================================
+    applyBrand();
+    updateDateText();
+    checkRollover(false);
     render();
+    flushSync(false);
+    reconcileIDBOnBoot();
 
-    // Real-time date display & rollover watcher (every 30s + tab visibility)
-    setInterval(() => {
-      updateDateDisplay();
-      checkAndHandleRollover(true);
-    }, 30000);
-
+    window.addEventListener('pagehide', () => { flushSync(false); });
+    window.addEventListener('beforeunload', () => { flushSync(false); });
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        updateDateDisplay();
-        checkAndHandleRollover(true);
+      if (document.hidden) {
+        flushSync(false);
+      } else {
+        updateDateText();
+        checkRollover(true);
+        reconcileIDBOnBoot();
         render();
       }
     });
+    setInterval(() => {
+      updateDateText();
+      checkRollover(true);
+    }, 30000);
   </script>
 </body>
 </html>
