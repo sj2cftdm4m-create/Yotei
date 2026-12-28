@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#132257" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1628" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SPUR" />
@@ -13,22 +13,22 @@
   <title>SPUR - Mission &amp; Goal Tracker</title>
   <style>
     :root {
-      --navy: #132257;
-      --navy-deep: #070d1f;
-      --panel: #0e1733;
-      --card: #152145;
-      --card-2: #1e2f61;
+      --navy: #0e1628;
+      --navy-deep: #070b14;
+      --panel: #131d35;
+      --card: #182544;
+      --card-2: #20315a;
       --ink: #f8fafc;
       --muted: #9db0d6;
       --line: rgba(255, 255, 255, 0.12);
-      --gold: #f5b700;
-      --gold-soft: rgba(245, 183, 0, 0.16);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.16);
+      --gold: #f5c518;
+      --gold-soft: rgba(245, 197, 24, 0.16);
+      --blue: #2da8ff;
+      --blue-soft: rgba(45, 168, 255, 0.16);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.16);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.18);
+      --red: #ff5a67;
+      --red-soft: rgba(255, 90, 103, 0.16);
       --radius: 16px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -45,7 +45,7 @@
       min-height: 100%;
       background: var(--navy-deep);
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Inter", sans-serif;
       font-size: 14px;
       line-height: 1.45;
       overflow-x: hidden;
@@ -56,7 +56,7 @@
       max-width: 520px;
       min-height: 100vh;
       margin: 0 auto;
-      background: linear-gradient(180deg, #0a1228 0%, #0e1733 100%);
+      background: linear-gradient(180deg, #0b1221 0%, var(--navy) 100%);
       display: flex;
       flex-direction: column;
       border-left: 1px solid var(--line);
@@ -64,14 +64,14 @@
       position: relative;
     }
 
-    /* Sticky Top Header with Safe Area Top */
+    /* Sticky Header with Safe Area Top */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(19, 34, 87, 0.96);
+      background: rgba(14, 22, 40, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(245, 183, 0, 0.85);
+      border-bottom: 2px solid var(--gold);
       padding: calc(var(--safe-top) + 10px) 12px 10px;
       display: flex;
       align-items: center;
@@ -108,6 +108,7 @@
       font-weight: 900;
       letter-spacing: 0.14em;
       line-height: 1.1;
+      color: #ffffff;
     }
 
     .brand-date {
@@ -129,11 +130,11 @@
     .pts-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
+      gap: 5px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--gold-soft);
-      border: 1px solid rgba(245, 183, 0, 0.75);
+      border: 1px solid rgba(245, 197, 24, 0.8);
       color: #fde68a;
       font-weight: 900;
       font-size: 12px;
@@ -145,7 +146,7 @@
       height: 34px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--ink);
       display: inline-flex;
       align-items: center;
@@ -153,10 +154,10 @@
       cursor: pointer;
     }
 
-    /* Main Content Area */
+    /* Content Area */
     .content {
       flex: 1;
-      padding: 12px 12px calc(var(--safe-bottom) + 96px);
+      padding: 12px 12px calc(var(--safe-bottom) + 98px);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -168,22 +169,27 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .card.done-card {
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: rgba(16, 185, 129, 0.5);
       opacity: 0.92;
     }
 
+    .card.forbidden-card {
+      background: linear-gradient(145deg, rgba(255, 90, 103, 0.14) 0%, #1a182e 100%);
+      border-color: rgba(255, 90, 103, 0.6);
+    }
+
     .card.bonus-card {
-      background: linear-gradient(145deg, #16244f 0%, #101b3d 100%);
-      border-color: rgba(245, 183, 0, 0.38);
+      background: linear-gradient(145deg, #1b2a52 0%, #121c38 100%);
+      border-color: rgba(245, 197, 24, 0.45);
     }
 
     .card.bonus-card.claimed {
-      border-color: rgba(16, 185, 129, 0.75);
-      background: linear-gradient(145deg, #112a3e 0%, #101b3d 100%);
+      border-color: rgba(16, 185, 129, 0.8);
+      background: linear-gradient(145deg, #123142 0%, #121c38 100%);
     }
 
     .row-between {
@@ -204,8 +210,8 @@
     .section-title {
       font-size: 13px;
       font-weight: 900;
-      color: #f1f5f9;
-      letter-spacing: 0.04em;
+      color: #f8fafc;
+      letter-spacing: 0.03em;
     }
 
     .muted {
@@ -238,7 +244,7 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--sky) 0%, var(--emerald) 100%);
+      background: linear-gradient(90deg, var(--blue) 0%, var(--emerald) 100%);
       transition: width 0.25s ease;
     }
 
@@ -246,7 +252,7 @@
       background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
     }
 
-    /* Period Switcher (Arrows + Pills + Swipe) */
+    /* Period Switcher */
     .period-switcher {
       display: grid;
       grid-template-columns: 40px 1fr 40px;
@@ -313,7 +319,7 @@
 
     .p-dot.active { background: var(--gold); }
 
-    /* Filter Chips & Buttons */
+    /* Filter Chips */
     .scroll-chips {
       display: flex;
       gap: 6px;
@@ -321,7 +327,6 @@
       padding-bottom: 2px;
       scrollbar-width: none;
     }
-
     .scroll-chips::-webkit-scrollbar { display: none; }
 
     .chip {
@@ -337,9 +342,12 @@
       flex-shrink: 0;
     }
 
-    .chip.active { background: var(--sky); color: #061224; border-color: var(--sky); }
+    .chip.active { background: var(--blue); color: #051121; border-color: var(--blue); }
     .chip.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .chip.danger { border-color: rgba(255, 90, 103, 0.55); color: #fda4af; }
+    .chip.danger.active { background: var(--red); color: #ffffff; border-color: var(--red); }
 
+    /* Buttons */
     .btn {
       border: 1px solid var(--line);
       background: var(--card-2);
@@ -356,9 +364,9 @@
       flex-shrink: 0;
     }
 
-    .btn:active, button:active { transform: scale(0.97); }
+    button:active { transform: scale(0.97); }
     .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
-    .btn-primary { background: var(--sky); color: #061224; border-color: transparent; }
+    .btn-primary { background: var(--blue); color: #051121; border-color: transparent; }
     .btn-gold { background: var(--gold); color: var(--navy); border-color: transparent; }
     .btn-emerald { background: var(--emerald); color: #042117; border-color: transparent; }
     .btn-danger { background: var(--red); color: #ffffff; border-color: transparent; }
@@ -385,12 +393,13 @@
       color: #dbeafe;
     }
 
-    .badge-pts { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
-    .badge-time { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .badge-pts { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 197, 24, 0.5); }
+    .badge-pen { background: var(--red-soft); color: #ff9aa3; border: 1px solid rgba(255, 90, 103, 0.7); }
+    .badge-time { background: var(--blue-soft); color: #7dd3fc; border: 1px solid rgba(45, 168, 255, 0.45); }
     .badge-ok { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
-    .badge-pri-high { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.6); }
-    .badge-pri-medium { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
-    .badge-pri-low { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .badge-pri-high { background: var(--red-soft); color: #ff9aa3; border: 1px solid rgba(255, 90, 103, 0.65); }
+    .badge-pri-medium { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 197, 24, 0.5); }
+    .badge-pri-low { background: var(--blue-soft); color: #7dd3fc; border: 1px solid rgba(45, 168, 255, 0.45); }
 
     .item-title {
       font-size: 14px;
@@ -398,7 +407,6 @@
       color: #ffffff;
       word-break: break-word;
     }
-
     .item-title.strike { text-decoration: line-through; color: var(--muted); }
 
     .counter-btn {
@@ -413,13 +421,14 @@
       cursor: pointer;
     }
 
-    .counter-btn.plus { background: var(--sky); color: #061224; border-color: transparent; padding: 0 12px; }
+    .counter-btn.plus { background: var(--blue); color: #051121; border-color: transparent; padding: 0 12px; }
     .counter-btn.plus.done { background: var(--emerald); color: #042117; }
+    .counter-btn.violation { background: var(--red); color: #ffffff; border-color: transparent; padding: 0 12px; }
 
     /* Rewards */
     .points-banner {
-      background: linear-gradient(135deg, rgba(245, 183, 0, 0.22) 0%, rgba(19, 34, 87, 0.96) 100%);
-      border: 1px solid rgba(245, 183, 0, 0.78);
+      background: linear-gradient(135deg, rgba(245, 197, 24, 0.24) 0%, rgba(14, 22, 40, 0.96) 100%);
+      border: 1px solid rgba(245, 197, 24, 0.85);
       border-radius: var(--radius);
       padding: 14px 16px;
     }
@@ -467,12 +476,7 @@
       font-size: 15px;
       cursor: pointer;
     }
-
-    .fav-btn.active {
-      color: var(--gold);
-      border-color: rgba(245, 183, 0, 0.75);
-      background: var(--gold-soft);
-    }
+    .fav-btn.active { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
 
     /* Calendar */
     .cal-grid {
@@ -481,9 +485,7 @@
       gap: 4px;
       text-align: center;
     }
-
     .cal-dow { font-size: 10px; font-weight: 800; color: var(--muted); padding: 4px 0; }
-
     .cal-day {
       height: 42px;
       border-radius: 10px;
@@ -499,19 +501,17 @@
       cursor: pointer;
       gap: 2px;
     }
-
-    .cal-day.today { border-color: rgba(56, 189, 248, 0.8); }
+    .cal-day.today { border-color: rgba(45, 168, 255, 0.85); }
     .cal-day.selected { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sky); }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
     .cal-day.selected .cal-dot { background: var(--navy); }
 
     .todo-check {
       width: 24px;
       height: 24px;
       border-radius: 7px;
-      border: 2px solid var(--sky);
+      border: 2px solid var(--blue);
       background: transparent;
-      color: #061224;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -520,11 +520,13 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+    .todo-check.checked { background: var(--emerald); border-color: var(--emerald); color: #042117; }
 
-    .todo-check.checked {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #042117;
+    /* Range slider for Goals */
+    input[type="range"].goal-slider {
+      width: 100%;
+      accent-color: var(--gold);
+      margin-top: 6px;
     }
 
     /* FAB & Bottom Navigation */
@@ -555,7 +557,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 520px;
-      background: rgba(11, 18, 38, 0.97);
+      background: rgba(11, 18, 33, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
       display: grid;
@@ -579,7 +581,6 @@
       font-weight: 900;
       cursor: pointer;
     }
-
     .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
 
     /* Toast */
@@ -601,21 +602,19 @@
       max-width: 92%;
       text-align: center;
     }
-
     .toast.show { display: block; }
 
-    /* Non-overlapping Modal Sheet */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
       z-index: 70;
       display: none;
       align-items: flex-end;
       justify-content: center;
       padding-top: calc(var(--safe-top) + 14px);
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
@@ -623,10 +622,10 @@
       max-width: 520px;
       max-height: calc(100vh - var(--safe-top) - 24px);
       overflow-y: auto;
-      background: #101936;
+      background: #101933;
       border-top: 2px solid var(--gold);
       border-radius: 22px 22px 0 0;
-      padding: 16px 15px calc(var(--safe-bottom) + 24px);
+      padding: 16px 15px calc(var(--safe-bottom) + 26px);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -649,7 +648,7 @@
       width: 100%;
       min-width: 0;
       border: 1px solid var(--line);
-      background: #090f22;
+      background: #080d1c;
       color: var(--ink);
       border-radius: 10px;
       padding: 9px 11px;
@@ -659,7 +658,7 @@
 
     .bonus-period-box {
       border: 1px solid var(--line);
-      background: rgba(9, 15, 34, 0.72);
+      background: rgba(8, 13, 28, 0.72);
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -676,18 +675,10 @@
       color: var(--ink);
       cursor: pointer;
     }
-
-    .toggle-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--gold);
-    }
+    .toggle-label input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--gold); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    @media (max-width: 390px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 390px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .empty-box {
       text-align: center;
@@ -697,6 +688,16 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
+    }
+
+    .memo-text {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      white-space: pre-wrap;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -742,12 +743,12 @@
     (function () {
       'use strict';
 
-      const LS_KEY = 'spur_pwa_state_v6';
-      const IDB_NAME = 'spur_pwa_idb_v6';
+      const LS_KEY = 'spur_pwa_state_v7';
+      const IDB_NAME = 'spur_pwa_idb_v7';
       const IDB_STORE = 'kv';
       const IDB_KEY = 'state';
 
-      const DEFAULT_TAGS = ['#理想', '#ボディメイク', '#趣味', '#仕事', '#彼女', '#生活'];
+      const DEFAULT_TAGS = ['#ボディメイク', '#仕事', '#趣味', '#理想', '#彼女', '#生活'];
       const DEFAULT_REWARD_CATS = ['食事', '趣味・エンタメ', '休息・体験', '買い物', 'その他'];
       const PERIODS = ['daily', 'weekly', 'monthly'];
       const PERIOD_LABELS = { daily: 'デイリー', weekly: 'ウィークリー', monthly: 'マンスリー' };
@@ -817,10 +818,11 @@
           bonusClaimed: {},
           tags: DEFAULT_TAGS.slice(),
           missions: [
-            { id: 'm1', period: 'daily', title: '水を2L飲む', points: 250, target: 1, current: 0, tag: '#ボディメイク', time: '09:00', order: 0 },
-            { id: 'm2', period: 'daily', title: '寝る前ストレッチ', points: 200, target: 1, current: 0, tag: '#ボディメイク', time: '22:30', order: 1 },
-            { id: 'm3', period: 'weekly', title: 'ランニング', points: 500, target: 3, current: 0, tag: '#ボディメイク', time: '', order: 0 },
-            { id: 'm4', period: 'monthly', title: '本を1冊読む', points: 1000, target: 1, current: 0, tag: '#仕事', time: '', order: 0 }
+            { id: 'm1', period: 'daily', type: 'normal', title: '水を2L飲む', points: 250, target: 1, current: 0, tag: '#ボディメイク', time: '09:00', order: 0 },
+            { id: 'm2', period: 'daily', type: 'normal', title: '寝る前ストレッチ', points: 200, target: 1, current: 0, tag: '#ボディメイク', time: '22:30', order: 1 },
+            { id: 'm_forb1', period: 'daily', type: 'forbidden', title: '夜更かし・深夜の間食', points: 150, target: 1, current: 0, tag: '#ボディメイク', time: '', order: 2 },
+            { id: 'm3', period: 'weekly', type: 'normal', title: 'ランニング', points: 500, target: 3, current: 0, tag: '#ボディメイク', time: '', order: 0 },
+            { id: 'm4', period: 'monthly', type: 'normal', title: '本を1冊読む', points: 1000, target: 1, current: 0, tag: '#仕事', time: '', order: 0 }
           ],
           goals: [
             { id: 'g1', title: '理想の体型・習慣を定着させる', current: 20, target: 100, tag: '#理想' }
@@ -832,8 +834,9 @@
             { id: 'r3', title: '休日のご褒美', category: '休息・体験', cost: 800, favorite: false, order: 2 }
           ],
           redemptions: [],
+          violationLogs: [],
           todos: [
-            { id: 't1', title: '今週の予定を確認する', date: today, priority: 'high', done: false, order: 0 }
+            { id: 't1', title: '今週の予定を確認する', date: today, priority: 'high', memo: '優先度の高いタスクから整理する', done: false, order: 0 }
           ],
           todoOrdersByDate: {},
           ui: {
@@ -843,7 +846,7 @@
             missionTag: 'ALL',
             rewardCat: 'ALL',
             rewardSort: 'manual',
-            expandedRewardCats: {},
+            expandedRewardCats: {}, // Strictly collapsed by default
             calMonth: monthKey(),
             selectedDate: today,
             scrollPositions: {}
@@ -856,7 +859,7 @@
         return {
           enabled: typeof src.enabled === 'boolean' ? src.enabled : fallback.enabled,
           threshold: Math.max(1, Number(src.threshold) || fallback.threshold),
-          bonus: Math.max(0, Number(src.bonus) >= 0 && src.bonus !== '' && src.bonus != null ? Number(src.bonus) : fallback.bonus)
+          bonus: Math.max(0, src.bonus !== '' && src.bonus != null ? Number(src.bonus) : fallback.bonus)
         };
       }
 
@@ -879,7 +882,8 @@
               return {
                 id: (m && m.id) ? String(m.id) : uid('m'),
                 period: PERIODS.includes(m && m.period) ? m.period : 'daily',
-                title: String((m && m.title) || '無題ミッション'),
+                type: (m && m.type === 'forbidden') ? 'forbidden' : 'normal',
+                title: String((m && m.title) || '無題項目'),
                 points: Math.max(0, Number(m && m.points) || 0),
                 target: Math.max(1, Number(m && m.target) || 1),
                 current: Math.max(0, Number(m && m.current) || 0),
@@ -926,6 +930,7 @@
                 title: String((t && t.title) || '無題タスク'),
                 date: String((t && t.date) || today),
                 priority: ['high', 'medium', 'low'].includes(t && t.priority) ? t.priority : 'medium',
+                memo: String((t && t.memo) || ''),
                 done: Boolean(t && t.done),
                 order: typeof (t && t.order) === 'number' ? t.order : i
               };
@@ -942,6 +947,7 @@
           rewardCategories: Array.from(catSet),
           rewards: rewards,
           redemptions: Array.isArray(s.redemptions) ? s.redemptions : [],
+          violationLogs: Array.isArray(s.violationLogs) ? s.violationLogs : [],
           todos: todos,
           todoOrdersByDate: (s.todoOrdersByDate && typeof s.todoOrdersByDate === 'object') ? s.todoOrdersByDate : {},
           ui: {
@@ -963,17 +969,12 @@
       function readLocal() {
         try {
           const raw = localStorage.getItem(LS_KEY);
-          if (!raw) return null;
-          return JSON.parse(raw);
-        } catch (e) {
-          return null;
-        }
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
       }
 
       function writeLocal(data) {
-        try {
-          localStorage.setItem(LS_KEY, JSON.stringify(data));
-        } catch (e) {}
+        try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch (e) {}
       }
 
       function openIDB() {
@@ -1020,41 +1021,43 @@
         writeIDB(state);
       }
 
-      /* Unlimited Points + Milestone Bonus Recalculation */
-      function getPeriodEarnedPT(period) {
+      /* Net Points = Normal Mission earned PT - Forbidden Penalty PT */
+      function getPeriodNetPT(period) {
         return state.missions
-          .filter(function (m) { return m.period === period && m.current >= m.target; })
-          .reduce(function (sum, m) { return sum + m.points; }, 0);
+          .filter(function (m) { return m.period === period; })
+          .reduce(function (sum, m) {
+            if (m.type === 'forbidden') return sum - (m.current * m.points);
+            return sum + (m.current >= m.target ? m.points : 0);
+          }, 0);
       }
 
       function evaluatePeriodBonus(period, silent) {
         const cfg = state.periodBonus[period];
         const key = periodBucketKey(period);
-        const earned = getPeriodEarnedPT(period);
-        const prevClaimedAmount = Number(state.bonusClaimed[key]) || 0;
+        const netPT = getPeriodNetPT(period);
+        const prevClaimed = Number(state.bonusClaimed[key]) || 0;
 
         if (!cfg || !cfg.enabled || cfg.bonus <= 0) {
-          if (prevClaimedAmount > 0) {
-            state.points = Math.max(0, state.points - prevClaimedAmount);
+          if (prevClaimed > 0) {
+            state.points = Math.max(0, state.points - prevClaimed);
             delete state.bonusClaimed[key];
           }
           return;
         }
 
-        if (earned >= cfg.threshold) {
-          if (prevClaimedAmount === 0) {
+        if (netPT >= cfg.threshold) {
+          if (prevClaimed === 0) {
             state.points += cfg.bonus;
             state.bonusClaimed[key] = cfg.bonus;
             if (!silent) showToast('🎉 ' + PERIOD_LABELS[period] + 'ボーナス +' + cfg.bonus.toLocaleString() + ' PT 獲得！');
-          } else if (prevClaimedAmount !== cfg.bonus) {
-            const diff = cfg.bonus - prevClaimedAmount;
-            state.points = Math.max(0, state.points + diff);
+          } else if (prevClaimed !== cfg.bonus) {
+            state.points = Math.max(0, state.points + (cfg.bonus - prevClaimed));
             state.bonusClaimed[key] = cfg.bonus;
           }
-        } else if (prevClaimedAmount > 0) {
-          state.points = Math.max(0, state.points - prevClaimedAmount);
+        } else if (prevClaimed > 0) {
+          state.points = Math.max(0, state.points - prevClaimed);
           delete state.bonusClaimed[key];
-          if (!silent) showToast(PERIOD_LABELS[period] + 'ボーナスを取り消しました (-' + prevClaimedAmount.toLocaleString() + ' PT)');
+          if (!silent) showToast(PERIOD_LABELS[period] + 'ボーナスを取り消しました (-' + prevClaimed.toLocaleString() + ' PT)');
         }
       }
 
@@ -1093,17 +1096,19 @@
           .filter(function (m) { return m.period === period; })
           .sort(function (a, b) { return a.order - b.order; });
 
-        const earnedPT = getPeriodEarnedPT(period);
+        const netPT = getPeriodNetPT(period);
         const cfg = state.periodBonus[period];
         const bKey = periodBucketKey(period);
         const claimedAmt = Number(state.bonusClaimed[bKey]) || 0;
         const isClaimed = claimedAmt > 0;
-        const pct = cfg.enabled ? Math.min(100, Math.round((earnedPT / cfg.threshold) * 100)) : 0;
-        const remainPT = Math.max(0, cfg.threshold - earnedPT);
+        const pct = cfg.enabled ? Math.max(0, Math.min(100, Math.round((netPT / cfg.threshold) * 100))) : 0;
+        const remainPT = Math.max(0, cfg.threshold - netPT);
 
         const filtered = ui.missionTag === 'ALL'
           ? listAll
-          : listAll.filter(function (m) { return m.tag === ui.missionTag; });
+          : ui.missionTag === 'FORBIDDEN'
+            ? listAll.filter(function (m) { return m.type === 'forbidden'; })
+            : listAll.filter(function (m) { return m.tag === ui.missionTag; });
 
         const pills = PERIODS.map(function (p) {
           return '<button type="button" class="period-pill ' + (period === p ? 'active' : '') + '" data-act="set-period" data-val="' + p + '">' + PERIOD_LABELS[p] + '</button>';
@@ -1113,21 +1118,50 @@
           return '<span class="p-dot ' + (period === p ? 'active' : '') + '"></span>';
         }).join('');
 
-        const tagChips = ['ALL'].concat(state.tags).map(function (t) {
-          const label = t === 'ALL' ? 'すべて' : t;
-          return '<button type="button" class="chip ' + (ui.missionTag === t ? 'active' : '') + '" data-act="set-mtag" data-val="' + esc(t) + '">' + esc(label) + '</button>';
-        }).join('');
+        const tagChips =
+          '<button type="button" class="chip ' + (ui.missionTag === 'ALL' ? 'active' : '') + '" data-act="set-mtag" data-val="ALL">すべて</button>' +
+          '<button type="button" class="chip danger ' + (ui.missionTag === 'FORBIDDEN' ? 'active' : '') + '" data-act="set-mtag" data-val="FORBIDDEN">⛔ 禁止項目</button>' +
+          state.tags.map(function (t) {
+            return '<button type="button" class="chip ' + (ui.missionTag === t ? 'active' : '') + '" data-act="set-mtag" data-val="' + esc(t) + '">' + esc(t) + '</button>';
+          }).join('');
 
         let bonusStatusHtml = '';
         if (!cfg.enabled) {
           bonusStatusHtml = '<span class="muted">マイルストーンボーナス: オフ</span>';
         } else if (isClaimed) {
-          bonusStatusHtml = '<span class="badge badge-ok" style="font-size:11px;padding:3px 9px;">ボーナス獲得済み +' + claimedAmt.toLocaleString() + ' PT</span>';
+          bonusStatusHtml = '<span class="badge badge-ok" style="font-size:11px;padding:3px 9px;">達成済み +' + claimedAmt.toLocaleString() + ' PT / 上限なし</span>';
         } else {
           bonusStatusHtml = '<span class="muted">ボーナス(+' + cfg.bonus.toLocaleString() + ' PT)まであと <strong style="color:#fde68a;">' + remainPT.toLocaleString() + ' PT</strong></span>';
         }
 
         const cards = filtered.length ? filtered.map(function (m, idx) {
+          const isForb = m.type === 'forbidden';
+          if (isForb) {
+            return (
+              '<div class="card forbidden-card">' +
+                '<div class="row-between" style="margin-bottom:6px;">' +
+                  '<div class="row-gap">' +
+                    '<span class="badge badge-pen">⛔ 禁止 -' + m.points.toLocaleString() + ' PT</span>' +
+                    '<span class="badge">' + esc(m.tag) + '</span>' +
+                  '</div>' +
+                  '<div class="row-gap">' +
+                    '<button type="button" class="btn btn-sm" data-act="move-m" data-id="' + m.id + '" data-dir="-1" ' + (idx === 0 ? 'disabled' : '') + '>▲</button>' +
+                    '<button type="button" class="btn btn-sm" data-act="move-m" data-id="' + m.id + '" data-dir="1" ' + (idx === filtered.length - 1 ? 'disabled' : '') + '>▼</button>' +
+                    '<button type="button" class="btn btn-sm" data-act="edit-m" data-id="' + m.id + '">編集</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="item-title">' + esc(m.title) + '</div>' +
+                '<div class="row-between" style="margin-top:8px;">' +
+                  '<span class="muted" style="color:#fda4af;font-weight:800;">違反回数: ' + m.current + '回 (累計 -' + (m.current * m.points).toLocaleString() + ' PT)</span>' +
+                  '<div class="row-gap">' +
+                    '<button type="button" class="counter-btn" data-act="dec-m" data-id="' + m.id + '">−1</button>' +
+                    '<button type="button" class="counter-btn violation" data-act="inc-m" data-id="' + m.id + '">違反 +1</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+
           const done = m.current >= m.target;
           const mPct = Math.min(100, Math.round((m.current / m.target) * 100));
           return (
@@ -1159,7 +1193,7 @@
               '</div>' +
             '</div>'
           );
-        }).join('') : '<div class="empty-box">ミッションがありません。右下の「＋」から追加できます。</div>';
+        }).join('') : '<div class="empty-box">項目がありません。右下の「＋」からミッションや禁止項目を追加できます。</div>';
 
         const dateBar = period === 'daily'
           ? '<div class="card" style="padding:10px 12px;"><div class="row-between"><span class="muted" style="font-weight:800;">対象日</span><input type="date" class="input" id="mission-date-input" value="' + esc(ui.missionDate) + '" style="width:auto;padding:6px 10px;" /></div></div>'
@@ -1183,14 +1217,11 @@
               '<button type="button" class="btn btn-sm btn-gold" data-act="open-bonus">ボーナス設定</button>' +
             '</div>' +
             '<div class="row-between" style="align-items:baseline;margin-top:4px;">' +
-              '<div class="gauge-val">' + earnedPT.toLocaleString() + ' <span class="gauge-sub">PT' + (cfg.enabled ? ' / 目標 ' + cfg.threshold.toLocaleString() : '') + '</span></div>' +
+              '<div class="gauge-val">' + netPT.toLocaleString() + ' <span class="gauge-sub">PT' + (cfg.enabled ? ' / 目標 ' + cfg.threshold.toLocaleString() : '') + '</span></div>' +
               (cfg.enabled ? '<span class="badge badge-pts" style="font-size:11px;padding:3px 9px;">' + pct + '%</span>' : '') +
             '</div>' +
             (cfg.enabled ? '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%;"></div></div>' : '') +
-            '<div class="row-between" style="margin-top:8px;">' +
-              bonusStatusHtml +
-              (isClaimed ? '<span class="muted" style="color:#6ee7b7;font-weight:800;">以降も上限なしで加算</span>' : '') +
-            '</div>' +
+            '<div class="row-between" style="margin-top:8px;">' + bonusStatusHtml + '</div>' +
           '</section>' +
           dateBar +
           '<div class="scroll-chips">' + tagChips + '</div>' +
@@ -1215,12 +1246,12 @@
                 '<span class="muted">達成率 ' + pct + '%</span>' +
                 '<span class="muted" style="font-weight:800;">' + g.current + ' / ' + g.target + '</span>' +
               '</div>' +
-              '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%;"></div></div>' +
-              '<div class="row-between" style="margin-top:10px;">' +
-                '<span class="muted">ステップ調整</span>' +
+              '<input type="range" class="goal-slider" data-goal-slider="' + g.id + '" min="0" max="' + g.target + '" value="' + g.current + '" />' +
+              '<div class="row-between" style="margin-top:8px;">' +
+                '<span class="muted">進捗調整</span>' +
                 '<div class="row-gap">' +
-                  '<button type="button" class="counter-btn" data-act="dec-g" data-id="' + g.id + '">−10</button>' +
-                  '<button type="button" class="counter-btn plus" data-act="inc-g" data-id="' + g.id + '">+10</button>' +
+                  '<button type="button" class="counter-btn" data-act="dec-g" data-id="' + g.id + '">−1</button>' +
+                  '<button type="button" class="counter-btn plus" data-act="inc-g" data-id="' + g.id + '">+1</button>' +
                 '</div>' +
               '</div>' +
             '</div>'
@@ -1320,7 +1351,7 @@
         }
 
         const hist = state.redemptions.slice(0, 15).map(function (h) {
-          return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>' + esc(h.title) + ' <span class="muted">(' + esc(h.date) + ')</span></span><span style="color:#fca5a5;font-weight:800;">-' + h.cost.toLocaleString() + ' PT</span></div>';
+          return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>' + esc(h.title) + ' <span class="muted">(' + esc(h.date) + ')</span></span><span style="color:#ff9aa3;font-weight:800;">-' + h.cost.toLocaleString() + ' PT</span></div>';
         }).join('');
 
         return banner + chips + sortBar + body + '<div class="card"><div class="section-title" style="margin-bottom:6px;">交換履歴</div>' + (hist || '<div class="muted">履歴なし</div>') + '</div>';
@@ -1379,6 +1410,7 @@
                   '<button type="button" class="btn btn-sm" data-act="edit-t" data-id="' + t.id + '">編集</button>' +
                 '</div>' +
               '</div>' +
+              (t.memo ? '<div class="memo-text">' + esc(t.memo) + '</div>' : '') +
             '</div>'
           );
         }).join('') : '<div class="empty-box">' + esc(ui.selectedDate) + ' のやりたいことはありません。</div>';
@@ -1420,7 +1452,7 @@
 
         openModal(
           '<div class="row-between"><span class="section-title">マイルストーンボーナス設定</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
-          '<div class="muted">達成ライン到達でボーナスPTを1回付与し、それ以降も上限なしで加算されます。</div>' +
+          '<div class="muted">達成ライン到達でボーナスPTを1回付与し、それ以降も上限なしで加算されます。禁止項目の違反で下回った場合は自動取り消しされます。</div>' +
           blocks +
           '<div class="row-between" style="margin-top:4px;">' +
             '<button type="button" class="btn btn-sm" id="b-reset-def">初期値に戻す</button>' +
@@ -1446,25 +1478,23 @@
             };
             evaluatePeriodBonus(p, false);
           });
-          save();
-          closeModal();
-          render();
-          showToast('ボーナス設定を保存しました');
+          save(); closeModal(); render(); showToast('ボーナス設定を保存しました');
         };
       }
 
       function openMissionModal(existing) {
-        const m = existing || { id: '', period: state.ui.missionPeriod, title: '', points: 100, target: 1, tag: state.tags[0] || '#生活', time: '' };
+        const m = existing || { id: '', period: state.ui.missionPeriod, type: 'normal', title: '', points: 100, target: 1, tag: state.tags[0] || '#生活', time: '' };
         openModal(
-          '<div class="row-between"><span class="section-title">' + (existing ? 'ミッションを編集' : 'ミッションを追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">タイトル</label><input class="input" id="f-m-title" value="' + esc(m.title) + '" placeholder="例: 水を2L飲む" /></div>' +
+          '<div class="row-between"><span class="section-title">' + (existing ? '項目を編集' : 'ミッション / 禁止項目を追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">種別</label><select class="input" id="f-m-type"><option value="normal" ' + (m.type === 'normal' ? 'selected' : '') + '>通常ミッション (+PT)</option><option value="forbidden" ' + (m.type === 'forbidden' ? 'selected' : '') + '>⛔ 禁止項目 (違反で -PT)</option></select></div>' +
+          '<div class="field-group"><label class="field-label">タイトル</label><input class="input" id="f-m-title" value="' + esc(m.title) + '" placeholder="例: 水を2L飲む / 夜更かし" /></div>' +
           '<div class="grid-2">' +
             '<div class="field-group"><label class="field-label">期間</label><select class="input" id="f-m-period">' + PERIODS.map(function (p) { return '<option value="' + p + '" ' + (m.period === p ? 'selected' : '') + '>' + PERIOD_LABELS[p] + '</option>'; }).join('') + '</select></div>' +
             '<div class="field-group"><label class="field-label">タグ</label><select class="input" id="f-m-tag">' + state.tags.map(function (t) { return '<option value="' + esc(t) + '" ' + (m.tag === t ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
           '</div>' +
           '<div class="grid-2">' +
-            '<div class="field-group"><label class="field-label">ポイント</label><input type="number" class="input" id="f-m-pts" value="' + m.points + '" min="0" /></div>' +
-            '<div class="field-group"><label class="field-label">目標回数</label><input type="number" class="input" id="f-m-target" value="' + m.target + '" min="1" /></div>' +
+            '<div class="field-group"><label class="field-label">ポイント (増減値)</label><input type="number" class="input" id="f-m-pts" value="' + m.points + '" min="0" /></div>' +
+            '<div class="field-group" id="f-m-target-wrap"><label class="field-label">目標回数</label><input type="number" class="input" id="f-m-target" value="' + m.target + '" min="1" /></div>' +
           '</div>' +
           '<div class="field-group"><label class="field-label">時刻 (任意)</label><input type="time" class="input" id="f-m-time" value="' + esc(m.time) + '" /></div>' +
           '<div class="row-between" style="margin-top:6px;">' +
@@ -1472,25 +1502,37 @@
             '<button type="button" class="btn btn-gold" id="f-m-save">保存</button>' +
           '</div>'
         );
+
+        const typeSel = document.getElementById('f-m-type');
+        const tgtWrap = document.getElementById('f-m-target-wrap');
+        function syncTypeUI() {
+          tgtWrap.style.opacity = typeSel.value === 'forbidden' ? '0.45' : '1';
+        }
+        typeSel.onchange = syncTypeUI;
+        syncTypeUI();
+
         document.getElementById('m-close').onclick = closeModal;
         document.getElementById('f-m-save').onclick = function () {
           const title = document.getElementById('f-m-title').value.trim();
           if (!title) return showToast('タイトルを入力してください');
           const oldPeriod = existing ? existing.period : null;
           const newPeriod = document.getElementById('f-m-period').value;
+          const newType = typeSel.value === 'forbidden' ? 'forbidden' : 'normal';
           const newPts = Math.max(0, Number(document.getElementById('f-m-pts').value) || 0);
           const newTarget = Math.max(1, Number(document.getElementById('f-m-target').value) || 1);
           const newCurrent = existing ? existing.current : 0;
 
           if (existing) {
-            const wasDone = existing.current >= existing.target;
-            const nowDone = newCurrent >= newTarget;
-            if (wasDone) state.points = Math.max(0, state.points - existing.points);
-            if (nowDone) state.points += newPts;
+            if (existing.type === 'forbidden') state.points += existing.current * existing.points;
+            else if (existing.current >= existing.target) state.points = Math.max(0, state.points - existing.points);
+
+            if (newType === 'forbidden') state.points = Math.max(0, state.points - (newCurrent * newPts));
+            else if (newCurrent >= newTarget) state.points += newPts;
           }
 
           const item = {
             id: existing ? existing.id : uid('m'),
+            type: newType,
             title: title,
             period: newPeriod,
             tag: document.getElementById('f-m-tag').value,
@@ -1500,20 +1542,17 @@
             time: document.getElementById('f-m-time').value,
             order: existing ? existing.order : state.missions.length
           };
-          if (existing) {
-            state.missions = state.missions.map(function (x) { return x.id === existing.id ? item : x; });
-          } else {
-            state.missions.push(item);
-          }
+          if (existing) state.missions = state.missions.map(function (x) { return x.id === existing.id ? item : x; });
+          else state.missions.push(item);
+
           if (oldPeriod && oldPeriod !== newPeriod) evaluatePeriodBonus(oldPeriod, false);
           evaluatePeriodBonus(newPeriod, false);
           save(); closeModal(); render(); showToast('保存しました');
         };
         if (existing) {
           document.getElementById('f-m-del').onclick = function () {
-            if (existing.current >= existing.target) {
-              state.points = Math.max(0, state.points - existing.points);
-            }
+            if (existing.type === 'forbidden') state.points += existing.current * existing.points;
+            else if (existing.current >= existing.target) state.points = Math.max(0, state.points - existing.points);
             state.missions = state.missions.filter(function (x) { return x.id !== existing.id; });
             evaluatePeriodBonus(existing.period, false);
             save(); closeModal(); render(); showToast('削除しました');
@@ -1530,7 +1569,7 @@
             '<div class="field-group"><label class="field-label">現在値</label><input type="number" class="input" id="f-g-cur" value="' + g.current + '" /></div>' +
             '<div class="field-group"><label class="field-label">目標値</label><input type="number" class="input" id="f-g-tgt" value="' + g.target + '" min="1" /></div>' +
           '</div>' +
-          '<div class="field-group"><label class="field-label">タグ</label><select class="input" id="f-g-tag">' + state.tags.map(function (t) { return '<option value="' + esc(t) + '" ' + (g.tag === t ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field-group"><label class="field-label">カテゴリ</label><select class="input" id="f-g-tag">' + state.tags.map(function (t) { return '<option value="' + esc(t) + '" ' + (g.tag === t ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
           '<div class="row-between" style="margin-top:6px;">' +
             (existing ? '<button type="button" class="btn btn-danger" id="f-g-del">削除</button>' : '<span></span>') +
             '<button type="button" class="btn btn-gold" id="f-g-save">保存</button>' +
@@ -1602,7 +1641,7 @@
       }
 
       function openTodoModal(existing) {
-        const t = existing || { id: '', title: '', date: state.ui.selectedDate, priority: 'medium', done: false };
+        const t = existing || { id: '', title: '', date: state.ui.selectedDate, priority: 'medium', memo: '', done: false };
         openModal(
           '<div class="row-between"><span class="section-title">' + (existing ? 'やりたいことを編集' : 'やりたいことを追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
           '<div class="field-group"><label class="field-label">内容</label><input class="input" id="f-t-title" value="' + esc(t.title) + '" /></div>' +
@@ -1610,6 +1649,7 @@
             '<div class="field-group"><label class="field-label">日付</label><input type="date" class="input" id="f-t-date" value="' + esc(t.date) + '" /></div>' +
             '<div class="field-group"><label class="field-label">優先順位</label><select class="input" id="f-t-pri"><option value="high" ' + (t.priority === 'high' ? 'selected' : '') + '>高</option><option value="medium" ' + (t.priority === 'medium' ? 'selected' : '') + '>中</option><option value="low" ' + (t.priority === 'low' ? 'selected' : '') + '>低</option></select></div>' +
           '</div>' +
+          '<div class="field-group"><label class="field-label">メモ (任意)</label><textarea class="textarea" id="f-t-memo" rows="2" placeholder="補足や詳細など">' + esc(t.memo) + '</textarea></div>' +
           '<div class="row-between" style="margin-top:6px;">' +
             (existing ? '<button type="button" class="btn btn-danger" id="f-t-del">削除</button>' : '<span></span>') +
             '<button type="button" class="btn btn-gold" id="f-t-save">保存</button>' +
@@ -1625,6 +1665,7 @@
             title: title,
             date: dk,
             priority: document.getElementById('f-t-pri').value,
+            memo: document.getElementById('f-t-memo').value.trim(),
             done: existing ? existing.done : false,
             order: existing ? existing.order : state.todos.length
           };
@@ -1644,13 +1685,16 @@
         openModal(
           '<div class="row-between"><span class="section-title">設定・バックアップ</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
           '<div class="field-group"><label class="field-label">ポイントルール</label><button type="button" class="btn btn-gold" id="btn-open-bonus">マイルストーンボーナス設定を開く</button></div>' +
-          '<div class="field-group"><label class="field-label">データエクスポート (JSON)</label><button type="button" class="btn btn-primary" id="btn-export">バックアップをコピー</button></div>' +
-          '<div class="field-group"><label class="field-label">データインポート (JSONを貼り付け)</label><textarea class="textarea" id="f-import" rows="4" placeholder="{\n  ... \n}"></textarea><button type="button" class="btn btn-emerald" id="btn-import">インポート実行</button></div>' +
+          '<div class="grid-2">' +
+            '<button type="button" class="btn btn-primary" id="btn-export-copy">JSONをコピー</button>' +
+            '<button type="button" class="btn btn-primary" id="btn-export-dl">JSONをダウンロード</button>' +
+          '</div>' +
+          '<div class="field-group"><label class="field-label">データインポート (JSONを貼り付け)</label><textarea class="textarea" id="f-import" rows="4" placeholder="{ ... }"></textarea><button type="button" class="btn btn-emerald" id="btn-import">インポート実行</button></div>' +
           '<div class="field-group" style="border-top:1px solid var(--line);padding-top:10px;"><label class="field-label">初期化</label><button type="button" class="btn btn-danger" id="btn-reset">全データをリセット</button></div>'
         );
         document.getElementById('m-close').onclick = closeModal;
         document.getElementById('btn-open-bonus').onclick = openBonusModal;
-        document.getElementById('btn-export').onclick = function () {
+        document.getElementById('btn-export-copy').onclick = function () {
           try {
             const ta = document.createElement('textarea');
             ta.value = JSON.stringify(state);
@@ -1660,6 +1704,20 @@
             document.body.removeChild(ta);
             showToast('JSONをコピーしました');
           } catch (e) { showToast('コピーに失敗しました'); }
+        };
+        document.getElementById('btn-export-dl').onclick = function () {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'spur-backup-' + dateKey() + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('バックアップを保存しました');
+          } catch (e) { showToast('保存に失敗しました'); }
         };
         document.getElementById('btn-import').onclick = function () {
           try {
@@ -1674,7 +1732,7 @@
         };
       }
 
-      /* Render & Event Wiring */
+      /* Render & Events */
       function render() {
         document.getElementById('live-date').textContent = formatJP(new Date());
         document.getElementById('points-display').textContent = state.points.toLocaleString();
@@ -1710,6 +1768,13 @@
           };
         }
 
+        document.querySelectorAll('[data-goal-slider]').forEach(function (sl) {
+          sl.oninput = function () {
+            const g = state.goals.find(function (x) { return x.id === sl.dataset.goalSlider; });
+            if (g) { g.current = Number(sl.value); save(); render(); }
+          };
+        });
+
         document.querySelectorAll('[data-act]').forEach(function (el) {
           el.onclick = function () {
             const act = el.dataset.act;
@@ -1730,7 +1795,15 @@
               save(); render();
             } else if (act === 'inc-m') {
               const m = state.missions.find(function (x) { return x.id === id; });
-              if (m && m.current < m.target) {
+              if (!m) return;
+              if (m.type === 'forbidden') {
+                m.current += 1;
+                state.points = Math.max(0, state.points - m.points);
+                state.violationLogs.unshift({ id: uid('v'), title: m.title, points: m.points, date: dateKey() });
+                showToast('⛔ 違反 -' + m.points.toLocaleString() + ' PT');
+                evaluatePeriodBonus(m.period, false);
+                save(); render();
+              } else if (m.current < m.target) {
                 m.current += 1;
                 if (m.current >= m.target) {
                   state.points += m.points;
@@ -1741,7 +1814,14 @@
               }
             } else if (act === 'dec-m') {
               const m = state.missions.find(function (x) { return x.id === id; });
-              if (m && m.current > 0) {
+              if (!m || m.current <= 0) return;
+              if (m.type === 'forbidden') {
+                m.current -= 1;
+                state.points += m.points;
+                showToast('違反を取り消しました (+' + m.points.toLocaleString() + ' PT)');
+                evaluatePeriodBonus(m.period, false);
+                save(); render();
+              } else {
                 const wasDone = m.current >= m.target;
                 m.current -= 1;
                 if (wasDone) {
@@ -1765,7 +1845,7 @@
             } else if (act === 'inc-g' || act === 'dec-g') {
               const g = state.goals.find(function (x) { return x.id === id; });
               if (g) {
-                g.current = Math.max(0, Math.min(g.target, g.current + (act === 'inc-g' ? 10 : -10)));
+                g.current = Math.max(0, Math.min(g.target, g.current + (act === 'inc-g' ? 1 : -1)));
                 save(); render();
               }
             } else if (act === 'edit-g') {
