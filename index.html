@@ -64,7 +64,7 @@
       position: relative;
     }
 
-    /* Header with Safe Area Top */
+    /* Sticky Top Header with Safe Area Top */
     .topbar {
       position: sticky;
       top: 0;
@@ -153,7 +153,7 @@
       cursor: pointer;
     }
 
-    /* Main Content */
+    /* Main Content Area */
     .content {
       flex: 1;
       padding: 12px 12px calc(var(--safe-bottom) + 96px);
@@ -174,6 +174,16 @@
     .card.done-card {
       border-color: rgba(16, 185, 129, 0.45);
       opacity: 0.92;
+    }
+
+    .card.bonus-card {
+      background: linear-gradient(145deg, #16244f 0%, #101b3d 100%);
+      border-color: rgba(245, 183, 0, 0.38);
+    }
+
+    .card.bonus-card.claimed {
+      border-color: rgba(16, 185, 129, 0.75);
+      background: linear-gradient(145deg, #112a3e 0%, #101b3d 100%);
     }
 
     .row-between {
@@ -204,10 +214,11 @@
     }
 
     .gauge-val {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
+      line-height: 1.2;
     }
 
     .gauge-sub {
@@ -230,6 +241,7 @@
       background: linear-gradient(90deg, var(--sky) 0%, var(--emerald) 100%);
       transition: width 0.25s ease;
     }
+
     .bar-fill.full {
       background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
     }
@@ -278,6 +290,7 @@
       cursor: pointer;
       text-align: center;
     }
+
     .period-pill.active {
       background: var(--navy);
       color: #ffffff;
@@ -290,12 +303,14 @@
       gap: 6px;
       margin-top: 6px;
     }
+
     .p-dot {
       width: 18px;
       height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
     }
+
     .p-dot.active { background: var(--gold); }
 
     /* Filter Chips & Buttons */
@@ -306,6 +321,7 @@
       padding-bottom: 2px;
       scrollbar-width: none;
     }
+
     .scroll-chips::-webkit-scrollbar { display: none; }
 
     .chip {
@@ -320,6 +336,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
     .chip.active { background: var(--sky); color: #061224; border-color: var(--sky); }
     .chip.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
 
@@ -338,6 +355,7 @@
       gap: 4px;
       flex-shrink: 0;
     }
+
     .btn:active, button:active { transform: scale(0.97); }
     .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
     .btn-primary { background: var(--sky); color: #061224; border-color: transparent; }
@@ -366,6 +384,7 @@
       background: rgba(255, 255, 255, 0.08);
       color: #dbeafe;
     }
+
     .badge-pts { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
     .badge-time { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
     .badge-ok { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
@@ -379,6 +398,7 @@
       color: #ffffff;
       word-break: break-word;
     }
+
     .item-title.strike { text-decoration: line-through; color: var(--muted); }
 
     .counter-btn {
@@ -392,10 +412,11 @@
       font-size: 13px;
       cursor: pointer;
     }
+
     .counter-btn.plus { background: var(--sky); color: #061224; border-color: transparent; padding: 0 12px; }
     .counter-btn.plus.done { background: var(--emerald); color: #042117; }
 
-    /* Reward Accordions (Default Closed) */
+    /* Rewards */
     .points-banner {
       background: linear-gradient(135deg, rgba(245, 183, 0, 0.22) 0%, rgba(19, 34, 87, 0.96) 100%);
       border: 1px solid rgba(245, 183, 0, 0.78);
@@ -409,6 +430,7 @@
       background: var(--panel);
       overflow: hidden;
     }
+
     .cat-header {
       width: 100%;
       border: none;
@@ -423,6 +445,7 @@
       cursor: pointer;
       text-align: left;
     }
+
     .cat-body {
       padding: 10px;
       display: flex;
@@ -444,6 +467,7 @@
       font-size: 15px;
       cursor: pointer;
     }
+
     .fav-btn.active {
       color: var(--gold);
       border-color: rgba(245, 183, 0, 0.75);
@@ -457,7 +481,9 @@
       gap: 4px;
       text-align: center;
     }
+
     .cal-dow { font-size: 10px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+
     .cal-day {
       height: 42px;
       border-radius: 10px;
@@ -473,6 +499,7 @@
       cursor: pointer;
       gap: 2px;
     }
+
     .cal-day.today { border-color: rgba(56, 189, 248, 0.8); }
     .cal-day.selected { background: var(--gold); color: var(--navy); border-color: var(--gold); }
     .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sky); }
@@ -493,13 +520,14 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
     .todo-check.checked {
       background: var(--emerald);
       border-color: var(--emerald);
       color: #042117;
     }
 
-    /* FAB & Bottom Nav */
+    /* FAB & Bottom Navigation */
     .fab {
       position: fixed;
       bottom: calc(var(--safe-bottom) + 74px);
@@ -551,6 +579,7 @@
       font-weight: 900;
       cursor: pointer;
     }
+
     .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
 
     /* Toast */
@@ -572,9 +601,10 @@
       max-width: 92%;
       text-align: center;
     }
+
     .toast.show { display: block; }
 
-    /* Modal Sheet */
+    /* Non-overlapping Modal Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -585,6 +615,7 @@
       justify-content: center;
       padding-top: calc(var(--safe-top) + 14px);
     }
+
     .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
@@ -607,11 +638,13 @@
       gap: 5px;
       min-width: 0;
     }
+
     .field-label {
       font-size: 11px;
       font-weight: 800;
       color: var(--muted);
     }
+
     .input, .textarea {
       width: 100%;
       min-width: 0;
@@ -623,10 +656,39 @@
       font-size: 13px;
       font-family: inherit;
     }
+
+    .bonus-period-box {
+      border: 1px solid var(--line);
+      background: rgba(9, 15, 34, 0.72);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+    }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
     @media (max-width: 390px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
+
     .empty-box {
       text-align: center;
       padding: 22px 14px;
@@ -680,8 +742,8 @@
     (function () {
       'use strict';
 
-      const LS_KEY = 'spur_pwa_state_v5';
-      const IDB_NAME = 'spur_pwa_idb_v5';
+      const LS_KEY = 'spur_pwa_state_v6';
+      const IDB_NAME = 'spur_pwa_idb_v6';
       const IDB_STORE = 'kv';
       const IDB_KEY = 'state';
 
@@ -718,22 +780,47 @@
         return dt.getFullYear() + '-' + p2(dt.getMonth() + 1);
       }
 
+      function weekKey(d) {
+        const dt = d ? new Date(d.getTime()) : new Date();
+        dt.setHours(0, 0, 0, 0);
+        const day = dt.getDay() || 7;
+        dt.setDate(dt.getDate() + 4 - day);
+        const yearStart = new Date(dt.getFullYear(), 0, 1);
+        const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+        return dt.getFullYear() + '-W' + p2(weekNo);
+      }
+
+      function periodBucketKey(period) {
+        if (period === 'daily') return 'daily:' + state.ui.missionDate;
+        if (period === 'weekly') return 'weekly:' + weekKey(new Date());
+        return 'monthly:' + monthKey(new Date());
+      }
+
       function formatJP(d) {
         const dt = d || new Date();
         return dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日(' + DOW[dt.getDay()] + ')';
+      }
+
+      function createDefaultBonusConfig() {
+        return {
+          daily: { enabled: true, threshold: 1000, bonus: 500 },
+          weekly: { enabled: true, threshold: 5000, bonus: 2000 },
+          monthly: { enabled: true, threshold: 20000, bonus: 8000 }
+        };
       }
 
       function createDefaultState() {
         const today = dateKey();
         return {
           points: 0,
-          caps: { daily: 400, weekly: 1200, monthly: 3000 },
+          periodBonus: createDefaultBonusConfig(),
+          bonusClaimed: {},
           tags: DEFAULT_TAGS.slice(),
           missions: [
-            { id: 'm1', period: 'daily', title: '水を2L飲む', points: 100, target: 1, current: 0, tag: '#ボディメイク', time: '09:00', order: 0 },
-            { id: 'm2', period: 'daily', title: '寝る前ストレッチ', points: 80, target: 1, current: 0, tag: '#ボディメイク', time: '22:30', order: 1 },
-            { id: 'm3', period: 'weekly', title: 'ランニング', points: 150, target: 3, current: 0, tag: '#ボディメイク', time: '', order: 0 },
-            { id: 'm4', period: 'monthly', title: '本を1冊読む', points: 500, target: 1, current: 0, tag: '#仕事', time: '', order: 0 }
+            { id: 'm1', period: 'daily', title: '水を2L飲む', points: 250, target: 1, current: 0, tag: '#ボディメイク', time: '09:00', order: 0 },
+            { id: 'm2', period: 'daily', title: '寝る前ストレッチ', points: 200, target: 1, current: 0, tag: '#ボディメイク', time: '22:30', order: 1 },
+            { id: 'm3', period: 'weekly', title: 'ランニング', points: 500, target: 3, current: 0, tag: '#ボディメイク', time: '', order: 0 },
+            { id: 'm4', period: 'monthly', title: '本を1冊読む', points: 1000, target: 1, current: 0, tag: '#仕事', time: '', order: 0 }
           ],
           goals: [
             { id: 'g1', title: '理想の体型・習慣を定着させる', current: 20, target: 100, tag: '#理想' }
@@ -764,11 +851,28 @@
         };
       }
 
+      function normalizeBonusEntry(raw, fallback) {
+        const src = raw && typeof raw === 'object' ? raw : {};
+        return {
+          enabled: typeof src.enabled === 'boolean' ? src.enabled : fallback.enabled,
+          threshold: Math.max(1, Number(src.threshold) || fallback.threshold),
+          bonus: Math.max(0, Number(src.bonus) >= 0 && src.bonus !== '' && src.bonus != null ? Number(src.bonus) : fallback.bonus)
+        };
+      }
+
       function normalizeState(raw) {
         const def = createDefaultState();
         const s = raw && typeof raw === 'object' ? raw : {};
         const uiRaw = s.ui && typeof s.ui === 'object' ? s.ui : {};
         const today = dateKey();
+
+        const bonusDef = createDefaultBonusConfig();
+        const pbRaw = s.periodBonus && typeof s.periodBonus === 'object' ? s.periodBonus : {};
+        const periodBonus = {
+          daily: normalizeBonusEntry(pbRaw.daily, bonusDef.daily),
+          weekly: normalizeBonusEntry(pbRaw.weekly, bonusDef.weekly),
+          monthly: normalizeBonusEntry(pbRaw.monthly, bonusDef.monthly)
+        };
 
         const missions = Array.isArray(s.missions)
           ? s.missions.map(function (m, i) {
@@ -830,11 +934,8 @@
 
         return {
           points: Math.max(0, Number(s.points) || 0),
-          caps: {
-            daily: Math.max(1, Number(s.caps && s.caps.daily) || 400),
-            weekly: Math.max(1, Number(s.caps && s.caps.weekly) || 1200),
-            monthly: Math.max(1, Number(s.caps && s.caps.monthly) || 3000)
-          },
+          periodBonus: periodBonus,
+          bonusClaimed: (s.bonusClaimed && typeof s.bonusClaimed === 'object') ? s.bonusClaimed : {},
           tags: Array.isArray(s.tags) && s.tags.length ? s.tags.slice() : DEFAULT_TAGS.slice(),
           missions: missions,
           goals: goals,
@@ -858,7 +959,7 @@
         };
       }
 
-      /* Multi-tier Storage: localStorage + IndexedDB */
+      /* Multi-tier Persistence: localStorage + IndexedDB */
       function readLocal() {
         try {
           const raw = localStorage.getItem(LS_KEY);
@@ -919,6 +1020,44 @@
         writeIDB(state);
       }
 
+      /* Unlimited Points + Milestone Bonus Recalculation */
+      function getPeriodEarnedPT(period) {
+        return state.missions
+          .filter(function (m) { return m.period === period && m.current >= m.target; })
+          .reduce(function (sum, m) { return sum + m.points; }, 0);
+      }
+
+      function evaluatePeriodBonus(period, silent) {
+        const cfg = state.periodBonus[period];
+        const key = periodBucketKey(period);
+        const earned = getPeriodEarnedPT(period);
+        const prevClaimedAmount = Number(state.bonusClaimed[key]) || 0;
+
+        if (!cfg || !cfg.enabled || cfg.bonus <= 0) {
+          if (prevClaimedAmount > 0) {
+            state.points = Math.max(0, state.points - prevClaimedAmount);
+            delete state.bonusClaimed[key];
+          }
+          return;
+        }
+
+        if (earned >= cfg.threshold) {
+          if (prevClaimedAmount === 0) {
+            state.points += cfg.bonus;
+            state.bonusClaimed[key] = cfg.bonus;
+            if (!silent) showToast('🎉 ' + PERIOD_LABELS[period] + 'ボーナス +' + cfg.bonus.toLocaleString() + ' PT 獲得！');
+          } else if (prevClaimedAmount !== cfg.bonus) {
+            const diff = cfg.bonus - prevClaimedAmount;
+            state.points = Math.max(0, state.points + diff);
+            state.bonusClaimed[key] = cfg.bonus;
+          }
+        } else if (prevClaimedAmount > 0) {
+          state.points = Math.max(0, state.points - prevClaimedAmount);
+          delete state.bonusClaimed[key];
+          if (!silent) showToast(PERIOD_LABELS[period] + 'ボーナスを取り消しました (-' + prevClaimedAmount.toLocaleString() + ' PT)');
+        }
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -926,7 +1065,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
 
       function closeModal() {
@@ -946,7 +1085,7 @@
         if (e.target === this) closeModal();
       });
 
-      /* Rendering Functions */
+      /* Views */
       function renderMissions() {
         const ui = state.ui;
         const period = ui.missionPeriod;
@@ -954,12 +1093,13 @@
           .filter(function (m) { return m.period === period; })
           .sort(function (a, b) { return a.order - b.order; });
 
-        const earnedPT = listAll.reduce(function (sum, m) {
-          if (m.current >= m.target) return sum + m.points;
-          return sum;
-        }, 0);
-        const cap = state.caps[period] || 400;
-        const pct = Math.min(100, Math.round((earnedPT / cap) * 100));
+        const earnedPT = getPeriodEarnedPT(period);
+        const cfg = state.periodBonus[period];
+        const bKey = periodBucketKey(period);
+        const claimedAmt = Number(state.bonusClaimed[bKey]) || 0;
+        const isClaimed = claimedAmt > 0;
+        const pct = cfg.enabled ? Math.min(100, Math.round((earnedPT / cfg.threshold) * 100)) : 0;
+        const remainPT = Math.max(0, cfg.threshold - earnedPT);
 
         const filtered = ui.missionTag === 'ALL'
           ? listAll
@@ -978,6 +1118,15 @@
           return '<button type="button" class="chip ' + (ui.missionTag === t ? 'active' : '') + '" data-act="set-mtag" data-val="' + esc(t) + '">' + esc(label) + '</button>';
         }).join('');
 
+        let bonusStatusHtml = '';
+        if (!cfg.enabled) {
+          bonusStatusHtml = '<span class="muted">マイルストーンボーナス: オフ</span>';
+        } else if (isClaimed) {
+          bonusStatusHtml = '<span class="badge badge-ok" style="font-size:11px;padding:3px 9px;">ボーナス獲得済み +' + claimedAmt.toLocaleString() + ' PT</span>';
+        } else {
+          bonusStatusHtml = '<span class="muted">ボーナス(+' + cfg.bonus.toLocaleString() + ' PT)まであと <strong style="color:#fde68a;">' + remainPT.toLocaleString() + ' PT</strong></span>';
+        }
+
         const cards = filtered.length ? filtered.map(function (m, idx) {
           const done = m.current >= m.target;
           const mPct = Math.min(100, Math.round((m.current / m.target) * 100));
@@ -985,7 +1134,7 @@
             '<div class="card ' + (done ? 'done-card' : '') + '">' +
               '<div class="row-between" style="margin-bottom:6px;">' +
                 '<div class="row-gap">' +
-                  '<span class="badge badge-pts">+' + m.points + ' PT</span>' +
+                  '<span class="badge badge-pts">+' + m.points.toLocaleString() + ' PT</span>' +
                   (m.time ? '<span class="badge badge-time">🕒 ' + esc(m.time) + '</span>' : '') +
                   '<span class="badge">' + esc(m.tag) + '</span>' +
                 '</div>' +
@@ -1019,21 +1168,29 @@
         return (
           '<section>' +
             '<div class="period-switcher">' +
-              '<button type="button" class="arrow-btn" data-act="prev-period">‹</button>' +
+              '<button type="button" class="arrow-btn" data-act="prev-period" aria-label="前の期間">‹</button>' +
               '<div class="period-tabs">' + pills + '</div>' +
-              '<button type="button" class="arrow-btn" data-act="next-period">›</button>' +
+              '<button type="button" class="arrow-btn" data-act="next-period" aria-label="次の期間">›</button>' +
             '</div>' +
             '<div class="period-dots">' + dots + '</div>' +
           '</section>' +
-          '<section class="card">' +
-            '<div class="row-between">' +
-              '<div>' +
-                '<div class="muted" style="font-weight:800;">' + PERIOD_LABELS[period] + '活躍度</div>' +
-                '<div class="gauge-val">' + earnedPT + ' <span class="gauge-sub">/ ' + cap + ' PT</span></div>' +
+          '<section class="card bonus-card ' + (isClaimed ? 'claimed' : '') + '">' +
+            '<div class="row-between" style="margin-bottom:4px;">' +
+              '<div class="row-gap">' +
+                '<span class="muted" style="font-weight:900;color:#e2e8f0;">' + PERIOD_LABELS[period] + '獲得ポイント</span>' +
+                '<span class="badge badge-time">上限なし</span>' +
               '</div>' +
-              '<span class="badge badge-pts" style="font-size:12px;padding:4px 10px;">' + pct + '%</span>' +
+              '<button type="button" class="btn btn-sm btn-gold" data-act="open-bonus">ボーナス設定</button>' +
             '</div>' +
-            '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%;"></div></div>' +
+            '<div class="row-between" style="align-items:baseline;margin-top:4px;">' +
+              '<div class="gauge-val">' + earnedPT.toLocaleString() + ' <span class="gauge-sub">PT' + (cfg.enabled ? ' / 目標 ' + cfg.threshold.toLocaleString() : '') + '</span></div>' +
+              (cfg.enabled ? '<span class="badge badge-pts" style="font-size:11px;padding:3px 9px;">' + pct + '%</span>' : '') +
+            '</div>' +
+            (cfg.enabled ? '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%;"></div></div>' : '') +
+            '<div class="row-between" style="margin-top:8px;">' +
+              bonusStatusHtml +
+              (isClaimed ? '<span class="muted" style="color:#6ee7b7;font-weight:800;">以降も上限なしで加算</span>' : '') +
+            '</div>' +
           '</section>' +
           dateBar +
           '<div class="scroll-chips">' + tagChips + '</div>' +
@@ -1086,7 +1243,7 @@
           '<div class="card" style="padding:10px 12px;">' +
             '<div class="row-between">' +
               '<div class="row-gap">' +
-                '<span class="badge badge-pts">' + r.cost + ' PT</span>' +
+                '<span class="badge badge-pts">' + r.cost.toLocaleString() + ' PT</span>' +
                 '<span class="badge">' + esc(r.category) + '</span>' +
               '</div>' +
               '<div class="row-gap">' +
@@ -1163,7 +1320,7 @@
         }
 
         const hist = state.redemptions.slice(0, 15).map(function (h) {
-          return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>' + esc(h.title) + ' <span class="muted">(' + esc(h.date) + ')</span></span><span style="color:#fca5a5;font-weight:800;">-' + h.cost + ' PT</span></div>';
+          return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>' + esc(h.title) + ' <span class="muted">(' + esc(h.date) + ')</span></span><span style="color:#fca5a5;font-weight:800;">-' + h.cost.toLocaleString() + ' PT</span></div>';
         }).join('');
 
         return banner + chips + sortBar + body + '<div class="card"><div class="section-title" style="margin-bottom:6px;">交換履歴</div>' + (hist || '<div class="muted">履歴なし</div>') + '</div>';
@@ -1244,6 +1401,58 @@
       }
 
       /* Modals */
+      function openBonusModal() {
+        const blocks = PERIODS.map(function (p) {
+          const cfg = state.periodBonus[p];
+          return (
+            '<div class="bonus-period-box">' +
+              '<div class="row-between">' +
+                '<span class="section-title">' + PERIOD_LABELS[p] + '</span>' +
+                '<label class="toggle-label"><input type="checkbox" id="b-en-' + p + '" ' + (cfg.enabled ? 'checked' : '') + ' /><span>有効</span></label>' +
+              '</div>' +
+              '<div class="grid-2">' +
+                '<div class="field-group"><label class="field-label">達成ライン (PT)</label><input type="number" class="input" id="b-th-' + p + '" value="' + cfg.threshold + '" min="1" /></div>' +
+                '<div class="field-group"><label class="field-label">ボーナス (+PT)</label><input type="number" class="input" id="b-bo-' + p + '" value="' + cfg.bonus + '" min="0" /></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        openModal(
+          '<div class="row-between"><span class="section-title">マイルストーンボーナス設定</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="muted">達成ライン到達でボーナスPTを1回付与し、それ以降も上限なしで加算されます。</div>' +
+          blocks +
+          '<div class="row-between" style="margin-top:4px;">' +
+            '<button type="button" class="btn btn-sm" id="b-reset-def">初期値に戻す</button>' +
+            '<button type="button" class="btn btn-gold" id="b-save">保存して再計算</button>' +
+          '</div>'
+        );
+
+        document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('b-reset-def').onclick = function () {
+          const def = createDefaultBonusConfig();
+          PERIODS.forEach(function (p) {
+            document.getElementById('b-en-' + p).checked = def[p].enabled;
+            document.getElementById('b-th-' + p).value = def[p].threshold;
+            document.getElementById('b-bo-' + p).value = def[p].bonus;
+          });
+        };
+        document.getElementById('b-save').onclick = function () {
+          PERIODS.forEach(function (p) {
+            state.periodBonus[p] = {
+              enabled: document.getElementById('b-en-' + p).checked,
+              threshold: Math.max(1, Number(document.getElementById('b-th-' + p).value) || 1),
+              bonus: Math.max(0, Number(document.getElementById('b-bo-' + p).value) || 0)
+            };
+            evaluatePeriodBonus(p, false);
+          });
+          save();
+          closeModal();
+          render();
+          showToast('ボーナス設定を保存しました');
+        };
+      }
+
       function openMissionModal(existing) {
         const m = existing || { id: '', period: state.ui.missionPeriod, title: '', points: 100, target: 1, tag: state.tags[0] || '#生活', time: '' };
         openModal(
@@ -1254,7 +1463,7 @@
             '<div class="field-group"><label class="field-label">タグ</label><select class="input" id="f-m-tag">' + state.tags.map(function (t) { return '<option value="' + esc(t) + '" ' + (m.tag === t ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
           '</div>' +
           '<div class="grid-2">' +
-            '<div class="field-group"><label class="field-label">ポイント</label><input type="number" class="input" id="f-m-pts" value="' + m.points + '" /></div>' +
+            '<div class="field-group"><label class="field-label">ポイント</label><input type="number" class="input" id="f-m-pts" value="' + m.points + '" min="0" /></div>' +
             '<div class="field-group"><label class="field-label">目標回数</label><input type="number" class="input" id="f-m-target" value="' + m.target + '" min="1" /></div>' +
           '</div>' +
           '<div class="field-group"><label class="field-label">時刻 (任意)</label><input type="time" class="input" id="f-m-time" value="' + esc(m.time) + '" /></div>' +
@@ -1267,14 +1476,27 @@
         document.getElementById('f-m-save').onclick = function () {
           const title = document.getElementById('f-m-title').value.trim();
           if (!title) return showToast('タイトルを入力してください');
+          const oldPeriod = existing ? existing.period : null;
+          const newPeriod = document.getElementById('f-m-period').value;
+          const newPts = Math.max(0, Number(document.getElementById('f-m-pts').value) || 0);
+          const newTarget = Math.max(1, Number(document.getElementById('f-m-target').value) || 1);
+          const newCurrent = existing ? existing.current : 0;
+
+          if (existing) {
+            const wasDone = existing.current >= existing.target;
+            const nowDone = newCurrent >= newTarget;
+            if (wasDone) state.points = Math.max(0, state.points - existing.points);
+            if (nowDone) state.points += newPts;
+          }
+
           const item = {
             id: existing ? existing.id : uid('m'),
             title: title,
-            period: document.getElementById('f-m-period').value,
+            period: newPeriod,
             tag: document.getElementById('f-m-tag').value,
-            points: Math.max(0, Number(document.getElementById('f-m-pts').value) || 0),
-            target: Math.max(1, Number(document.getElementById('f-m-target').value) || 1),
-            current: existing ? existing.current : 0,
+            points: newPts,
+            target: newTarget,
+            current: newCurrent,
             time: document.getElementById('f-m-time').value,
             order: existing ? existing.order : state.missions.length
           };
@@ -1283,11 +1505,17 @@
           } else {
             state.missions.push(item);
           }
+          if (oldPeriod && oldPeriod !== newPeriod) evaluatePeriodBonus(oldPeriod, false);
+          evaluatePeriodBonus(newPeriod, false);
           save(); closeModal(); render(); showToast('保存しました');
         };
         if (existing) {
           document.getElementById('f-m-del').onclick = function () {
+            if (existing.current >= existing.target) {
+              state.points = Math.max(0, state.points - existing.points);
+            }
             state.missions = state.missions.filter(function (x) { return x.id !== existing.id; });
+            evaluatePeriodBonus(existing.period, false);
             save(); closeModal(); render(); showToast('削除しました');
           };
         }
@@ -1415,11 +1643,13 @@
       function openSettingsModal() {
         openModal(
           '<div class="row-between"><span class="section-title">設定・バックアップ</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">ポイントルール</label><button type="button" class="btn btn-gold" id="btn-open-bonus">マイルストーンボーナス設定を開く</button></div>' +
           '<div class="field-group"><label class="field-label">データエクスポート (JSON)</label><button type="button" class="btn btn-primary" id="btn-export">バックアップをコピー</button></div>' +
           '<div class="field-group"><label class="field-label">データインポート (JSONを貼り付け)</label><textarea class="textarea" id="f-import" rows="4" placeholder="{\n  ... \n}"></textarea><button type="button" class="btn btn-emerald" id="btn-import">インポート実行</button></div>' +
           '<div class="field-group" style="border-top:1px solid var(--line);padding-top:10px;"><label class="field-label">初期化</label><button type="button" class="btn btn-danger" id="btn-reset">全データをリセット</button></div>'
         );
         document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('btn-open-bonus').onclick = openBonusModal;
         document.getElementById('btn-export').onclick = function () {
           try {
             const ta = document.createElement('textarea');
@@ -1444,7 +1674,7 @@
         };
       }
 
-      /* Main Render & Event Binding */
+      /* Render & Event Wiring */
       function render() {
         document.getElementById('live-date').textContent = formatJP(new Date());
         document.getElementById('points-display').textContent = state.points.toLocaleString();
@@ -1485,7 +1715,9 @@
             const act = el.dataset.act;
             const id = el.dataset.id;
 
-            if (act === 'prev-period' || act === 'next-period') {
+            if (act === 'open-bonus') {
+              openBonusModal();
+            } else if (act === 'prev-period' || act === 'next-period') {
               const dir = act === 'prev-period' ? -1 : 1;
               const idx = PERIODS.indexOf(state.ui.missionPeriod);
               state.ui.missionPeriod = PERIODS[(idx + dir + PERIODS.length) % PERIODS.length];
@@ -1500,7 +1732,11 @@
               const m = state.missions.find(function (x) { return x.id === id; });
               if (m && m.current < m.target) {
                 m.current += 1;
-                if (m.current >= m.target) { state.points += m.points; showToast('+' + m.points + ' PT 獲得！'); }
+                if (m.current >= m.target) {
+                  state.points += m.points;
+                  showToast('+' + m.points.toLocaleString() + ' PT 獲得！');
+                  evaluatePeriodBonus(m.period, false);
+                }
                 save(); render();
               }
             } else if (act === 'dec-m') {
@@ -1508,7 +1744,10 @@
               if (m && m.current > 0) {
                 const wasDone = m.current >= m.target;
                 m.current -= 1;
-                if (wasDone) state.points = Math.max(0, state.points - m.points);
+                if (wasDone) {
+                  state.points = Math.max(0, state.points - m.points);
+                  evaluatePeriodBonus(m.period, false);
+                }
                 save(); render();
               }
             } else if (act === 'move-m') {
