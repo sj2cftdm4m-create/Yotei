@@ -7,7 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SPUR" />
-  <link id="pwa-manifest" rel="manifest" href="" />
   <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./IMG_9932.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./IMG_9932.png" />
@@ -15,20 +14,21 @@
   <style>
     :root {
       --navy: #132257;
-      --navy-dark: #0a1124;
-      --panel: #0f1833;
+      --navy-deep: #070d1f;
+      --panel: #0e1733;
       --card: #152145;
-      --card-2: #1d2d5c;
+      --card-2: #1e2f61;
       --ink: #f8fafc;
-      --muted: #9fb0d4;
+      --muted: #9db0d6;
       --line: rgba(255, 255, 255, 0.12);
       --gold: #f5b700;
+      --gold-soft: rgba(245, 183, 0, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.16);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.18);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.16);
       --radius: 16px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -43,7 +43,7 @@
 
     html, body {
       min-height: 100%;
-      background: #070c1a;
+      background: var(--navy-deep);
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
       font-size: 14px;
@@ -56,34 +56,33 @@
       max-width: 520px;
       min-height: 100vh;
       margin: 0 auto;
-      background: linear-gradient(180deg, #0b1226 0%, #0e1730 100%);
+      background: linear-gradient(180deg, #0a1228 0%, #0e1733 100%);
       display: flex;
       flex-direction: column;
-      position: relative;
       border-left: 1px solid var(--line);
       border-right: 1px solid var(--line);
+      position: relative;
     }
 
-    /* Safe-area aware Top Header */
+    /* Header with Safe Area Top */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(19, 34, 87, 0.97);
+      background: rgba(19, 34, 87, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 2px solid rgba(245, 183, 0, 0.8);
+      border-bottom: 2px solid rgba(245, 183, 0, 0.85);
       padding: calc(var(--safe-top) + 10px) 12px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: calc(var(--safe-top) + 58px);
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
       flex: 1;
     }
@@ -107,7 +106,7 @@
     .brand-title {
       font-size: 15px;
       font-weight: 900;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       line-height: 1.1;
     }
 
@@ -123,7 +122,7 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -131,57 +130,33 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(245, 183, 0, 0.16);
-      border: 1px solid rgba(245, 183, 0, 0.7);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 183, 0, 0.75);
       color: #fde68a;
       font-weight: 900;
-      font-size: 11px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
     }
 
-    .status-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-    .dot.warn { background: var(--gold); }
-    .dot.err { background: var(--red); }
-
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       color: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     /* Main Content */
     .content {
       flex: 1;
-      padding: 12px 12px calc(var(--safe-bottom) + 94px);
+      padding: 12px 12px calc(var(--safe-bottom) + 96px);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -193,13 +168,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
-      position: relative;
-    }
-
-    .card.ng-card {
-      background: linear-gradient(180deg, rgba(127, 29, 29, 0.45) 0%, var(--card) 100%);
-      border-color: rgba(248, 113, 113, 0.6);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
     }
 
     .card.done-card {
@@ -223,10 +192,10 @@
     }
 
     .section-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.05em;
-      color: #e2e8f0;
+      color: #f1f5f9;
+      letter-spacing: 0.04em;
     }
 
     .muted {
@@ -235,7 +204,7 @@
     }
 
     .gauge-val {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
@@ -259,24 +228,13 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--sky) 0%, var(--emerald) 100%);
-      transition: width 0.2s ease;
+      transition: width 0.25s ease;
     }
-    .bar-fill.full { background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%); }
-    .bar-fill.danger { background: var(--red); }
-
-    .stamp-100 {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: var(--navy);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
+    .bar-fill.full {
+      background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
     }
 
-    /* Period Sub-switcher (Arrows + Slide Indicator) */
+    /* Period Switcher (Arrows + Pills + Swipe) */
     .period-switcher {
       display: grid;
       grid-template-columns: 40px 1fr 40px;
@@ -340,7 +298,7 @@
     }
     .p-dot.active { background: var(--gold); }
 
-    /* Chips & Buttons */
+    /* Filter Chips & Buttons */
     .scroll-chips {
       display: flex;
       gap: 6px;
@@ -355,7 +313,7 @@
       background: var(--panel);
       color: var(--muted);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
@@ -364,33 +322,6 @@
     }
     .chip.active { background: var(--sky); color: #061224; border-color: var(--sky); }
     .chip.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-
-    .cat-accordion {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--panel);
-      overflow: hidden;
-    }
-    .cat-header {
-      width: 100%;
-      border: none;
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--ink);
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .cat-body {
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border-top: 1px solid var(--line);
-    }
 
     .btn {
       border: 1px solid var(--line);
@@ -419,7 +350,7 @@
       background: var(--panel);
       color: var(--ink);
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 6px 9px;
       font-size: 11px;
       font-weight: 700;
     }
@@ -435,16 +366,70 @@
       background: rgba(255, 255, 255, 0.08);
       color: #dbeafe;
     }
-    .badge-pts { background: rgba(245, 183, 0, 0.18); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
-    .badge-ng { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.55); }
-    .badge-ok { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .badge-pts { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
     .badge-time { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
-    .badge-src-add { background: rgba(16, 185, 129, 0.22); color: #86efac; border: 1px solid rgba(16, 185, 129, 0.6); }
-    .badge-src-rep { background: rgba(245, 183, 0, 0.22); color: #fde047; border: 1px solid rgba(245, 183, 0, 0.65); }
-    .badge-src-wd { background: rgba(56, 189, 248, 0.2); color: #93c5fd; border: 1px solid rgba(56, 189, 248, 0.55); }
+    .badge-ok { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
     .badge-pri-high { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.6); }
-    .badge-pri-med { background: rgba(245, 183, 0, 0.16); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
-    .badge-fav { background: rgba(245, 183, 0, 0.2); color: #fde047; border: 1px solid rgba(245, 183, 0, 0.65); }
+    .badge-pri-medium { background: var(--gold-soft); color: #fde68a; border: 1px solid rgba(245, 183, 0, 0.45); }
+    .badge-pri-low { background: var(--sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      word-break: break-word;
+    }
+    .item-title.strike { text-decoration: line-through; color: var(--muted); }
+
+    .counter-btn {
+      min-width: 38px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .counter-btn.plus { background: var(--sky); color: #061224; border-color: transparent; padding: 0 12px; }
+    .counter-btn.plus.done { background: var(--emerald); color: #042117; }
+
+    /* Reward Accordions (Default Closed) */
+    .points-banner {
+      background: linear-gradient(135deg, rgba(245, 183, 0, 0.22) 0%, rgba(19, 34, 87, 0.96) 100%);
+      border: 1px solid rgba(245, 183, 0, 0.78);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .cat-accordion {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .cat-header {
+      width: 100%;
+      border: none;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cat-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+    }
 
     .fav-btn {
       width: 32px;
@@ -458,54 +443,12 @@
       justify-content: center;
       font-size: 15px;
       cursor: pointer;
-      flex-shrink: 0;
     }
     .fav-btn.active {
       color: var(--gold);
       border-color: rgba(245, 183, 0, 0.75);
-      background: rgba(245, 183, 0, 0.16);
+      background: var(--gold-soft);
     }
-
-    .mission-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 5px;
-    }
-
-    .mission-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-      word-break: break-word;
-    }
-    .mission-title.strike { text-decoration: line-through; color: var(--muted); }
-
-    .mission-memo {
-      display: block;
-      margin-top: 4px;
-      font-size: 11px;
-      line-height: 1.4;
-      color: var(--muted);
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    }
-
-    .counter-btn {
-      min-width: 36px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--ink);
-      font-weight: 900;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .counter-btn.plus { background: var(--sky); color: #061224; border-color: transparent; padding: 0 12px; }
-    .counter-btn.plus.done { background: var(--emerald); color: #042117; }
-    .counter-btn.plus.ng { background: var(--red); color: #ffffff; }
 
     /* Calendar */
     .cal-grid {
@@ -514,9 +457,9 @@
       gap: 4px;
       text-align: center;
     }
-    .cal-dow { font-size: 10px; font-weight: 800; color: var(--muted); padding: 3px 0; }
+    .cal-dow { font-size: 10px; font-weight: 800; color: var(--muted); padding: 4px 0; }
     .cal-day {
-      height: 44px;
+      height: 42px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--panel);
@@ -530,22 +473,39 @@
       cursor: pointer;
       gap: 2px;
     }
-    .cal-day.active-log { border-color: rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.14); }
-    .cal-day.has-todo { border-color: rgba(56, 189, 248, 0.65); background: rgba(56, 189, 248, 0.14); }
-    .cal-day.has-ov { box-shadow: inset 0 0 0 1px rgba(245, 183, 0, 0.65); }
+    .cal-day.today { border-color: rgba(56, 189, 248, 0.8); }
     .cal-day.selected { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-    .cal-dots { display: flex; gap: 3px; align-items: center; justify-content: center; }
-    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); }
-    .cal-dot.red { background: var(--red); }
-    .cal-dot.gold { background: var(--gold); }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sky); }
+    .cal-day.selected .cal-dot { background: var(--navy); }
 
-    /* FAB & 4-Tab Bottom Nav */
+    .todo-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--sky);
+      background: transparent;
+      color: #061224;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .todo-check.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #042117;
+    }
+
+    /* FAB & Bottom Nav */
     .fab {
       position: fixed;
       bottom: calc(var(--safe-bottom) + 74px);
       right: max(14px, calc(50% - 242px));
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 16px;
       background: var(--gold);
       color: var(--navy);
@@ -556,7 +516,7 @@
       justify-content: center;
       cursor: pointer;
       z-index: 25;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 900;
     }
 
@@ -585,13 +545,13 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 6px 4px;
+      padding: 7px 4px;
       border-radius: 12px;
       font-size: 11px;
       font-weight: 900;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--gold); background: rgba(245, 183, 0, 0.14); }
+    .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
 
     /* Toast */
     .toast {
@@ -599,7 +559,7 @@
       top: calc(var(--safe-top) + 68px);
       left: 50%;
       transform: translateX(-50%);
-      z-index: 70;
+      z-index: 80;
       background: var(--navy);
       color: #ffffff;
       border: 1px solid var(--gold);
@@ -614,18 +574,19 @@
     }
     .toast.show { display: block; }
 
-    /* Non-overlapping Modal Sheet */
+    /* Modal Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.8);
-      z-index: 60;
+      z-index: 70;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding-top: calc(var(--safe-top) + 12px);
+      padding-top: calc(var(--safe-top) + 14px);
     }
     .modal-backdrop.open { display: flex; }
+
     .modal-sheet {
       width: 100%;
       max-width: 520px;
@@ -639,6 +600,7 @@
       flex-direction: column;
       gap: 12px;
     }
+
     .field-group {
       display: flex;
       flex-direction: column;
@@ -646,7 +608,6 @@
       min-width: 0;
     }
     .field-label {
-      display: block;
       font-size: 11px;
       font-weight: 800;
       color: var(--muted);
@@ -663,9 +624,8 @@
       font-family: inherit;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    @media (max-width: 400px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    @media (max-width: 390px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
     .empty-box {
       text-align: center;
@@ -682,10 +642,10 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-wrap">
-        <div class="crest" id="crest-code">SPUR</div>
+        <div class="crest">SPUR</div>
         <div style="min-width:0">
-          <div class="brand-title" id="brand-title">SPUR</div>
-          <div class="brand-date" id="live-date">SPUR</div>
+          <div class="brand-title">SPUR</div>
+          <div class="brand-date" id="live-date">Loading...</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -693,12 +653,8 @@
           <span>●</span>
           <span id="points-display">0</span>
         </div>
-        <button type="button" class="status-btn" id="btn-storage" title="保存ステータス">
-          <span class="dot" id="storage-dot"></span>
-          <span id="storage-rev">r0</span>
-        </button>
         <button type="button" class="icon-btn" id="btn-settings" aria-label="設定">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
@@ -724,30 +680,21 @@
     (function () {
       'use strict';
 
-      // Safely unregister stale service workers so the app never hangs loading
-      if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
-        navigator.serviceWorker.getRegistrations().then(function (regs) {
-          regs.forEach(function (reg) { reg.unregister().catch(function () {}); });
-        }).catch(function () {});
-      }
-
-      const LS_PRIMARY = 'spur_safe_v4';
-      const LS_BACKUP = 'spur_safe_backup_v4';
-      const LEGACY_KEYS = ['spur_state_v4', 'spur_state_v3', 'spur_state_backup_v3', 'spur_safe_v1', 'coys_mission_v2'];
-      const WIN_PREFIX = 'SPUR_SAFE_V4:';
-      const IDB_NAME = 'spur_db_v4';
+      const LS_KEY = 'spur_pwa_state_v5';
+      const IDB_NAME = 'spur_pwa_idb_v5';
       const IDB_STORE = 'kv';
       const IDB_KEY = 'state';
 
       const DEFAULT_TAGS = ['#理想', '#ボディメイク', '#趣味', '#仕事', '#彼女', '#生活'];
       const DEFAULT_REWARD_CATS = ['食事', '趣味・エンタメ', '休息・体験', '買い物', 'その他'];
-      const DOW = ['日', '月', '火', '水', '木', '金', '土'];
-      const PERIOD_ORDER = ['daily', 'weekly', 'monthly'];
+      const PERIODS = ['daily', 'weekly', 'monthly'];
       const PERIOD_LABELS = { daily: 'デイリー', weekly: 'ウィークリー', monthly: 'マンスリー' };
+      const DOW = ['日', '月', '火', '水', '木', '金', '土'];
       const PRIORITY_RANK = { high: 0, medium: 1, low: 2 };
+      const PRIORITY_LABEL = { high: '高', medium: '中', low: '低' };
 
-      function uid(prefix) {
-        return (prefix || 'm') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      function uid(p) {
+        return (p || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       }
 
       function esc(v) {
@@ -766,24 +713,9 @@
         return dt.getFullYear() + '-' + p2(dt.getMonth() + 1) + '-' + p2(dt.getDate());
       }
 
-      function weekKey(d) {
-        const dt = d ? new Date(d.getFullYear(), d.getMonth(), d.getDate()) : new Date();
-        const day = (dt.getDay() + 6) % 7;
-        dt.setDate(dt.getDate() - day);
-        const startOfYear = new Date(dt.getFullYear(), 0, 1);
-        const diffDays = Math.floor((dt - startOfYear) / 86400000);
-        const weekNum = Math.ceil((diffDays + startOfYear.getDay() + 1) / 7);
-        return dt.getFullYear() + '-W' + p2(weekNum);
-      }
-
       function monthKey(d) {
         const dt = d || new Date();
         return dt.getFullYear() + '-' + p2(dt.getMonth() + 1);
-      }
-
-      function yearKey(d) {
-        const dt = d || new Date();
-        return String(dt.getFullYear());
       }
 
       function formatJP(d) {
@@ -791,1451 +723,937 @@
         return dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日(' + DOW[dt.getDay()] + ')';
       }
 
-      function formatHM(d) {
-        const dt = d || new Date();
-        return p2(dt.getHours()) + ':' + p2(dt.getMinutes());
-      }
-
-      function sanitizeBrand(v) {
-        const s = String(v || 'SPUR').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 4);
-        return s || 'SPUR';
-      }
-
-      function createStarterState() {
-        const now = new Date();
-        const today = dateKey(now);
+      function createDefaultState() {
+        const today = dateKey();
         return {
-          brand: 'SPUR',
-          rev: 1,
-          updatedAt: Date.now(),
           points: 0,
           caps: { daily: 400, weekly: 1200, monthly: 3000 },
           tags: DEFAULT_TAGS.slice(),
-          sortRule: 'manual',
-          notificationsEnabled: false,
-          lastKeys: {
-            day: today,
-            week: weekKey(now),
-            month: monthKey(now),
-            year: yearKey(now)
-          },
           missions: [
-            { id: 'd_water', period: 'daily', mode: 'standard', title: '水を2L飲む', points: 100, penalty: 0, target: 1, current: 0, tags: ['#ボディメイク'], time: '09:00', memo: '', weekday: -1, order: 0 },
-            { id: 'd_stretch', period: 'daily', mode: 'standard', title: '寝る前ストレッチ', points: 80, penalty: 0, target: 1, current: 0, tags: ['#ボディメイク'], time: '22:30', memo: '', weekday: -1, order: 1 },
-            { id: 'd_gym', period: 'daily', mode: 'standard', title: 'ジム・筋トレ', points: 150, penalty: 0, target: 1, current: 0, tags: ['#ボディメイク'], time: '19:00', memo: '水曜固定メニュー', weekday: 3, order: 2 },
-            { id: 'w_run', period: 'weekly', mode: 'per_count', title: 'ランニング（1回ごと+PT）', points: 150, penalty: 0, target: 3, current: 0, tags: ['#ボディメイク'], time: '', memo: '1回やるたびにポイント加算', weekday: -1, order: 0 },
-            { id: 'w_ng', period: 'weekly', mode: 'ng_limit', title: 'NG習慣の制限', points: 0, penalty: 50, target: 2, current: 0, tags: ['#理想'], time: '', memo: '週2回まで許容・超過1回ごとに-50PT', weekday: -1, order: 1 },
-            { id: 'm_book', period: 'monthly', mode: 'standard', title: '本を1冊読み切る', points: 500, penalty: 0, target: 1, current: 0, tags: ['#仕事'], time: '', memo: '', weekday: -1, order: 0 }
+            { id: 'm1', period: 'daily', title: '水を2L飲む', points: 100, target: 1, current: 0, tag: '#ボディメイク', time: '09:00', order: 0 },
+            { id: 'm2', period: 'daily', title: '寝る前ストレッチ', points: 80, target: 1, current: 0, tag: '#ボディメイク', time: '22:30', order: 1 },
+            { id: 'm3', period: 'weekly', title: 'ランニング', points: 150, target: 3, current: 0, tag: '#ボディメイク', time: '', order: 0 },
+            { id: 'm4', period: 'monthly', title: '本を1冊読む', points: 500, target: 1, current: 0, tag: '#仕事', time: '', order: 0 }
           ],
-          dateOverrides: {},
-          periodOverrides: {},
           goals: [
-            { id: uid('g'), title: '理想の体型・習慣を定着させる', status: 'in_progress', current: 20, target: 100, tags: ['#理想', '#ボディメイク'] }
+            { id: 'g1', title: '理想の体型・習慣を定着させる', current: 20, target: 100, tag: '#理想' }
           ],
           rewardCategories: DEFAULT_REWARD_CATS.slice(),
           rewards: [
-            { id: uid('r'), title: 'ラーメン食べれる券', category: '食事', cost: 300, favorite: true, order: 0 },
-            { id: uid('r'), title: '映画・漫画タイム', category: '趣味・エンタメ', cost: 500, favorite: false, order: 1 },
-            { id: uid('r'), title: '休日のご褒美', category: '休息・体験', cost: 800, favorite: false, order: 2 }
+            { id: 'r1', title: 'ラーメン食べれる券', category: '食事', cost: 300, favorite: true, order: 0 },
+            { id: 'r2', title: '映画・漫画タイム', category: '趣味・エンタメ', cost: 500, favorite: false, order: 1 },
+            { id: 'r3', title: '休日のご褒美', category: '休息・体験', cost: 800, favorite: false, order: 2 }
           ],
-          rewardSort: 'manual',
           redemptions: [],
           todos: [
-            { id: uid('t'), title: '今週の予定を確認する', tag: '#生活', dueDate: today, dueTime: '', priority: 'high', done: false, order: 0 }
+            { id: 't1', title: '今週の予定を確認する', date: today, priority: 'high', done: false, order: 0 }
           ],
           todoOrdersByDate: {},
-          dailyLogs: {},
-          reviews: [],
-          notifiedMap: {},
-          celebratedMap: {}
+          ui: {
+            activeTab: 'missions',
+            missionPeriod: 'daily',
+            missionDate: today,
+            missionTag: 'ALL',
+            rewardCat: 'ALL',
+            rewardSort: 'manual',
+            expandedRewardCats: {},
+            calMonth: monthKey(),
+            selectedDate: today,
+            scrollPositions: {}
+          }
         };
-      }
-
-      function normalizeMission(m, idx, fallbackPeriod) {
-        return {
-          id: m.id || uid('m'),
-          period: ['daily', 'weekly', 'monthly'].includes(m.period) ? m.period : (fallbackPeriod || 'daily'),
-          mode: ['standard', 'per_count', 'ng_limit'].includes(m.mode) ? m.mode : 'standard',
-          title: String(m.title || '無題ミッション'),
-          points: Number(m.points) || 0,
-          penalty: Number(m.penalty) || 0,
-          target: m.mode === 'per_count' ? Math.max(0, Number(m.target) || 0) : Math.max(1, Number(m.target) || 1),
-          current: Math.max(0, Number(m.current) || 0),
-          tags: Array.isArray(m.tags) ? m.tags : [],
-          time: String(m.time || ''),
-          memo: String(m.memo || ''),
-          weekday: typeof m.weekday === 'number' ? m.weekday : -1,
-          order: typeof m.order === 'number' ? m.order : (idx || 0)
-        };
-      }
-
-      function normalizeOverrideBucket(b) {
-        const obj = b && typeof b === 'object' ? b : {};
-        const add = Array.isArray(obj.add) ? obj.add.map(function (m, i) { return normalizeMission(m, i, 'daily'); }) : [];
-        const replace = {};
-        if (obj.replace && typeof obj.replace === 'object') {
-          Object.keys(obj.replace).forEach(function (k) {
-            if (obj.replace[k] && typeof obj.replace[k] === 'object') {
-              replace[k] = normalizeMission(Object.assign({}, obj.replace[k], { id: k }), 0, 'daily');
-            }
-          });
-        }
-        const hideIds = Array.isArray(obj.hideIds) ? obj.hideIds.map(String) : [];
-        return { add: add, replace: replace, hideIds: hideIds };
       }
 
       function normalizeState(raw) {
+        const def = createDefaultState();
         const s = raw && typeof raw === 'object' ? raw : {};
-        const now = new Date();
-        const dateOverrides = {};
-        if (s.dateOverrides && typeof s.dateOverrides === 'object') {
-          Object.keys(s.dateOverrides).forEach(function (dk) {
-            dateOverrides[dk] = normalizeOverrideBucket(s.dateOverrides[dk]);
-          });
-        }
-        const periodOverrides = {};
-        if (s.periodOverrides && typeof s.periodOverrides === 'object') {
-          Object.keys(s.periodOverrides).forEach(function (pk) {
-            periodOverrides[pk] = normalizeOverrideBucket(s.periodOverrides[pk]);
-          });
-        }
+        const uiRaw = s.ui && typeof s.ui === 'object' ? s.ui : {};
+        const today = dateKey();
 
-        const rewards = Array.isArray(s.rewards) ? s.rewards.map(function (r, idx) {
-          return {
-            id: r && r.id ? String(r.id) : uid('r'),
-            title: String((r && r.title) || '無題のご褒美'),
-            category: String((r && r.category) || 'その他'),
-            cost: Math.max(1, Number(r && r.cost) || 100),
-            favorite: Boolean(r && r.favorite),
-            order: typeof (r && r.order) === 'number' ? r.order : idx
-          };
-        }) : [];
+        const missions = Array.isArray(s.missions)
+          ? s.missions.map(function (m, i) {
+              return {
+                id: (m && m.id) ? String(m.id) : uid('m'),
+                period: PERIODS.includes(m && m.period) ? m.period : 'daily',
+                title: String((m && m.title) || '無題ミッション'),
+                points: Math.max(0, Number(m && m.points) || 0),
+                target: Math.max(1, Number(m && m.target) || 1),
+                current: Math.max(0, Number(m && m.current) || 0),
+                tag: String((m && m.tag) || '#生活'),
+                time: String((m && m.time) || ''),
+                order: typeof (m && m.order) === 'number' ? m.order : i
+              };
+            })
+          : def.missions;
+
+        const goals = Array.isArray(s.goals)
+          ? s.goals.map(function (g) {
+              return {
+                id: (g && g.id) ? String(g.id) : uid('g'),
+                title: String((g && g.title) || '無題目標'),
+                current: Math.max(0, Number(g && g.current) || 0),
+                target: Math.max(1, Number(g && g.target) || 100),
+                tag: String((g && g.tag) || '#理想')
+              };
+            })
+          : def.goals;
+
+        const rewards = Array.isArray(s.rewards)
+          ? s.rewards.map(function (r, i) {
+              return {
+                id: (r && r.id) ? String(r.id) : uid('r'),
+                title: String((r && r.title) || '無題のご褒美'),
+                category: String((r && r.category) || 'その他'),
+                cost: Math.max(1, Number(r && r.cost) || 100),
+                favorite: Boolean(r && r.favorite),
+                order: typeof (r && r.order) === 'number' ? r.order : i
+              };
+            })
+          : def.rewards;
 
         const catSet = new Set(DEFAULT_REWARD_CATS);
         if (Array.isArray(s.rewardCategories)) s.rewardCategories.forEach(function (c) { if (c) catSet.add(String(c)); });
         rewards.forEach(function (r) { if (r.category) catSet.add(r.category); });
 
+        const todos = Array.isArray(s.todos)
+          ? s.todos.map(function (t, i) {
+              return {
+                id: (t && t.id) ? String(t.id) : uid('t'),
+                title: String((t && t.title) || '無題タスク'),
+                date: String((t && t.date) || today),
+                priority: ['high', 'medium', 'low'].includes(t && t.priority) ? t.priority : 'medium',
+                done: Boolean(t && t.done),
+                order: typeof (t && t.order) === 'number' ? t.order : i
+              };
+            })
+          : def.todos;
+
         return {
-          brand: sanitizeBrand(s.brand || 'SPUR'),
-          rev: Number(s.rev) || 0,
-          updatedAt: Number(s.updatedAt) || 0,
-          points: Number(s.points) || 0,
+          points: Math.max(0, Number(s.points) || 0),
           caps: {
-            daily: Number(s.caps && s.caps.daily) || 400,
-            weekly: Number(s.caps && s.caps.weekly) || 1200,
-            monthly: Number(s.caps && s.caps.monthly) || 3000
+            daily: Math.max(1, Number(s.caps && s.caps.daily) || 400),
+            weekly: Math.max(1, Number(s.caps && s.caps.weekly) || 1200),
+            monthly: Math.max(1, Number(s.caps && s.caps.monthly) || 3000)
           },
-          tags: Array.isArray(s.tags) && s.tags.length ? s.tags : DEFAULT_TAGS.slice(),
-          sortRule: ['manual', 'points_desc', 'time_asc', 'tag_asc'].includes(s.sortRule) ? s.sortRule : 'manual',
-          notificationsEnabled: Boolean(s.notificationsEnabled),
-          lastKeys: {
-            day: (s.lastKeys && s.lastKeys.day) || dateKey(now),
-            week: (s.lastKeys && s.lastKeys.week) || weekKey(now),
-            month: (s.lastKeys && s.lastKeys.month) || monthKey(now),
-            year: (s.lastKeys && s.lastKeys.year) || yearKey(now)
-          },
-          missions: Array.isArray(s.missions) ? s.missions.map(function (m, i) { return normalizeMission(m, i, m.period); }) : createStarterState().missions,
-          dateOverrides: dateOverrides,
-          periodOverrides: periodOverrides,
-          goals: Array.isArray(s.goals) ? s.goals : [],
+          tags: Array.isArray(s.tags) && s.tags.length ? s.tags.slice() : DEFAULT_TAGS.slice(),
+          missions: missions,
+          goals: goals,
           rewardCategories: Array.from(catSet),
           rewards: rewards,
-          rewardSort: ['manual', 'favorite_first', 'cost_asc', 'cost_desc'].includes(s.rewardSort) ? s.rewardSort : 'manual',
           redemptions: Array.isArray(s.redemptions) ? s.redemptions : [],
-          todos: Array.isArray(s.todos) ? s.todos.map(function (t, idx) {
-            return {
-              id: t.id || uid('t'),
-              title: String(t.title || ''),
-              tag: String(t.tag || '#生活'),
-              dueDate: String(t.dueDate || ''),
-              dueTime: String(t.dueTime || ''),
-              priority: ['high', 'medium', 'low'].includes(t.priority) ? t.priority : 'medium',
-              done: Boolean(t.done),
-              order: typeof t.order === 'number' ? t.order : idx
-            };
-          }) : [],
-          todoOrdersByDate: s.todoOrdersByDate && typeof s.todoOrdersByDate === 'object' ? s.todoOrdersByDate : {},
-          dailyLogs: s.dailyLogs && typeof s.dailyLogs === 'object' ? s.dailyLogs : {},
-          reviews: Array.isArray(s.reviews) ? s.reviews : [],
-          notifiedMap: s.notifiedMap && typeof s.notifiedMap === 'object' ? s.notifiedMap : {},
-          celebratedMap: s.celebratedMap && typeof s.celebratedMap === 'object' ? s.celebratedMap : {}
+          todos: todos,
+          todoOrdersByDate: (s.todoOrdersByDate && typeof s.todoOrdersByDate === 'object') ? s.todoOrdersByDate : {},
+          ui: {
+            activeTab: ['missions', 'goals', 'rewards', 'calendar'].includes(uiRaw.activeTab) ? uiRaw.activeTab : 'missions',
+            missionPeriod: PERIODS.includes(uiRaw.missionPeriod) ? uiRaw.missionPeriod : 'daily',
+            missionDate: typeof uiRaw.missionDate === 'string' && uiRaw.missionDate ? uiRaw.missionDate : today,
+            missionTag: typeof uiRaw.missionTag === 'string' ? uiRaw.missionTag : 'ALL',
+            rewardCat: typeof uiRaw.rewardCat === 'string' ? uiRaw.rewardCat : 'ALL',
+            rewardSort: ['manual', 'cost_asc', 'cost_desc'].includes(uiRaw.rewardSort) ? uiRaw.rewardSort : 'manual',
+            expandedRewardCats: (uiRaw.expandedRewardCats && typeof uiRaw.expandedRewardCats === 'object') ? uiRaw.expandedRewardCats : {},
+            calMonth: typeof uiRaw.calMonth === 'string' && /^\d{4}-\d{2}$/.test(uiRaw.calMonth) ? uiRaw.calMonth : monthKey(),
+            selectedDate: typeof uiRaw.selectedDate === 'string' && uiRaw.selectedDate ? uiRaw.selectedDate : today,
+            scrollPositions: (uiRaw.scrollPositions && typeof uiRaw.scrollPositions === 'object') ? uiRaw.scrollPositions : {}
+          }
         };
       }
 
-      const diag = { lsOk: false, wnOk: false, idbOk: false, source: 'starter' };
-
-      function parseCandidate(raw, source) {
-        if (!raw || typeof raw !== 'string') return null;
-        let json = raw;
-        if (source === 'window.name') {
-          const idx = json.indexOf(WIN_PREFIX);
-          if (idx === -1) return null;
-          json = json.slice(idx + WIN_PREFIX.length);
-        }
+      /* Multi-tier Storage: localStorage + IndexedDB */
+      function readLocal() {
         try {
-          const obj = JSON.parse(json);
-          if (!obj || typeof obj !== 'object' || !Array.isArray(obj.missions)) return null;
-          return { state: normalizeState(obj), source: source };
-        } catch (_) {
+          const raw = localStorage.getItem(LS_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
           return null;
         }
       }
 
-      function pickBest(list) {
-        const valid = list.filter(Boolean);
-        if (!valid.length) return null;
-        valid.sort(function (a, b) {
-          if (b.state.rev !== a.state.rev) return b.state.rev - a.state.rev;
-          return b.state.updatedAt - a.state.updatedAt;
-        });
-        return valid[0];
+      function writeLocal(data) {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify(data));
+        } catch (e) {}
       }
 
-      let state = (function hydrateSync() {
-        const cands = [];
-        try {
-          [LS_PRIMARY, LS_BACKUP].concat(LEGACY_KEYS).forEach(function (k) {
-            const raw = localStorage.getItem(k);
-            if (raw) cands.push(parseCandidate(raw, 'localStorage:' + k));
-          });
-          diag.lsOk = true;
-        } catch (_) { diag.lsOk = false; }
-
-        try {
-          const wn = parseCandidate(window.name, 'window.name');
-          if (wn) cands.push(wn);
-          diag.wnOk = true;
-        } catch (_) { diag.wnOk = false; }
-
-        const best = pickBest(cands);
-        if (best) {
-          diag.source = best.source;
-          return best.state;
-        }
-        return createStarterState();
-      })();
-
-      function reconcileIndexedDB() {
-        try {
-          if (!('indexedDB' in window)) return;
-          const req = indexedDB.open(IDB_NAME, 1);
-          req.onupgradeneeded = function () {
-            if (!req.result.objectStoreNames.contains(IDB_STORE)) {
-              req.result.createObjectStore(IDB_STORE);
-            }
-          };
-          req.onsuccess = function () {
-            diag.idbOk = true;
-            const db = req.result;
-            const tx = db.transaction(IDB_STORE, 'readonly');
-            const g = tx.objectStore(IDB_STORE).get(IDB_KEY);
-            g.onsuccess = function () {
-              const cand = parseCandidate(typeof g.result === 'string' ? g.result : JSON.stringify(g.result), 'IndexedDB');
-              if (cand && (cand.state.rev > state.rev || (cand.state.rev === state.rev && cand.state.updatedAt > state.updatedAt))) {
-                state = cand.state;
-                diag.source = 'IndexedDB';
-                persistSync(false);
-                render();
-              }
-              db.close();
-            };
-            g.onerror = function () { db.close(); };
-          };
-        } catch (_) { diag.idbOk = false; }
-      }
-
-      function persistSync(bumpRev) {
-        if (bumpRev) {
-          state.rev = (Number(state.rev) || 0) + 1;
-          state.updatedAt = Date.now();
-        }
-        const serialized = JSON.stringify(state);
-        try {
-          localStorage.setItem(LS_PRIMARY, serialized);
-          localStorage.setItem(LS_BACKUP, serialized);
-          diag.lsOk = true;
-        } catch (_) { diag.lsOk = false; }
-
-        try {
-          if (serialized.length < 1600000) {
-            window.name = WIN_PREFIX + serialized;
-            diag.wnOk = true;
-          }
-        } catch (_) { diag.wnOk = false; }
-
-        updateStorageBadge();
-
-        try {
-          if ('indexedDB' in window) {
+      function openIDB() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) return reject(new Error('No IDB'));
+          try {
             const req = indexedDB.open(IDB_NAME, 1);
             req.onupgradeneeded = function () {
-              if (!req.result.objectStoreNames.contains(IDB_STORE)) {
-                req.result.createObjectStore(IDB_STORE);
-              }
-            };
-            req.onsuccess = function () {
               const db = req.result;
-              const tx = db.transaction(IDB_STORE, 'readwrite');
-              tx.objectStore(IDB_STORE).put(serialized, IDB_KEY);
-              tx.oncomplete = function () { diag.idbOk = true; db.close(); };
+              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
             };
-          }
-        } catch (_) {}
-      }
-
-      function mutate(fn) {
-        fn();
-        persistSync(true);
-        render();
-      }
-
-      function updateStorageBadge() {
-        const dot = document.getElementById('storage-dot');
-        const rev = document.getElementById('storage-rev');
-        if (rev) rev.textContent = 'r' + (state.rev || 0);
-        if (dot) dot.className = 'dot' + (!diag.lsOk && !diag.wnOk ? ' err' : (!diag.lsOk ? ' warn' : ''));
-      }
-
-      function setupFallbackManifest() {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 256;
-          canvas.height = 256;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#132257';
-          ctx.fillRect(0, 0, 256, 256);
-          ctx.strokeStyle = '#f5b700';
-          ctx.lineWidth = 10;
-          ctx.strokeRect(14, 14, 228, 228);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '900 56px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(state.brand, 128, 132);
-          const dataUrl = canvas.toDataURL('image/png');
-          const manifest = {
-            name: state.brand + ' Mission Tracker',
-            short_name: state.brand,
-            start_url: './',
-            display: 'standalone',
-            background_color: '#132257',
-            theme_color: '#132257',
-            icons: [
-              { src: './IMG_9932.png', sizes: '192x192', type: 'image/png' },
-              { src: './IMG_9932.png', sizes: '512x512', type: 'image/png' },
-              { src: dataUrl, sizes: '256x256', type: 'image/png' }
-            ]
-          };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const link = document.getElementById('pwa-manifest');
-          if (link) link.href = URL.createObjectURL(blob);
-        } catch (_) {}
-      }
-
-      // Diff-based schedule merge
-      function ensureDateOverride(dk) {
-        if (!state.dateOverrides[dk]) state.dateOverrides[dk] = { add: [], replace: {}, hideIds: [] };
-        return state.dateOverrides[dk];
-      }
-
-      function ensurePeriodOverride(pk) {
-        if (!state.periodOverrides[pk]) state.periodOverrides[pk] = { add: [], replace: {}, hideIds: [] };
-        return state.periodOverrides[pk];
-      }
-
-      function resolveDailyMissions(dateStr) {
-        const dt = new Date(dateStr + 'T00:00:00');
-        const targetWd = dt.getDay();
-        const map = new Map();
-
-        state.missions.forEach(function (m) {
-          if (m.period !== 'daily') return;
-          if (m.weekday !== -1 && m.weekday !== targetWd) return;
-          const existing = map.get(m.id);
-          if (!existing || (existing.weekday === -1 && m.weekday === targetWd)) {
-            map.set(m.id, Object.assign({}, m, { _source: m.weekday === targetWd ? 'weekday' : 'default' }));
-          }
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error); };
+          } catch (err) { reject(err); }
         });
-
-        const ov = state.dateOverrides && state.dateOverrides[dateStr];
-        if (ov) {
-          (ov.hideIds || []).forEach(function (id) { map.delete(id); });
-          Object.keys(ov.replace || {}).forEach(function (targetId) {
-            const item = ov.replace[targetId];
-            if (!item) return;
-            map.set(targetId, Object.assign({}, item, { id: targetId, period: 'daily', _source: 'override_replace' }));
-          });
-          (ov.add || []).forEach(function (item) {
-            if (!item || map.has(item.id)) return;
-            map.set(item.id, Object.assign({}, item, { period: 'daily', _source: 'override_add' }));
-          });
-        }
-        return Array.from(map.values());
       }
 
-      function resolvePeriodMissions(period, pKey) {
-        const map = new Map();
-        state.missions.forEach(function (m) {
-          if (m.period !== period) return;
-          map.set(m.id, Object.assign({}, m, { _source: 'default' }));
-        });
-        const ov = state.periodOverrides && state.periodOverrides[pKey];
-        if (ov) {
-          (ov.hideIds || []).forEach(function (id) { map.delete(id); });
-          Object.keys(ov.replace || {}).forEach(function (targetId) {
-            if (!ov.replace[targetId]) return;
-            map.set(targetId, Object.assign({}, ov.replace[targetId], { id: targetId, period: period, _source: 'override_replace' }));
-          });
-          (ov.add || []).forEach(function (item) {
-            if (!item || map.has(item.id)) return;
-            map.set(item.id, Object.assign({}, item, { period: period, _source: 'override_add' }));
-          });
-        }
-        return Array.from(map.values());
+      function writeIDB(data) {
+        openIDB().then(function (db) {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(data)), IDB_KEY);
+          } catch (e) {}
+        }).catch(function () {});
       }
 
-      // UI State
-      let activeTab = 'missions';
-      let missionPeriod = 'daily';
-      let activeTag = 'ALL';
-      let reorderMode = false;
-      let dailyDate = dateKey();
-      let weeklyKey = weekKey();
-      let monthlyKey = monthKey();
+      function readIDB() {
+        return openIDB().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readonly');
+              const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+              req.onsuccess = function () { resolve(req.result || null); };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        }).catch(function () { return null; });
+      }
 
-      let selectedCalDate = dateKey();
-      let calCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-      let calViewMode = 'todos'; // 'todos' | 'memo'
-      let todoFilter = 'selected';
-      let todoReorderMode = false;
+      let state = normalizeState(readLocal() || createDefaultState());
 
-      let rewardCategoryFilter = 'ALL'; // 'ALL' or category name
-      let rewardFavOnly = false;
-      let expandedCats = { '食事': true, '趣味・エンタメ': true, '休息・体験': true, '買い物': true, 'その他': true };
-      let rewardReorderMode = false;
+      function save() {
+        writeLocal(state);
+        writeIDB(state);
+      }
 
       let toastTimer = null;
-
       function showToast(msg) {
         const el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
       }
 
-      function ensureLog(dk) {
-        if (!state.dailyLogs[dk]) state.dailyLogs[dk] = { earned: 0, lost: 0, ticks: {}, memo: '' };
-        return state.dailyLogs[dk];
+      function closeModal() {
+        const b = document.getElementById('modal-backdrop');
+        if (b) b.classList.remove('open');
       }
 
-      function checkRollover(autoOpen) {
-        const now = new Date();
-        const dk = dateKey(now);
-        const wk = weekKey(now);
-        const mk = monthKey(now);
-        const yk = yearKey(now);
-        let changed = false;
-        let review = null;
-
-        if (state.lastKeys.day !== dk) {
-          state.missions.forEach(function (m) { if (m.period === 'daily') m.current = 0; });
-          state.lastKeys.day = dk;
-          dailyDate = dk;
-          changed = true;
-        }
-        if (state.lastKeys.week !== wk) {
-          const list = resolvePeriodMissions('weekly', state.lastKeys.week);
-          const done = list.filter(function (m) { return m.mode !== 'ng_limit' && m.target > 0 && m.current >= m.target; }).length;
-          state.missions.forEach(function (m) { if (m.period === 'weekly') m.current = 0; });
-          review = { id: uid('rv'), period: 'weekly', label: '週次振り返り (' + state.lastKeys.week + ')', createdAt: dk, completedCount: done, memo: '' };
-          state.reviews.unshift(review);
-          state.lastKeys.week = wk;
-          weeklyKey = wk;
-          changed = true;
-        }
-        if (state.lastKeys.month !== mk) {
-          const list = resolvePeriodMissions('monthly', state.lastKeys.month);
-          const done = list.filter(function (m) { return m.mode !== 'ng_limit' && m.target > 0 && m.current >= m.target; }).length;
-          state.missions.forEach(function (m) { if (m.period === 'monthly') m.current = 0; });
-          review = { id: uid('rv'), period: 'monthly', label: '月次振り返り (' + state.lastKeys.month + ')', createdAt: dk, completedCount: done, memo: '' };
-          state.reviews.unshift(review);
-          state.lastKeys.month = mk;
-          monthlyKey = mk;
-          changed = true;
-        }
-        if (state.lastKeys.year !== yk) {
-          review = { id: uid('rv'), period: 'yearly', label: '年次振り返り (' + state.lastKeys.year + '年)', createdAt: dk, completedCount: state.reviews.length, memo: '' };
-          state.reviews.unshift(review);
-          state.lastKeys.year = yk;
-          changed = true;
-        }
-        if (changed) {
-          persistSync(true);
-          if (autoOpen && review) openReviewModal(review.id);
-        }
+      function openModal(html) {
+        const sheet = document.getElementById('modal-sheet');
+        const back = document.getElementById('modal-backdrop');
+        if (!sheet || !back) return;
+        sheet.innerHTML = html;
+        back.classList.add('open');
       }
 
-      function sortMissionList(list) {
-        const byOrder = function (a, b) { return (a.order || 0) - (b.order || 0); };
-        if (reorderMode) return list.slice().sort(byOrder);
+      document.getElementById('modal-backdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeModal();
+      });
 
-        return list.slice().sort(function (a, b) {
-          const aDone = a.mode !== 'ng_limit' && a.target > 0 && a.current >= a.target ? 1 : 0;
-          const bDone = b.mode !== 'ng_limit' && b.target > 0 && b.current >= b.target ? 1 : 0;
-          if (aDone !== bDone) return aDone - bDone;
+      /* Rendering Functions */
+      function renderMissions() {
+        const ui = state.ui;
+        const period = ui.missionPeriod;
+        const listAll = state.missions
+          .filter(function (m) { return m.period === period; })
+          .sort(function (a, b) { return a.order - b.order; });
 
-          if (state.sortRule === 'points_desc') return (b.points || 0) - (a.points || 0) || byOrder(a, b);
-          if (state.sortRule === 'time_asc') return (a.time || '99:99').localeCompare(b.time || '99:99') || byOrder(a, b);
-          if (state.sortRule === 'tag_asc') {
-            const aTag = (a.tags && a.tags[0]) || 'zzz';
-            const bTag = (b.tags && b.tags[0]) || 'zzz';
-            return aTag.localeCompare(bTag, 'ja') || byOrder(a, b);
-          }
-          return byOrder(a, b);
-        });
-      }
+        const earnedPT = listAll.reduce(function (sum, m) {
+          if (m.current >= m.target) return sum + m.points;
+          return sum;
+        }, 0);
+        const cap = state.caps[period] || 400;
+        const pct = Math.min(100, Math.round((earnedPT / cap) * 100));
 
-      function calcEarned(list) {
-        let sum = 0;
-        list.forEach(function (m) {
-          if (m.mode === 'standard' && m.current >= m.target) sum += m.points;
-          if (m.mode === 'per_count') sum += m.current * m.points;
-        });
-        return sum;
-      }
+        const filtered = ui.missionTag === 'ALL'
+          ? listAll
+          : listAll.filter(function (m) { return m.tag === ui.missionTag; });
 
-      function render() {
-        document.getElementById('crest-code').textContent = state.brand;
-        document.getElementById('brand-title').textContent = state.brand;
-        document.getElementById('live-date').textContent = formatJP(new Date());
-        document.getElementById('points-display').textContent = state.points.toLocaleString();
-        updateStorageBadge();
-
-        document.querySelectorAll('.nav-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.dataset.tab === activeTab);
-        });
-
-        const main = document.getElementById('main-content');
-        if (activeTab === 'missions') main.innerHTML = renderMissionsTab();
-        else if (activeTab === 'goals') main.innerHTML = renderGoalsTab();
-        else if (activeTab === 'rewards') main.innerHTML = renderRewardsTab();
-        else if (activeTab === 'calendar') main.innerHTML = renderCalendarTab();
-        bindEvents();
-      }
-
-      function renderMissionsTab() {
-        const idx = PERIOD_ORDER.indexOf(missionPeriod);
-        const prevPeriod = PERIOD_ORDER[(idx + PERIOD_ORDER.length - 1) % PERIOD_ORDER.length];
-        const nextPeriod = PERIOD_ORDER[(idx + 1) % PERIOD_ORDER.length];
-        const pKey = missionPeriod === 'daily' ? dailyDate : (missionPeriod === 'weekly' ? weeklyKey : monthlyKey);
-        const resolved = (missionPeriod === 'daily' ? resolveDailyMissions(dailyDate) : resolvePeriodMissions(missionPeriod, pKey))
-          .filter(function (m) { return activeTag === 'ALL' || m.tags.includes(activeTag); });
-        const list = sortMissionList(resolved);
-        const earned = calcEarned(resolved);
-        const cap = state.caps[missionPeriod] || 400;
-        const pct = Math.min(100, Math.round((earned / cap) * 100));
-
-        const switcher =
-          '<section class="period-switcher">' +
-            '<button type="button" class="arrow-btn" data-act="p-prev" aria-label="前の期間">‹</button>' +
-            '<div>' +
-              '<div class="period-tabs">' +
-                PERIOD_ORDER.map(function (p) {
-                  return '<button type="button" class="period-pill ' + (missionPeriod === p ? 'active' : '') + '" data-act="p-set" data-val="' + p + '">' + PERIOD_LABELS[p] + '</button>';
-                }).join('') +
-              '</div>' +
-              '<div class="period-dots">' +
-                PERIOD_ORDER.map(function (p) { return '<span class="p-dot ' + (missionPeriod === p ? 'active' : '') + '"></span>'; }).join('') +
-              '</div>' +
-            '</div>' +
-            '<button type="button" class="arrow-btn" data-act="p-next" aria-label="次の期間">›</button>' +
-          '</section>';
-
-        const gauge =
-          '<section class="card">' +
-            '<div class="row-between">' +
-              '<div><div class="muted">' + PERIOD_LABELS[missionPeriod] + '活躍度 (' + pKey + ')</div><div class="gauge-val">' + earned.toLocaleString() + ' <span class="gauge-sub">/ ' + cap.toLocaleString() + ' PT</span></div></div>' +
-              '<div class="row-gap">' +
-                (pct >= 100 ? '<span class="stamp-100">100% ACHIEVED</span>' : '<span class="badge badge-pts">' + pct + '%</span>') +
-                '<button type="button" class="btn btn-sm" data-act="cap" data-period="' + missionPeriod + '">上限</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%"></div></div>' +
-          '</section>';
-
-        let dateBar = '';
-        if (missionPeriod === 'daily') {
-          const ov = state.dateOverrides[dailyDate];
-          const hiddenCount = ov && ov.hideIds ? ov.hideIds.length : 0;
-          dateBar =
-            '<section class="card" style="padding:10px 12px;">' +
-              '<div class="row-between">' +
-                '<div class="row-gap">' +
-                  '<span class="section-title">対象日</span>' +
-                  '<input type="date" class="select-sm" id="daily-date-input" value="' + dailyDate + '">' +
-                  (dailyDate !== dateKey() ? '<button type="button" class="btn btn-gold btn-sm" data-act="daily-today">今日</button>' : '') +
-                '</div>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-act="ov-add-daily">この日だけ追加</button>' +
-              '</div>' +
-              (hiddenCount > 0 ? '<div class="row-between" style="margin-top:6px;"><span class="muted">非表示中: ' + hiddenCount + '件</span><button type="button" class="btn btn-sm" data-act="ov-restore-hidden">復元</button></div>' : '') +
-            '</section>';
-        } else {
-          dateBar =
-            '<section class="card" style="padding:10px 12px;">' +
-              '<div class="row-between">' +
-                '<span class="muted">期間: ' + esc(pKey) + '（スワイプ／‹›で切替）</span>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-act="ov-add-period" data-period="' + missionPeriod + '" data-pkey="' + pKey + '">今期間だけ追加</button>' +
-              '</div>' +
-            '</section>';
-        }
-
-        const chips = ['ALL'].concat(state.tags).map(function (t) {
-          return '<button type="button" class="chip ' + (activeTag === t ? 'active' : '') + '" data-act="tag" data-val="' + esc(t) + '">' + esc(t === 'ALL' ? 'すべて' : t) + '</button>';
+        const pills = PERIODS.map(function (p) {
+          return '<button type="button" class="period-pill ' + (period === p ? 'active' : '') + '" data-act="set-period" data-val="' + p + '">' + PERIOD_LABELS[p] + '</button>';
         }).join('');
 
-        return (
-          switcher +
-          gauge +
-          dateBar +
-          '<div class="scroll-chips">' + chips + '</div>' +
-          '<div class="row-between">' +
-            '<div class="row-gap">' +
-              '<button type="button" class="btn btn-sm ' + (reorderMode ? 'btn-gold' : '') + '" data-act="reorder">' + (reorderMode ? '並替:ON' : '並替') + '</button>' +
-              '<select class="select-sm" id="sort-select">' +
-                '<option value="manual" ' + (state.sortRule === 'manual' ? 'selected' : '') + '>手動順</option>' +
-                '<option value="points_desc" ' + (state.sortRule === 'points_desc' ? 'selected' : '') + '>PT高い順</option>' +
-                '<option value="time_asc" ' + (state.sortRule === 'time_asc' ? 'selected' : '') + '>時間順</option>' +
-                '<option value="tag_asc" ' + (state.sortRule === 'tag_asc' ? 'selected' : '') + '>タグ順</option>' +
-              '</select>' +
-            '</div>' +
-            '<span class="muted">←' + PERIOD_LABELS[prevPeriod].slice(0, 2) + ' / ' + PERIOD_LABELS[nextPeriod].slice(0, 2) + '→</span>' +
-          '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:8px;">' +
-            (list.length ? list.map(function (m) { return renderMissionCard(m, missionPeriod, pKey); }).join('') : '<div class="empty-box">表示するミッションがありません。</div>') +
-          '</div>'
-        );
-      }
+        const dots = PERIODS.map(function (p) {
+          return '<span class="p-dot ' + (period === p ? 'active' : '') + '"></span>';
+        }).join('');
 
-      function renderMissionCard(m, period, contextKey) {
-        const isNg = m.mode === 'ng_limit';
-        const over = isNg ? Math.max(0, m.current - m.target) : 0;
-        const done = !isNg && m.target > 0 && m.current >= m.target;
-        const pct = m.target > 0 ? Math.min(100, Math.round((m.current / m.target) * 100)) : 0;
+        const tagChips = ['ALL'].concat(state.tags).map(function (t) {
+          const label = t === 'ALL' ? 'すべて' : t;
+          return '<button type="button" class="chip ' + (ui.missionTag === t ? 'active' : '') + '" data-act="set-mtag" data-val="' + esc(t) + '">' + esc(label) + '</button>';
+        }).join('');
 
-        let srcBadge = '';
-        if (m._source === 'override_add') srcBadge = '<span class="badge badge-src-add">日付追加</span>';
-        else if (m._source === 'override_replace') srcBadge = '<span class="badge badge-src-rep">日付差替</span>';
-        else if (m._source === 'weekday') srcBadge = '<span class="badge badge-src-wd">曜日指定(' + DOW[m.weekday] + ')</span>';
-
-        const modeBadge = isNg
-          ? '<span class="badge badge-ng">NG上限' + m.target + ' / -' + m.penalty + 'PT</span>'
-          : (m.mode === 'per_count'
-            ? '<span class="badge badge-pts">+' + m.points + ' PT/回</span>'
-            : '<span class="badge badge-pts">+' + m.points + ' PT</span>');
-
-        return (
-          '<article class="card ' + (isNg ? 'ng-card' : (done ? 'done-card' : '')) + '">' +
-            '<div class="row-between" style="align-items:flex-start;margin-bottom:8px;">' +
-              '<div style="min-width:0;flex:1;">' +
-                '<div class="mission-meta-row">' +
-                  modeBadge +
-                  srcBadge +
-                  (m.time ? '<span class="badge badge-time">🕒 ' + esc(m.time) + '</span>' : '') +
-                  (done ? '<span class="badge badge-ok">DONE</span>' : '') +
-                  m.tags.map(function (t) { return '<span class="badge">' + esc(t) + '</span>'; }).join('') +
-                '</div>' +
-                '<div class="mission-title ' + (done ? 'strike' : '') + '">' + esc(m.title) + '</div>' +
-                (m.memo ? '<div class="mission-memo">' + esc(m.memo) + '</div>' : '') +
-              '</div>' +
-              '<div class="row-gap">' +
-                (reorderMode
-                  ? '<button type="button" class="btn btn-sm" data-act="move" data-id="' + m.id + '" data-dir="-1">▲</button><button type="button" class="btn btn-sm" data-act="move" data-id="' + m.id + '" data-dir="1">▼</button>'
-                  : '<button type="button" class="btn btn-sm" data-act="item-menu" data-id="' + m.id + '" data-period="' + period + '" data-pkey="' + esc(contextKey) + '" data-src="' + (m._source || 'default') + '">操作</button>') +
-              '</div>' +
-            '</div>' +
-            '<div class="row-between muted"><span>' + (isNg ? (over > 0 ? '超過 ' + over + '回 (-' + (over * m.penalty) + 'PT)' : '許容内') : (done ? '達成済み' : '進行中')) + '</span><span>' + m.current + ' / ' + (m.target === 0 ? '∞' : m.target) + '</span></div>' +
-            '<div class="bar-track"><div class="bar-fill ' + (over > 0 ? 'danger' : (done ? 'full' : '')) + '" style="width:' + (m.target > 0 ? pct : (m.current > 0 ? 100 : 0)) + '%"></div></div>' +
-            '<div class="row-gap" style="justify-content:flex-end;margin-top:8px;">' +
-              '<button type="button" class="counter-btn" data-act="step" data-id="' + m.id + '" data-period="' + period + '" data-pkey="' + esc(contextKey) + '" data-delta="-1">−</button>' +
-              '<button type="button" class="counter-btn plus ' + (isNg ? 'ng' : (done ? 'done' : '')) + '" data-act="step" data-id="' + m.id + '" data-period="' + period + '" data-pkey="' + esc(contextKey) + '" data-delta="1">' + (isNg ? '+1 記録' : (done ? '完了' : '+1')) + '</button>' +
-            '</div>' +
-          '</article>'
-        );
-      }
-
-      function renderGoalsTab() {
-        if (!state.goals.length) return '<div class="empty-box">最終目標がありません。「＋」から追加できます。</div>';
-        return state.goals.map(function (g) {
-          const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
+        const cards = filtered.length ? filtered.map(function (m, idx) {
+          const done = m.current >= m.target;
+          const mPct = Math.min(100, Math.round((m.current / m.target) * 100));
           return (
-            '<article class="card">' +
+            '<div class="card ' + (done ? 'done-card' : '') + '">' +
               '<div class="row-between" style="margin-bottom:6px;">' +
-                '<div class="mission-title">' + esc(g.title) + '</div>' +
+                '<div class="row-gap">' +
+                  '<span class="badge badge-pts">+' + m.points + ' PT</span>' +
+                  (m.time ? '<span class="badge badge-time">🕒 ' + esc(m.time) + '</span>' : '') +
+                  '<span class="badge">' + esc(m.tag) + '</span>' +
+                '</div>' +
+                '<div class="row-gap">' +
+                  '<button type="button" class="btn btn-sm" data-act="move-m" data-id="' + m.id + '" data-dir="-1" ' + (idx === 0 ? 'disabled' : '') + '>▲</button>' +
+                  '<button type="button" class="btn btn-sm" data-act="move-m" data-id="' + m.id + '" data-dir="1" ' + (idx === filtered.length - 1 ? 'disabled' : '') + '>▼</button>' +
+                  '<button type="button" class="btn btn-sm" data-act="edit-m" data-id="' + m.id + '">編集</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="item-title ' + (done ? 'strike' : '') + '">' + esc(m.title) + '</div>' +
+              '<div class="row-between" style="margin-top:6px;">' +
+                '<span class="muted">' + (done ? '達成済み' : '進行中') + '</span>' +
+                '<span class="muted" style="font-weight:800;">' + m.current + ' / ' + m.target + '</span>' +
+              '</div>' +
+              '<div class="bar-track"><div class="bar-fill ' + (done ? 'full' : '') + '" style="width:' + mPct + '%;"></div></div>' +
+              '<div class="row-between" style="margin-top:10px;">' +
+                '<span class="muted">進捗更新</span>' +
+                '<div class="row-gap">' +
+                  '<button type="button" class="counter-btn" data-act="dec-m" data-id="' + m.id + '">−</button>' +
+                  '<button type="button" class="counter-btn plus ' + (done ? 'done' : '') + '" data-act="inc-m" data-id="' + m.id + '">' + (done ? '✓' : '+1') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('') : '<div class="empty-box">ミッションがありません。右下の「＋」から追加できます。</div>';
+
+        const dateBar = period === 'daily'
+          ? '<div class="card" style="padding:10px 12px;"><div class="row-between"><span class="muted" style="font-weight:800;">対象日</span><input type="date" class="input" id="mission-date-input" value="' + esc(ui.missionDate) + '" style="width:auto;padding:6px 10px;" /></div></div>'
+          : '';
+
+        return (
+          '<section>' +
+            '<div class="period-switcher">' +
+              '<button type="button" class="arrow-btn" data-act="prev-period">‹</button>' +
+              '<div class="period-tabs">' + pills + '</div>' +
+              '<button type="button" class="arrow-btn" data-act="next-period">›</button>' +
+            '</div>' +
+            '<div class="period-dots">' + dots + '</div>' +
+          '</section>' +
+          '<section class="card">' +
+            '<div class="row-between">' +
+              '<div>' +
+                '<div class="muted" style="font-weight:800;">' + PERIOD_LABELS[period] + '活躍度</div>' +
+                '<div class="gauge-val">' + earnedPT + ' <span class="gauge-sub">/ ' + cap + ' PT</span></div>' +
+              '</div>' +
+              '<span class="badge badge-pts" style="font-size:12px;padding:4px 10px;">' + pct + '%</span>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%;"></div></div>' +
+          '</section>' +
+          dateBar +
+          '<div class="scroll-chips">' + tagChips + '</div>' +
+          cards
+        );
+      }
+
+      function renderGoals() {
+        if (!state.goals.length) {
+          return '<div class="empty-box">長期目標がありません。右下の「＋」から追加できます。</div>';
+        }
+        return state.goals.map(function (g) {
+          const pct = Math.min(100, Math.round((g.current / g.target) * 100));
+          return (
+            '<div class="card">' +
+              '<div class="row-between" style="margin-bottom:6px;">' +
+                '<span class="badge">' + esc(g.tag) + '</span>' +
                 '<button type="button" class="btn btn-sm" data-act="edit-g" data-id="' + g.id + '">編集</button>' +
               '</div>' +
-              '<div class="row-between muted"><span>進捗</span><span>' + g.current + ' / ' + g.target + ' (' + pct + '%)</span></div>' +
-              '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%"></div></div>' +
-              '<div class="row-gap" style="justify-content:flex-end;margin-top:8px;">' +
-                '<button type="button" class="counter-btn" data-act="step-g" data-id="' + g.id + '" data-delta="-5">-5</button>' +
-                '<button type="button" class="counter-btn plus" data-act="step-g" data-id="' + g.id + '" data-delta="5">+5</button>' +
+              '<div class="item-title">' + esc(g.title) + '</div>' +
+              '<div class="row-between" style="margin-top:6px;">' +
+                '<span class="muted">達成率 ' + pct + '%</span>' +
+                '<span class="muted" style="font-weight:800;">' + g.current + ' / ' + g.target + '</span>' +
               '</div>' +
-            '</article>'
+              '<div class="bar-track"><div class="bar-fill ' + (pct >= 100 ? 'full' : '') + '" style="width:' + pct + '%;"></div></div>' +
+              '<div class="row-between" style="margin-top:10px;">' +
+                '<span class="muted">ステップ調整</span>' +
+                '<div class="row-gap">' +
+                  '<button type="button" class="counter-btn" data-act="dec-g" data-id="' + g.id + '">−10</button>' +
+                  '<button type="button" class="counter-btn plus" data-act="inc-g" data-id="' + g.id + '">+10</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
           );
         }).join('');
       }
 
-      function sortRewards(list) {
-        const byOrder = function (a, b) { return (a.order || 0) - (b.order || 0); };
-        if (rewardReorderMode || state.rewardSort === 'manual') return list.slice().sort(byOrder);
-        if (state.rewardSort === 'favorite_first') return list.slice().sort(function (a, b) { return Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)) || byOrder(a, b); });
-        if (state.rewardSort === 'cost_asc') return list.slice().sort(function (a, b) { return (a.cost || 0) - (b.cost || 0) || byOrder(a, b); });
-        if (state.rewardSort === 'cost_desc') return list.slice().sort(function (a, b) { return (b.cost || 0) - (a.cost || 0) || byOrder(a, b); });
-        return list.slice().sort(byOrder);
+      function sortRewardList(list) {
+        const s = state.ui.rewardSort;
+        return list.slice().sort(function (a, b) {
+          if (s === 'cost_asc') return a.cost - b.cost;
+          if (s === 'cost_desc') return b.cost - a.cost;
+          return a.order - b.order;
+        });
       }
 
-      function renderRewardCard(r) {
-        const can = state.points >= r.cost;
+      function renderRewardCard(r, idx, total) {
+        const canBuy = state.points >= r.cost;
         return (
-          '<div class="card row-between" style="align-items:flex-start;gap:8px;">' +
-            '<div class="row-gap" style="align-items:flex-start;min-width:0;flex:1;flex-wrap:nowrap;">' +
-              '<button type="button" class="fav-btn ' + (r.favorite ? 'active' : '') + '" data-act="toggle-fav-r" data-id="' + r.id + '" aria-label="お気に入り切替">' + (r.favorite ? '★' : '☆') + '</button>' +
-              '<div style="min-width:0;">' +
-                '<div class="mission-title">' + esc(r.title) + '</div>' +
-                '<div class="row-gap" style="margin-top:5px;">' +
-                  '<span class="badge badge-pts">' + r.cost.toLocaleString() + ' PT</span>' +
-                  '<span class="badge">' + esc(r.category || 'その他') + '</span>' +
-                  (r.favorite ? '<span class="badge badge-fav">お気に入り</span>' : '') +
-                '</div>' +
+          '<div class="card" style="padding:10px 12px;">' +
+            '<div class="row-between">' +
+              '<div class="row-gap">' +
+                '<span class="badge badge-pts">' + r.cost + ' PT</span>' +
+                '<span class="badge">' + esc(r.category) + '</span>' +
+              '</div>' +
+              '<div class="row-gap">' +
+                '<button type="button" class="fav-btn ' + (r.favorite ? 'active' : '') + '" data-act="fav-r" data-id="' + r.id + '">★</button>' +
+                '<button type="button" class="btn btn-sm" data-act="move-r" data-id="' + r.id + '" data-dir="-1" ' + (idx === 0 ? 'disabled' : '') + '>▲</button>' +
+                '<button type="button" class="btn btn-sm" data-act="move-r" data-id="' + r.id + '" data-dir="1" ' + (idx === total - 1 ? 'disabled' : '') + '>▼</button>' +
+                '<button type="button" class="btn btn-sm" data-act="edit-r" data-id="' + r.id + '">編集</button>' +
               '</div>' +
             '</div>' +
-            '<div class="row-gap">' +
-              (rewardReorderMode
-                ? '<button type="button" class="btn btn-sm" data-act="move-r" data-id="' + r.id + '" data-dir="-1">▲</button><button type="button" class="btn btn-sm" data-act="move-r" data-id="' + r.id + '" data-dir="1">▼</button>'
-                : '<button type="button" class="btn btn-sm" data-act="edit-r" data-id="' + r.id + '">編集</button><button type="button" class="btn btn-sm ' + (can ? 'btn-gold' : '') + '" ' + (can ? '' : 'disabled style="opacity:0.4;"') + ' data-act="redeem" data-id="' + r.id + '">交換</button>') +
+            '<div class="row-between" style="margin-top:8px;">' +
+              '<div class="item-title">' + esc(r.title) + '</div>' +
+              '<button type="button" class="btn btn-sm ' + (canBuy ? 'btn-gold' : '') + '" data-act="buy-r" data-id="' + r.id + '" ' + (!canBuy ? 'disabled style="opacity:0.5;"' : '') + '>交換する</button>' +
             '</div>' +
           '</div>'
         );
       }
 
-      function renderRewardsTab() {
-        const filtered = state.rewards.filter(function (r) {
-          if (rewardFavOnly && !r.favorite) return false;
-          if (rewardCategoryFilter !== 'ALL' && (r.category || 'その他') !== rewardCategoryFilter) return false;
-          return true;
-        });
-
-        const cats = state.rewardCategories.slice();
-        const catChips =
-          '<button type="button" class="chip ' + (rewardCategoryFilter === 'ALL' && !rewardFavOnly ? 'gold' : '') + '" data-act="rcat" data-val="ALL">すべて (' + state.rewards.length + ')</button>' +
-          '<button type="button" class="chip ' + (rewardFavOnly ? 'active' : '') + '" data-act="rfav">★ お気に入り</button>' +
-          cats.map(function (c) {
-            const cnt = state.rewards.filter(function (r) { return (r.category || 'その他') === c; }).length;
-            return '<button type="button" class="chip ' + (rewardCategoryFilter === c ? 'active' : '') + '" data-act="rcat" data-val="' + esc(c) + '">' + esc(c) + ' (' + cnt + ')</button>';
-          }).join('');
-
-        const controls =
-          '<section class="card" style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">' +
-            '<div class="scroll-chips">' + catChips + '</div>' +
+      function renderRewards() {
+        const ui = state.ui;
+        const banner =
+          '<section class="points-banner">' +
             '<div class="row-between">' +
-              '<div class="row-gap">' +
-                '<button type="button" class="btn btn-sm ' + (rewardReorderMode ? 'btn-gold' : '') + '" data-act="reward-reorder">' + (rewardReorderMode ? '並替:ON' : '並び替え') + '</button>' +
-                '<select class="select-sm" id="reward-sort-select">' +
-                  '<option value="manual" ' + (state.rewardSort === 'manual' ? 'selected' : '') + '>手動順</option>' +
-                  '<option value="favorite_first" ' + (state.rewardSort === 'favorite_first' ? 'selected' : '') + '>お気に入り順</option>' +
-                  '<option value="cost_asc" ' + (state.rewardSort === 'cost_asc' ? 'selected' : '') + '>PT安い順</option>' +
-                  '<option value="cost_desc" ' + (state.rewardSort === 'cost_desc' ? 'selected' : '') + '>PT高い順</option>' +
-                '</select>' +
+              '<div>' +
+                '<div class="muted" style="color:#fde68a;font-weight:800;">現在の所持ポイント</div>' +
+                '<div class="gauge-val" style="font-size:28px;color:#fde047;margin-top:2px;">' + state.points.toLocaleString() + ' <span class="gauge-sub" style="color:#fef08a;">PT</span></div>' +
               '</div>' +
-              '<span class="muted">' + filtered.length + '件</span>' +
+              '<span class="badge badge-pts" style="font-size:12px;padding:6px 12px;">交換可能</span>' +
             '</div>' +
           '</section>';
 
-        let bodyHtml = '';
-        if (rewardCategoryFilter === 'ALL' && !rewardFavOnly) {
-          // Grouped accordion categories under "すべて"
-          const groups = cats.map(function (c) {
-            const items = sortRewards(state.rewards.filter(function (r) { return (r.category || 'その他') === c; }));
-            if (!items.length && !DEFAULT_REWARD_CATS.includes(c)) return '';
-            const isOpen = expandedCats[c] !== false;
+        const chips =
+          '<div class="scroll-chips">' +
+            '<button type="button" class="chip ' + (ui.rewardCat === 'ALL' ? 'gold' : '') + '" data-act="set-rcat" data-val="ALL">すべて (' + state.rewards.length + ')</button>' +
+            '<button type="button" class="chip ' + (ui.rewardCat === 'FAV' ? 'gold' : '') + '" data-act="set-rcat" data-val="FAV">★ お気に入り</button>' +
+            state.rewardCategories.map(function (c) {
+              const cnt = state.rewards.filter(function (r) { return r.category === c; }).length;
+              return '<button type="button" class="chip ' + (ui.rewardCat === c ? 'active' : '') + '" data-act="set-rcat" data-val="' + esc(c) + '">' + esc(c) + ' (' + cnt + ')</button>';
+            }).join('') +
+          '</div>';
+
+        const sortBar =
+          '<div class="row-between">' +
+            '<select class="select-sm" id="reward-sort-select">' +
+              '<option value="manual" ' + (ui.rewardSort === 'manual' ? 'selected' : '') + '>手動順</option>' +
+              '<option value="cost_asc" ' + (ui.rewardSort === 'cost_asc' ? 'selected' : '') + '>ポイント低い順</option>' +
+              '<option value="cost_desc" ' + (ui.rewardSort === 'cost_desc' ? 'selected' : '') + '>ポイント高い順</option>' +
+            '</select>' +
+            '<span class="muted">' + state.rewards.length + '件登録</span>' +
+          '</div>';
+
+        let body = '';
+        if (ui.rewardCat === 'ALL') {
+          body = state.rewardCategories.map(function (c) {
+            const items = sortRewardList(state.rewards.filter(function (r) { return r.category === c; }));
+            const isOpen = ui.expandedRewardCats[c] === true;
             return (
               '<div class="cat-accordion">' +
-                '<button type="button" class="cat-header" data-act="toggle-cat" data-cat="' + esc(c) + '">' +
+                '<button type="button" class="cat-header" data-act="toggle-rcat" data-cat="' + esc(c) + '">' +
                   '<span>' + esc(c) + ' <span class="badge">' + items.length + '件</span></span>' +
                   '<span>' + (isOpen ? '▾' : '▸') + '</span>' +
                 '</button>' +
                 (isOpen
-                  ? '<div class="cat-body">' + (items.length ? items.map(renderRewardCard).join('') : '<div class="muted" style="padding:4px 6px;">このカテゴリの交換先はまだありません</div>') + '</div>'
+                  ? '<div class="cat-body">' + (items.length ? items.map(function (r, i) { return renderRewardCard(r, i, items.length); }).join('') : '<div class="muted" style="padding:4px 6px;">このカテゴリの交換先はまだありません</div>') + '</div>'
                   : '') +
               '</div>'
             );
           }).join('');
-          bodyHtml = groups || '<div class="empty-box">交換項目がありません。</div>';
+        } else if (ui.rewardCat === 'FAV') {
+          const favs = sortRewardList(state.rewards.filter(function (r) { return r.favorite; }));
+          body = favs.length ? favs.map(function (r, i) { return renderRewardCard(r, i, favs.length); }).join('') : '<div class="empty-box">お気に入りの交換先がありません。</div>';
         } else {
-          const sorted = sortRewards(filtered);
-          bodyHtml = sorted.length ? sorted.map(renderRewardCard).join('') : '<div class="empty-box">該当する交換項目がありません。</div>';
+          const list = sortRewardList(state.rewards.filter(function (r) { return r.category === ui.rewardCat; }));
+          body = list.length ? list.map(function (r, i) { return renderRewardCard(r, i, list.length); }).join('') : '<div class="empty-box">このカテゴリの交換先はありません。</div>';
         }
 
-        const hist = state.redemptions.slice(0, 12).map(function (h) {
-          return '<div class="row-between" style="padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>' + esc(h.title) + ' <span class="muted">(' + esc(h.date) + ')</span></span><span style="color:#fca5a5;font-weight:800;">-' + h.cost + ' PT</span></div>';
+        const hist = state.redemptions.slice(0, 15).map(function (h) {
+          return '<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;"><span>' + esc(h.title) + ' <span class="muted">(' + esc(h.date) + ')</span></span><span style="color:#fca5a5;font-weight:800;">-' + h.cost + ' PT</span></div>';
         }).join('');
 
-        return controls + bodyHtml + '<div class="card"><div class="section-title" style="margin-bottom:6px;">交換履歴</div>' + (hist || '<div class="muted">履歴なし</div>') + '</div>';
+        return banner + chips + sortBar + body + '<div class="card"><div class="section-title" style="margin-bottom:6px;">交換履歴</div>' + (hist || '<div class="muted">履歴なし</div>') + '</div>';
       }
 
-      function getDateTodosSorted(dk) {
-        const dayItems = state.todos.filter(function (t) { return t.dueDate === dk; });
-        const orderArr = Array.isArray(state.todoOrdersByDate[dk]) ? state.todoOrdersByDate[dk] : [];
-        const rankMap = new Map();
-        orderArr.forEach(function (id, idx) { rankMap.set(id, idx); });
-
-        return dayItems.slice().sort(function (a, b) {
-          if (Number(a.done) !== Number(b.done)) return Number(a.done) - Number(b.done);
-          if (todoReorderMode) {
-            const ra = rankMap.has(a.id) ? rankMap.get(a.id) : 9999;
-            const rb = rankMap.has(b.id) ? rankMap.get(b.id) : 9999;
-            return ra - rb || (PRIORITY_RANK[a.priority] ?? 1) - (PRIORITY_RANK[b.priority] ?? 1);
+      function getTodosForDate(dk) {
+        const list = state.todos.filter(function (t) { return t.date === dk; });
+        const customOrder = state.todoOrdersByDate[dk];
+        return list.slice().sort(function (a, b) {
+          if (Array.isArray(customOrder)) {
+            const ia = customOrder.indexOf(a.id);
+            const ib = customOrder.indexOf(b.id);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
           }
-          const pa = PRIORITY_RANK[a.priority] ?? 1;
-          const pb = PRIORITY_RANK[b.priority] ?? 1;
+          const pa = PRIORITY_RANK[a.priority] != null ? PRIORITY_RANK[a.priority] : 1;
+          const pb = PRIORITY_RANK[b.priority] != null ? PRIORITY_RANK[b.priority] : 1;
           if (pa !== pb) return pa - pb;
-          const ra = rankMap.has(a.id) ? rankMap.get(a.id) : 9999;
-          const rb = rankMap.has(b.id) ? rankMap.get(b.id) : 9999;
-          return ra - rb || (a.order || 0) - (b.order || 0);
+          return a.order - b.order;
         });
       }
 
-      function renderCalendarTab() {
+      function renderCalendar() {
+        const ui = state.ui;
+        const parts = ui.calMonth.split('-');
+        const y = Number(parts[0]);
+        const m = Number(parts[1]) - 1;
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
         const today = dateKey();
-        const y = calCursor.getFullYear();
-        const m = calCursor.getMonth();
-        const first = new Date(y, m, 1).getDay();
-        const days = new Date(y, m + 1, 0).getDate();
+
         let cells = '';
-        for (let i = 0; i < first; i++) cells += '<div></div>';
-        for (let d = 1; d <= days; d++) {
+        for (let i = 0; i < firstDay; i++) cells += '<div></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
           const dk = y + '-' + p2(m + 1) + '-' + p2(d);
-          const log = state.dailyLogs[dk];
-          const hasLog = log && (log.earned > 0 || log.lost > 0 || Object.keys(log.ticks || {}).length > 0 || log.memo);
-          const hasOv = Boolean(state.dateOverrides[dk] && (state.dateOverrides[dk].add.length || Object.keys(state.dateOverrides[dk].replace).length || state.dateOverrides[dk].hideIds.length));
-          const dayTodos = state.todos.filter(function (t) { return t.dueDate === dk; });
-          const hasUndoneTodo = dayTodos.some(function (t) { return !t.done; });
-          cells +=
-            '<button type="button" class="cal-day ' + (selectedCalDate === dk ? 'selected' : '') + ' ' + (hasLog ? 'active-log' : '') + ' ' + (hasOv ? 'has-ov' : '') + '" data-act="cal-sel" data-date="' + dk + '">' +
-              '<span>' + d + '</span>' +
-              '<span class="cal-dots">' +
-                (hasLog ? '<span class="cal-dot"></span>' : '') +
-                (dayTodos.length ? '<span class="cal-dot ' + (hasUndoneTodo ? 'red' : '') + '"></span>' : '') +
-                (hasOv ? '<span class="cal-dot gold"></span>' : '') +
-              '</span>' +
-            '</button>';
+          const hasTodo = state.todos.some(function (t) { return t.date === dk; });
+          const cls = 'cal-day' + (dk === today ? ' today' : '') + (dk === ui.selectedDate ? ' selected' : '');
+          cells += '<button type="button" class="' + cls + '" data-act="sel-date" data-date="' + dk + '"><span>' + d + '</span>' + (hasTodo ? '<span class="cal-dot"></span>' : '') + '</button>';
         }
 
-        const log = state.dailyLogs[selectedCalDate] || { earned: 0, lost: 0, ticks: {}, memo: '' };
-        const dayTodos = todoFilter === 'undated'
-          ? state.todos.filter(function (t) { return !t.dueDate; })
-          : (todoFilter === 'today' ? getDateTodosSorted(today) : getDateTodosSorted(selectedCalDate));
+        const dowRow = DOW.map(function (w) { return '<div class="cal-dow">' + w + '</div>'; }).join('');
+        const todos = getTodosForDate(ui.selectedDate);
+        const todoHtml = todos.length ? todos.map(function (t, idx) {
+          return (
+            '<div class="card" style="padding:10px 12px;">' +
+              '<div class="row-between">' +
+                '<div class="row-gap" style="flex:1;min-width:0;">' +
+                  '<button type="button" class="todo-check ' + (t.done ? 'checked' : '') + '" data-act="toggle-t" data-id="' + t.id + '">' + (t.done ? '✓' : '') + '</button>' +
+                  '<span class="badge badge-pri-' + t.priority + '">優先:' + PRIORITY_LABEL[t.priority] + '</span>' +
+                  '<span class="item-title ' + (t.done ? 'strike' : '') + '" style="font-size:13px;">' + esc(t.title) + '</span>' +
+                '</div>' +
+                '<div class="row-gap">' +
+                  '<button type="button" class="btn btn-sm" data-act="move-t" data-id="' + t.id + '" data-dir="-1" ' + (idx === 0 ? 'disabled' : '') + '>▲</button>' +
+                  '<button type="button" class="btn btn-sm" data-act="move-t" data-id="' + t.id + '" data-dir="1" ' + (idx === todos.length - 1 ? 'disabled' : '') + '>▼</button>' +
+                  '<button type="button" class="btn btn-sm" data-act="edit-t" data-id="' + t.id + '">編集</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('') : '<div class="empty-box">' + esc(ui.selectedDate) + ' のやりたいことはありません。</div>';
 
         return (
-          '<div class="card" style="display:flex;flex-direction:column;gap:8px;">' +
-            '<div class="row-between">' +
+          '<section class="card">' +
+            '<div class="row-between" style="margin-bottom:10px;">' +
               '<button type="button" class="btn btn-sm" data-act="cal-prev">‹ 前月</button>' +
-              '<span class="section-title">' + y + '年 ' + (m + 1) + '月</span>' +
-              '<div class="row-gap"><button type="button" class="btn btn-gold btn-sm" data-act="cal-today">今日</button><button type="button" class="btn btn-sm" data-act="cal-next">次月 ›</button></div>' +
+              '<span class="section-title" style="font-size:14px;">' + y + '年 ' + (m + 1) + '月</span>' +
+              '<button type="button" class="btn btn-sm" data-act="cal-next">翌月 ›</button>' +
             '</div>' +
-            '<div class="cal-grid">' + DOW.map(function (w) { return '<div class="cal-dow">' + w + '</div>'; }).join('') + cells + '</div>' +
-            '<div class="row-gap muted"><span>●緑:記録/完了</span><span>●赤:未完ToDo</span><span>●金:日付指定</span></div>' +
-          '</div>' +
+            '<div class="cal-grid">' + dowRow + cells + '</div>' +
+          '</section>' +
           '<div class="row-between">' +
-            '<div class="row-gap">' +
-              '<button type="button" class="chip ' + (calViewMode === 'todos' ? 'active' : '') + '" data-act="cal-mode" data-val="todos">ToDo・優先順位</button>' +
-              '<button type="button" class="chip ' + (calViewMode === 'memo' ? 'active' : '') + '" data-act="cal-mode" data-val="memo">振り返りメモ</button>' +
-            '</div>' +
-            '<button type="button" class="btn btn-gold btn-sm" data-act="jump-daily-date" data-date="' + selectedCalDate + '">この日のデイリー</button>' +
+            '<span class="section-title">' + esc(ui.selectedDate) + ' のやりたいこと</span>' +
+            '<button type="button" class="btn btn-sm btn-primary" data-act="add-t-date">+ この日に追加</button>' +
           '</div>' +
-          (calViewMode === 'memo'
-            ? '<div class="card" style="display:flex;flex-direction:column;gap:8px;">' +
-                '<span class="section-title">' + selectedCalDate + ' の振り返りメモ</span>' +
-                '<textarea class="textarea" id="cal-memo" rows="3" placeholder="振り返りメモ">' + esc(log.memo || '') + '</textarea>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-act="save-memo" data-date="' + selectedCalDate + '">メモ保存</button>' +
-              '</div>'
-            : '<div class="card" style="display:flex;flex-direction:column;gap:8px;">' +
-                '<div class="row-between">' +
-                  '<span class="section-title">' + (todoFilter === 'undated' ? '願望・未定リスト' : selectedCalDate + ' のToDo') + ' (' + dayTodos.length + '件)</span>' +
-                  '<div class="row-gap">' +
-                    '<button type="button" class="btn btn-sm ' + (todoReorderMode ? 'btn-gold' : '') + '" data-act="todo-reorder">' + (todoReorderMode ? '手動順:ON' : '手動並替') + '</button>' +
-                    '<button type="button" class="btn btn-primary btn-sm" data-act="todo-add-date">＋追加</button>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="scroll-chips">' +
-                  '<button type="button" class="chip ' + (todoFilter === 'selected' ? 'active' : '') + '" data-act="tfilter" data-val="selected">選択日</button>' +
-                  '<button type="button" class="chip ' + (todoFilter === 'today' ? 'active' : '') + '" data-act="tfilter" data-val="today">今日</button>' +
-                  '<button type="button" class="chip ' + (todoFilter === 'undated' ? 'active' : '') + '" data-act="tfilter" data-val="undated">願望・未定</button>' +
-                '</div>' +
-                (dayTodos.length
-                  ? dayTodos.map(function (t) {
-                      const pBadge = t.priority === 'high' ? '<span class="badge badge-pri-high">優先度:高</span>' : (t.priority === 'medium' ? '<span class="badge badge-pri-med">優先度:中</span>' : '<span class="badge">優先度:低</span>');
-                      return (
-                        '<div class="card" style="background:var(--panel);padding:10px;">' +
-                          '<div class="row-between" style="align-items:flex-start;">' +
-                            '<div style="min-width:0;flex:1;">' +
-                              '<div class="mission-meta-row">' + pBadge + '<span class="badge">' + esc(t.tag) + '</span>' + (t.dueTime ? '<span class="badge badge-time">' + esc(t.dueTime) + '</span>' : '') + '</div>' +
-                              '<div class="mission-title ' + (t.done ? 'strike' : '') + '">' + esc(t.title) + '</div>' +
-                            '</div>' +
-                            '<div class="row-gap">' +
-                              (todoReorderMode
-                                ? '<button type="button" class="btn btn-sm" data-act="move-todo" data-id="' + t.id + '" data-date="' + esc(t.dueDate || selectedCalDate) + '" data-dir="-1">▲</button><button type="button" class="btn btn-sm" data-act="move-todo" data-id="' + t.id + '" data-date="' + esc(t.dueDate || selectedCalDate) + '" data-dir="1">▼</button>'
-                                : '<button type="button" class="btn btn-sm btn-emerald" data-act="todo-toggle" data-id="' + t.id + '">' + (t.done ? '戻す' : '完了') + '</button><button type="button" class="btn btn-sm" data-act="todo-edit" data-id="' + t.id + '">編集</button><button type="button" class="btn btn-sm btn-primary" data-act="todo-promote" data-id="' + t.id + '">昇格</button>') +
-                            '</div>' +
-                          '</div>' +
-                        '</div>'
-                      );
-                    }).join('')
-                  : '<div class="empty-box">この日のToDoはありません。優先度付きで追加できます。</div>') +
-              '</div>')
+          todoHtml
         );
       }
 
-      function findTargetMissionRef(period, pKey, id) {
-        const bucket = period === 'daily' ? state.dateOverrides[pKey] : state.periodOverrides[pKey];
-        if (bucket) {
-          if (bucket.replace && bucket.replace[id]) return bucket.replace[id];
-          const addItem = (bucket.add || []).find(function (x) { return x.id === id; });
-          if (addItem) return addItem;
-        }
-        return state.missions.find(function (x) { return x.id === id; }) || null;
-      }
-
-      function stepMission(period, pKey, id, delta) {
-        const today = dateKey();
-        mutate(function () {
-          const m = findTargetMissionRef(period, pKey, id);
-          if (!m) return;
-          const prev = m.current;
-          let next = Math.max(0, prev + delta);
-          if (m.mode === 'standard' && next > m.target) next = m.target;
-          if (m.mode === 'per_count' && m.target > 0 && next > m.target) next = m.target;
-          m.current = next;
-          const diff = next - prev;
-          if (!diff) return;
-          const log = ensureLog(today);
-          if (m.mode === 'standard') {
-            if (prev < m.target && next >= m.target) { state.points += m.points; log.earned += m.points; log.ticks[m.id] = m.title; showToast('+' + m.points + ' PT'); }
-            else if (prev >= m.target && next < m.target) { state.points -= m.points; log.earned = Math.max(0, log.earned - m.points); delete log.ticks[m.id]; }
-          } else if (m.mode === 'per_count') {
-            const pts = diff * m.points;
-            state.points += pts;
-            if (pts > 0) { log.earned += pts; log.ticks[m.id] = m.title + ' (' + next + '回)'; showToast('+' + pts + ' PT'); }
-          } else if (m.mode === 'ng_limit') {
-            const overDiff = Math.max(0, next - m.target) - Math.max(0, prev - m.target);
-            if (overDiff !== 0) {
-              const pen = overDiff * m.penalty;
-              state.points -= pen;
-              if (pen > 0) { log.lost += pen; showToast('NG超過 -' + pen + ' PT'); }
-            }
+      /* Modals */
+      function openMissionModal(existing) {
+        const m = existing || { id: '', period: state.ui.missionPeriod, title: '', points: 100, target: 1, tag: state.tags[0] || '#生活', time: '' };
+        openModal(
+          '<div class="row-between"><span class="section-title">' + (existing ? 'ミッションを編集' : 'ミッションを追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">タイトル</label><input class="input" id="f-m-title" value="' + esc(m.title) + '" placeholder="例: 水を2L飲む" /></div>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">期間</label><select class="input" id="f-m-period">' + PERIODS.map(function (p) { return '<option value="' + p + '" ' + (m.period === p ? 'selected' : '') + '>' + PERIOD_LABELS[p] + '</option>'; }).join('') + '</select></div>' +
+            '<div class="field-group"><label class="field-label">タグ</label><select class="input" id="f-m-tag">' + state.tags.map(function (t) { return '<option value="' + esc(t) + '" ' + (m.tag === t ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">ポイント</label><input type="number" class="input" id="f-m-pts" value="' + m.points + '" /></div>' +
+            '<div class="field-group"><label class="field-label">目標回数</label><input type="number" class="input" id="f-m-target" value="' + m.target + '" min="1" /></div>' +
+          '</div>' +
+          '<div class="field-group"><label class="field-label">時刻 (任意)</label><input type="time" class="input" id="f-m-time" value="' + esc(m.time) + '" /></div>' +
+          '<div class="row-between" style="margin-top:6px;">' +
+            (existing ? '<button type="button" class="btn btn-danger" id="f-m-del">削除</button>' : '<span></span>') +
+            '<button type="button" class="btn btn-gold" id="f-m-save">保存</button>' +
+          '</div>'
+        );
+        document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('f-m-save').onclick = function () {
+          const title = document.getElementById('f-m-title').value.trim();
+          if (!title) return showToast('タイトルを入力してください');
+          const item = {
+            id: existing ? existing.id : uid('m'),
+            title: title,
+            period: document.getElementById('f-m-period').value,
+            tag: document.getElementById('f-m-tag').value,
+            points: Math.max(0, Number(document.getElementById('f-m-pts').value) || 0),
+            target: Math.max(1, Number(document.getElementById('f-m-target').value) || 1),
+            current: existing ? existing.current : 0,
+            time: document.getElementById('f-m-time').value,
+            order: existing ? existing.order : state.missions.length
+          };
+          if (existing) {
+            state.missions = state.missions.map(function (x) { return x.id === existing.id ? item : x; });
+          } else {
+            state.missions.push(item);
           }
+          save(); closeModal(); render(); showToast('保存しました');
+        };
+        if (existing) {
+          document.getElementById('f-m-del').onclick = function () {
+            state.missions = state.missions.filter(function (x) { return x.id !== existing.id; });
+            save(); closeModal(); render(); showToast('削除しました');
+          };
+        }
+      }
+
+      function openGoalModal(existing) {
+        const g = existing || { id: '', title: '', current: 0, target: 100, tag: state.tags[0] || '#理想' };
+        openModal(
+          '<div class="row-between"><span class="section-title">' + (existing ? '目標を編集' : '目標を追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">目標タイトル</label><input class="input" id="f-g-title" value="' + esc(g.title) + '" /></div>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">現在値</label><input type="number" class="input" id="f-g-cur" value="' + g.current + '" /></div>' +
+            '<div class="field-group"><label class="field-label">目標値</label><input type="number" class="input" id="f-g-tgt" value="' + g.target + '" min="1" /></div>' +
+          '</div>' +
+          '<div class="field-group"><label class="field-label">タグ</label><select class="input" id="f-g-tag">' + state.tags.map(function (t) { return '<option value="' + esc(t) + '" ' + (g.tag === t ? 'selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="row-between" style="margin-top:6px;">' +
+            (existing ? '<button type="button" class="btn btn-danger" id="f-g-del">削除</button>' : '<span></span>') +
+            '<button type="button" class="btn btn-gold" id="f-g-save">保存</button>' +
+          '</div>'
+        );
+        document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('f-g-save').onclick = function () {
+          const title = document.getElementById('f-g-title').value.trim();
+          if (!title) return showToast('タイトルを入力してください');
+          const item = {
+            id: existing ? existing.id : uid('g'),
+            title: title,
+            current: Math.max(0, Number(document.getElementById('f-g-cur').value) || 0),
+            target: Math.max(1, Number(document.getElementById('f-g-tgt').value) || 100),
+            tag: document.getElementById('f-g-tag').value
+          };
+          if (existing) state.goals = state.goals.map(function (x) { return x.id === existing.id ? item : x; });
+          else state.goals.push(item);
+          save(); closeModal(); render(); showToast('保存しました');
+        };
+        if (existing) {
+          document.getElementById('f-g-del').onclick = function () {
+            state.goals = state.goals.filter(function (x) { return x.id !== existing.id; });
+            save(); closeModal(); render(); showToast('削除しました');
+          };
+        }
+      }
+
+      function openRewardModal(existing) {
+        const r = existing || { id: '', title: '', category: state.rewardCategories[0] || '食事', cost: 300, favorite: false };
+        openModal(
+          '<div class="row-between"><span class="section-title">' + (existing ? '交換先を編集' : '交換先を追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">ご褒美タイトル</label><input class="input" id="f-r-title" value="' + esc(r.title) + '" placeholder="例: ラーメン食べれる券" /></div>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">必要ポイント</label><input type="number" class="input" id="f-r-cost" value="' + r.cost + '" min="1" /></div>' +
+            '<div class="field-group"><label class="field-label">カテゴリ</label><select class="input" id="f-r-cat">' + state.rewardCategories.map(function (c) { return '<option value="' + esc(c) + '" ' + (r.category === c ? 'selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
+          '</div>' +
+          '<div class="field-group"><label class="field-label">新規カテゴリを追加 (任意)</label><input class="input" id="f-r-newcat" placeholder="空欄なら上のカテゴリを使用" /></div>' +
+          '<div class="row-between" style="margin-top:6px;">' +
+            (existing ? '<button type="button" class="btn btn-danger" id="f-r-del">削除</button>' : '<span></span>') +
+            '<button type="button" class="btn btn-gold" id="f-r-save">保存</button>' +
+          '</div>'
+        );
+        document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('f-r-save').onclick = function () {
+          const title = document.getElementById('f-r-title').value.trim();
+          if (!title) return showToast('タイトルを入力してください');
+          const newCat = document.getElementById('f-r-newcat').value.trim();
+          const cat = newCat || document.getElementById('f-r-cat').value;
+          if (newCat && !state.rewardCategories.includes(newCat)) state.rewardCategories.push(newCat);
+          const item = {
+            id: existing ? existing.id : uid('r'),
+            title: title,
+            category: cat,
+            cost: Math.max(1, Number(document.getElementById('f-r-cost').value) || 100),
+            favorite: existing ? existing.favorite : false,
+            order: existing ? existing.order : state.rewards.length
+          };
+          if (existing) state.rewards = state.rewards.map(function (x) { return x.id === existing.id ? item : x; });
+          else state.rewards.push(item);
+          save(); closeModal(); render(); showToast('保存しました');
+        };
+        if (existing) {
+          document.getElementById('f-r-del').onclick = function () {
+            state.rewards = state.rewards.filter(function (x) { return x.id !== existing.id; });
+            save(); closeModal(); render(); showToast('削除しました');
+          };
+        }
+      }
+
+      function openTodoModal(existing) {
+        const t = existing || { id: '', title: '', date: state.ui.selectedDate, priority: 'medium', done: false };
+        openModal(
+          '<div class="row-between"><span class="section-title">' + (existing ? 'やりたいことを編集' : 'やりたいことを追加') + '</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">内容</label><input class="input" id="f-t-title" value="' + esc(t.title) + '" /></div>' +
+          '<div class="grid-2">' +
+            '<div class="field-group"><label class="field-label">日付</label><input type="date" class="input" id="f-t-date" value="' + esc(t.date) + '" /></div>' +
+            '<div class="field-group"><label class="field-label">優先順位</label><select class="input" id="f-t-pri"><option value="high" ' + (t.priority === 'high' ? 'selected' : '') + '>高</option><option value="medium" ' + (t.priority === 'medium' ? 'selected' : '') + '>中</option><option value="low" ' + (t.priority === 'low' ? 'selected' : '') + '>低</option></select></div>' +
+          '</div>' +
+          '<div class="row-between" style="margin-top:6px;">' +
+            (existing ? '<button type="button" class="btn btn-danger" id="f-t-del">削除</button>' : '<span></span>') +
+            '<button type="button" class="btn btn-gold" id="f-t-save">保存</button>' +
+          '</div>'
+        );
+        document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('f-t-save').onclick = function () {
+          const title = document.getElementById('f-t-title').value.trim();
+          if (!title) return showToast('内容を入力してください');
+          const dk = document.getElementById('f-t-date').value || state.ui.selectedDate;
+          const item = {
+            id: existing ? existing.id : uid('t'),
+            title: title,
+            date: dk,
+            priority: document.getElementById('f-t-pri').value,
+            done: existing ? existing.done : false,
+            order: existing ? existing.order : state.todos.length
+          };
+          if (existing) state.todos = state.todos.map(function (x) { return x.id === existing.id ? item : x; });
+          else state.todos.push(item);
+          save(); closeModal(); render(); showToast('保存しました');
+        };
+        if (existing) {
+          document.getElementById('f-t-del').onclick = function () {
+            state.todos = state.todos.filter(function (x) { return x.id !== existing.id; });
+            save(); closeModal(); render(); showToast('削除しました');
+          };
+        }
+      }
+
+      function openSettingsModal() {
+        openModal(
+          '<div class="row-between"><span class="section-title">設定・バックアップ</span><button type="button" class="btn btn-sm" id="m-close">閉じる</button></div>' +
+          '<div class="field-group"><label class="field-label">データエクスポート (JSON)</label><button type="button" class="btn btn-primary" id="btn-export">バックアップをコピー</button></div>' +
+          '<div class="field-group"><label class="field-label">データインポート (JSONを貼り付け)</label><textarea class="textarea" id="f-import" rows="4" placeholder="{\n  ... \n}"></textarea><button type="button" class="btn btn-emerald" id="btn-import">インポート実行</button></div>' +
+          '<div class="field-group" style="border-top:1px solid var(--line);padding-top:10px;"><label class="field-label">初期化</label><button type="button" class="btn btn-danger" id="btn-reset">全データをリセット</button></div>'
+        );
+        document.getElementById('m-close').onclick = closeModal;
+        document.getElementById('btn-export').onclick = function () {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = JSON.stringify(state);
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('JSONをコピーしました');
+          } catch (e) { showToast('コピーに失敗しました'); }
+        };
+        document.getElementById('btn-import').onclick = function () {
+          try {
+            const parsed = JSON.parse(document.getElementById('f-import').value);
+            state = normalizeState(parsed);
+            save(); closeModal(); render(); showToast('インポートしました');
+          } catch (e) { showToast('JSON形式が不正です'); }
+        };
+        document.getElementById('btn-reset').onclick = function () {
+          state = createDefaultState();
+          save(); closeModal(); render(); showToast('初期化しました');
+        };
+      }
+
+      /* Main Render & Event Binding */
+      function render() {
+        document.getElementById('live-date').textContent = formatJP(new Date());
+        document.getElementById('points-display').textContent = state.points.toLocaleString();
+
+        const tab = state.ui.activeTab;
+        document.querySelectorAll('.nav-btn').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.tab === tab);
         });
+
+        const main = document.getElementById('main-content');
+        if (tab === 'missions') main.innerHTML = renderMissions();
+        else if (tab === 'goals') main.innerHTML = renderGoals();
+        else if (tab === 'rewards') main.innerHTML = renderRewards();
+        else main.innerHTML = renderCalendar();
+
+        bindDynamicEvents();
       }
 
-      function moveMission(id, dir) {
-        mutate(function () {
-          const m = state.missions.find(function (x) { return x.id === id; });
-          if (!m) return;
-          const peers = state.missions.filter(function (x) { return x.period === m.period; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-          const i = peers.findIndex(function (x) { return x.id === id; });
-          const j = i + dir;
-          if (j < 0 || j >= peers.length) return;
-          peers.forEach(function (p, k) { p.order = k; });
-          const tmp = peers[i].order;
-          peers[i].order = peers[j].order;
-          peers[j].order = tmp;
-        });
-      }
+      function bindDynamicEvents() {
+        const mDate = document.getElementById('mission-date-input');
+        if (mDate) {
+          mDate.onchange = function () {
+            state.ui.missionDate = mDate.value || dateKey();
+            save(); render();
+          };
+        }
 
-      function switchMissionPeriod(dir) {
-        const idx = PERIOD_ORDER.indexOf(missionPeriod);
-        missionPeriod = PERIOD_ORDER[(idx + dir + PERIOD_ORDER.length) % PERIOD_ORDER.length];
-        reorderMode = false;
-        render();
-      }
-
-      function bindEvents() {
-        const sortSel = document.getElementById('sort-select');
-        if (sortSel) sortSel.onchange = function () { mutate(function () { state.sortRule = sortSel.value; }); };
-
-        const ddInp = document.getElementById('daily-date-input');
-        if (ddInp) ddInp.onchange = function () { if (ddInp.value) { dailyDate = ddInp.value; render(); } };
-
-        const rSortSel = document.getElementById('reward-sort-select');
-        if (rSortSel) {
-          rSortSel.onchange = function () {
-            rewardReorderMode = false;
-            mutate(function () { state.rewardSort = rSortSel.value; });
+        const rSort = document.getElementById('reward-sort-select');
+        if (rSort) {
+          rSort.onchange = function () {
+            state.ui.rewardSort = rSort.value;
+            save(); render();
           };
         }
 
         document.querySelectorAll('[data-act]').forEach(function (el) {
           el.onclick = function () {
             const act = el.dataset.act;
-            if (act === 'p-prev') switchMissionPeriod(-1);
-            else if (act === 'p-next') switchMissionPeriod(1);
-            else if (act === 'p-set') { missionPeriod = el.dataset.val; reorderMode = false; render(); }
-            else if (act === 'tag') { activeTag = el.dataset.val; render(); }
-            else if (act === 'reorder') { reorderMode = !reorderMode; render(); }
-            else if (act === 'rcat') { rewardCategoryFilter = el.dataset.val; rewardFavOnly = false; render(); }
-            else if (act === 'rfav') { rewardFavOnly = !rewardFavOnly; if (rewardFavOnly) rewardCategoryFilter = 'ALL'; render(); }
-            else if (act === 'toggle-cat') { const c = el.dataset.cat; expandedCats[c] = expandedCats[c] === false ? true : false; render(); }
-            else if (act === 'reward-reorder') { rewardReorderMode = !rewardReorderMode; render(); }
-            else if (act === 'toggle-fav-r') {
-              mutate(function () {
-                const r = state.rewards.find(function (x) { return x.id === el.dataset.id; });
-                if (r) r.favorite = !r.favorite;
-              });
-            }
-            else if (act === 'move-r') {
+            const id = el.dataset.id;
+
+            if (act === 'prev-period' || act === 'next-period') {
+              const dir = act === 'prev-period' ? -1 : 1;
+              const idx = PERIODS.indexOf(state.ui.missionPeriod);
+              state.ui.missionPeriod = PERIODS[(idx + dir + PERIODS.length) % PERIODS.length];
+              save(); render();
+            } else if (act === 'set-period') {
+              state.ui.missionPeriod = el.dataset.val;
+              save(); render();
+            } else if (act === 'set-mtag') {
+              state.ui.missionTag = el.dataset.val;
+              save(); render();
+            } else if (act === 'inc-m') {
+              const m = state.missions.find(function (x) { return x.id === id; });
+              if (m && m.current < m.target) {
+                m.current += 1;
+                if (m.current >= m.target) { state.points += m.points; showToast('+' + m.points + ' PT 獲得！'); }
+                save(); render();
+              }
+            } else if (act === 'dec-m') {
+              const m = state.missions.find(function (x) { return x.id === id; });
+              if (m && m.current > 0) {
+                const wasDone = m.current >= m.target;
+                m.current -= 1;
+                if (wasDone) state.points = Math.max(0, state.points - m.points);
+                save(); render();
+              }
+            } else if (act === 'move-m') {
               const dir = Number(el.dataset.dir);
-              mutate(function () {
-                const ordered = state.rewards.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-                const idx = ordered.findIndex(function (x) { return x.id === el.dataset.id; });
-                const j = idx + dir;
-                if (idx < 0 || j < 0 || j >= ordered.length) return;
-                ordered.forEach(function (item, k) { item.order = k; });
-                const tmp = ordered[idx].order;
-                ordered[idx].order = ordered[j].order;
-                ordered[j].order = tmp;
-              });
-            }
-            else if (act === 'daily-today') { dailyDate = dateKey(); render(); }
-            else if (act === 'cap') { openCapModal(el.dataset.period); }
-            else if (act === 'step') { stepMission(el.dataset.period, el.dataset.pkey, el.dataset.id, Number(el.dataset.delta)); }
-            else if (act === 'move') { moveMission(el.dataset.id, Number(el.dataset.dir)); }
-            else if (act === 'ov-add-daily') { openMissionModal({ mode: 'ov_add', period: 'daily', pKey: dailyDate }); }
-            else if (act === 'ov-add-period') { openMissionModal({ mode: 'ov_add', period: el.dataset.period, pKey: el.dataset.pkey }); }
-            else if (act === 'ov-restore-hidden') {
-              mutate(function () { if (state.dateOverrides[dailyDate]) state.dateOverrides[dailyDate].hideIds = []; });
-              showToast('非表示を復元しました');
-            }
-            else if (act === 'item-menu') { openItemActionModal(el.dataset.period, el.dataset.pkey, el.dataset.id, el.dataset.src); }
-            else if (act === 'step-g') {
-              mutate(function () {
-                const g = state.goals.find(function (x) { return x.id === el.dataset.id; });
-                if (g) g.current = Math.max(0, Math.min(g.target, g.current + Number(el.dataset.delta)));
-              });
-            }
-            else if (act === 'edit-g') { openGoalModal(el.dataset.id); }
-            else if (act === 'edit-r') { openRewardModal(el.dataset.id); }
-            else if (act === 'redeem') {
-              const r = state.rewards.find(function (x) { return x.id === el.dataset.id; });
-              if (!r || state.points < r.cost) return;
-              mutate(function () {
+              const list = state.missions.filter(function (x) { return x.period === state.ui.missionPeriod; }).sort(function (a, b) { return a.order - b.order; });
+              const i = list.findIndex(function (x) { return x.id === id; });
+              const j = i + dir;
+              if (i >= 0 && j >= 0 && j < list.length) {
+                const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+                list.forEach(function (x, k) { x.order = k; });
+                save(); render();
+              }
+            } else if (act === 'edit-m') {
+              openMissionModal(state.missions.find(function (x) { return x.id === id; }));
+            } else if (act === 'inc-g' || act === 'dec-g') {
+              const g = state.goals.find(function (x) { return x.id === id; });
+              if (g) {
+                g.current = Math.max(0, Math.min(g.target, g.current + (act === 'inc-g' ? 10 : -10)));
+                save(); render();
+              }
+            } else if (act === 'edit-g') {
+              openGoalModal(state.goals.find(function (x) { return x.id === id; }));
+            } else if (act === 'set-rcat') {
+              state.ui.rewardCat = el.dataset.val;
+              save(); render();
+            } else if (act === 'toggle-rcat') {
+              const cat = el.dataset.cat;
+              state.ui.expandedRewardCats[cat] = state.ui.expandedRewardCats[cat] === true ? false : true;
+              save(); render();
+            } else if (act === 'fav-r') {
+              const r = state.rewards.find(function (x) { return x.id === id; });
+              if (r) { r.favorite = !r.favorite; save(); render(); }
+            } else if (act === 'move-r') {
+              const dir = Number(el.dataset.dir);
+              const r = state.rewards.find(function (x) { return x.id === id; });
+              if (r) {
+                const sameCat = state.rewards.filter(function (x) { return x.category === r.category; }).sort(function (a, b) { return a.order - b.order; });
+                const i = sameCat.findIndex(function (x) { return x.id === id; });
+                const j = i + dir;
+                if (i >= 0 && j >= 0 && j < sameCat.length) {
+                  const tmp = sameCat[i]; sameCat[i] = sameCat[j]; sameCat[j] = tmp;
+                  sameCat.forEach(function (x, k) { x.order = k; });
+                  save(); render();
+                }
+              }
+            } else if (act === 'edit-r') {
+              openRewardModal(state.rewards.find(function (x) { return x.id === id; }));
+            } else if (act === 'buy-r') {
+              const r = state.rewards.find(function (x) { return x.id === id; });
+              if (r && state.points >= r.cost) {
                 state.points -= r.cost;
-                state.redemptions.unshift({ id: uid('rd'), title: r.title, cost: r.cost, date: formatJP() + ' ' + formatHM() });
-              });
-              showToast(r.title + ' と交換しました');
-            }
-            else if (act === 'cal-sel') { selectedCalDate = el.dataset.date; todoFilter = 'selected'; render(); }
-            else if (act === 'cal-prev') { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1); render(); }
-            else if (act === 'cal-next') { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1); render(); }
-            else if (act === 'cal-today') { const n = new Date(); calCursor = new Date(n.getFullYear(), n.getMonth(), 1); selectedCalDate = dateKey(n); todoFilter = 'selected'; render(); }
-            else if (act === 'cal-mode') { calViewMode = el.dataset.val; render(); }
-            else if (act === 'jump-daily-date') { dailyDate = el.dataset.date; missionPeriod = 'daily'; activeTab = 'missions'; render(); }
-            else if (act === 'save-memo') {
-              const txt = document.getElementById('cal-memo').value;
-              mutate(function () { ensureLog(el.dataset.date).memo = txt; });
-              showToast('メモを保存しました');
-            }
-            else if (act === 'tfilter') { todoFilter = el.dataset.val; render(); }
-            else if (act === 'todo-reorder') { todoReorderMode = !todoReorderMode; render(); }
-            else if (act === 'todo-add-date') { openTodoModal(null); }
-            else if (act === 'move-todo') {
-              const dk = el.dataset.date;
-              const dir = Number(el.dataset.dir);
-              mutate(function () {
-                const ordered = getDateTodosSorted(dk);
-                const idx = ordered.findIndex(function (x) { return x.id === el.dataset.id; });
-                const j = idx + dir;
-                if (idx < 0 || j < 0 || j >= ordered.length) return;
-                const ids = ordered.map(function (x) { return x.id; });
-                const tmp = ids[idx];
-                ids[idx] = ids[j];
-                ids[j] = tmp;
+                state.redemptions.unshift({ id: uid('rd'), title: r.title, cost: r.cost, date: dateKey() });
+                save(); render(); showToast(r.title + ' と交換しました！');
+              }
+            } else if (act === 'cal-prev' || act === 'cal-next') {
+              const p = state.ui.calMonth.split('-');
+              const d = new Date(Number(p[0]), Number(p[1]) - 1 + (act === 'cal-prev' ? -1 : 1), 1);
+              state.ui.calMonth = monthKey(d);
+              save(); render();
+            } else if (act === 'sel-date') {
+              state.ui.selectedDate = el.dataset.date;
+              save(); render();
+            } else if (act === 'add-t-date') {
+              openTodoModal(null);
+            } else if (act === 'toggle-t') {
+              const t = state.todos.find(function (x) { return x.id === id; });
+              if (t) { t.done = !t.done; save(); render(); }
+            } else if (act === 'move-t') {
+              const dk = state.ui.selectedDate;
+              const list = getTodosForDate(dk);
+              const ids = list.map(function (x) { return x.id; });
+              const i = ids.indexOf(id);
+              const j = i + Number(el.dataset.dir);
+              if (i >= 0 && j >= 0 && j < ids.length) {
+                const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
                 state.todoOrdersByDate[dk] = ids;
-              });
-            }
-            else if (act === 'todo-toggle') {
-              mutate(function () {
-                const t = state.todos.find(function (x) { return x.id === el.dataset.id; });
-                if (t) t.done = !t.done;
-              });
-            }
-            else if (act === 'todo-edit') { openTodoModal(el.dataset.id); }
-            else if (act === 'todo-promote') {
-              const t = state.todos.find(function (x) { return x.id === el.dataset.id; });
-              if (!t) return;
-              mutate(function () {
-                state.missions.push(normalizeMission({ id: uid('m'), period: 'daily', mode: 'standard', title: t.title, points: 100, target: 1, current: 0, tags: [t.tag], time: t.dueTime || '', memo: 'ToDoから昇格', weekday: -1 }, state.missions.length, 'daily'));
-              });
-              showToast('デイリーミッションに昇格しました');
+                save(); render();
+              }
+            } else if (act === 'edit-t') {
+              openTodoModal(state.todos.find(function (x) { return x.id === id; }));
             }
           };
         });
       }
 
-      // Horizontal touch swipe for Missions period switching
-      (function bindSwipe() {
-        const main = document.getElementById('main-content');
-        let startX = 0, startY = 0;
-        main.addEventListener('touchstart', function (e) {
-          if (!e.touches || !e.touches.length) return;
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-        }, { passive: true });
-        main.addEventListener('touchend', function (e) {
-          if (activeTab !== 'missions' || !e.changedTouches || !e.changedTouches.length) return;
-          const dx = e.changedTouches[0].clientX - startX;
-          const dy = e.changedTouches[0].clientY - startY;
-          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-            switchMissionPeriod(dx < 0 ? 1 : -1);
-          }
-        }, { passive: true });
-      })();
+      /* Global Listeners */
+      document.getElementById('bottom-nav').addEventListener('click', function (e) {
+        const btn = e.target.closest('.nav-btn');
+        if (!btn) return;
+        state.ui.scrollPositions[state.ui.activeTab] = window.scrollY || 0;
+        state.ui.activeTab = btn.dataset.tab;
+        save();
+        render();
+        window.scrollTo(0, Number(state.ui.scrollPositions[state.ui.activeTab]) || 0);
+      });
 
-      // Modals
-      const backdrop = document.getElementById('modal-backdrop');
-      const sheet = document.getElementById('modal-sheet');
-      function openModal(html) { sheet.innerHTML = html; backdrop.classList.add('open'); }
-      function closeModal() { backdrop.classList.remove('open'); sheet.innerHTML = ''; }
-      backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeModal(); });
-
-      function openItemActionModal(period, pKey, id, src) {
-        const m = findTargetMissionRef(period, pKey, id);
-        if (!m) return;
-        const label = period === 'daily' ? 'この日 (' + pKey + ')' : '今期間 (' + pKey + ')';
-        openModal(
-          '<div class="row-between"><span class="section-title">' + esc(m.title) + '</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<button type="button" class="btn btn-gold" id="a-rep">' + label + ' だけ差し替える</button>' +
-          '<button type="button" class="btn btn-danger" id="a-hide">' + label + ' だけ隠す（非表示）</button>' +
-          '<button type="button" class="btn btn-primary" id="a-edit">元のミッションを編集</button>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        document.getElementById('a-rep').onclick = function () { closeModal(); openMissionModal({ mode: 'ov_replace', period: period, pKey: pKey, targetId: id, baseItem: m }); };
-        document.getElementById('a-hide').onclick = function () {
-          mutate(function () {
-            const bucket = period === 'daily' ? ensureDateOverride(pKey) : ensurePeriodOverride(pKey);
-            if (!bucket.hideIds.includes(id)) bucket.hideIds.push(id);
-            if (bucket.replace && bucket.replace[id]) delete bucket.replace[id];
-          });
-          closeModal();
-          showToast(label + ' だけ非表示にしました');
-        };
-        document.getElementById('a-edit').onclick = function () { closeModal(); openMissionModal({ mode: src === 'override_add' ? 'ov_add_edit' : 'base_edit', period: period, pKey: pKey, targetId: id, baseItem: m }); };
-      }
-
-      function openMissionModal(opts) {
-        const mode = opts.mode || 'base_new';
-        const period = opts.period || missionPeriod;
-        const pKey = opts.pKey || dailyDate;
-        const base = opts.baseItem || (opts.targetId ? findTargetMissionRef(period, pKey, opts.targetId) : null);
-        let selTags = base ? base.tags.slice() : (activeTag !== 'ALL' ? [activeTag] : ['#ボディメイク']);
-
-        const heading =
-          mode === 'ov_add' ? ('この日/期間だけ追加 (' + pKey + ')') :
-          mode === 'ov_replace' ? ('この日/期間だけ差し替え (' + pKey + ')') :
-          base ? 'ミッション編集' : 'ミッション新規追加';
-
-        openModal(
-          '<div class="row-between"><span class="section-title">' + heading + '</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">タイトル</label><input class="input" id="m-title" value="' + (base ? esc(base.title) : '') + '"></div>' +
-          '<div class="grid-2">' +
-            '<div class="field-group"><label class="field-label">モード</label><select class="input" id="m-mode"><option value="standard" ' + ((base ? base.mode : 'standard') === 'standard' ? 'selected' : '') + '>通常（完了でPT）</option><option value="per_count" ' + ((base ? base.mode : '') === 'per_count' ? 'selected' : '') + '>回数ごと加算</option><option value="ng_limit" ' + ((base ? base.mode : '') === 'ng_limit' ? 'selected' : '') + '>NG制限（超過で減点）</option></select></div>' +
-            '<div class="field-group"><label class="field-label">曜日指定（デイリー）</label><select class="input" id="m-wd"><option value="-1" ' + ((base ? base.weekday : -1) === -1 ? 'selected' : '') + '>全曜日共通</option>' + DOW.map(function (w, i) { return '<option value="' + i + '" ' + ((base ? base.weekday : -1) === i ? 'selected' : '') + '>毎' + w + '曜</option>'; }).join('') + '</select></div>' +
-          '</div>' +
-          '<div class="grid-3">' +
-            '<div class="field-group"><label class="field-label">目標/上限</label><input type="number" class="input" id="m-target" value="' + (base ? base.target : 1) + '"></div>' +
-            '<div class="field-group"><label class="field-label">報酬PT</label><input type="number" class="input" id="m-pts" value="' + (base ? base.points : 100) + '"></div>' +
-            '<div class="field-group"><label class="field-label">NG減点</label><input type="number" class="input" id="m-pen" value="' + (base ? base.penalty : 50) + '"></div>' +
-          '</div>' +
-          '<div class="field-group"><label class="field-label">通知時刻（任意）</label><input type="time" class="input" id="m-time" value="' + (base ? esc(base.time) : '') + '"></div>' +
-          '<div class="field-group"><label class="field-label">メモ</label><input type="text" class="input" id="m-memo" placeholder="補足や意識すること" value="' + (base ? esc(base.memo) : '') + '"></div>' +
-          '<div class="field-group"><label class="field-label">タグ</label><div class="scroll-chips" id="m-tag-box">' + state.tags.map(function (t) { return '<button type="button" class="chip ' + (selTags.includes(t) ? 'active' : '') + '" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div>' +
-          '<div class="grid-2">' +
-            (base && mode === 'base_edit' ? '<button type="button" class="btn btn-danger" id="m-del">削除</button>' : '<span></span>') +
-            '<button type="button" class="btn btn-primary" id="m-save">保存</button>' +
-          '</div>'
-        );
-
-        document.getElementById('m-x').onclick = closeModal;
-        sheet.querySelectorAll('#m-tag-box .chip').forEach(function (c) {
-          c.onclick = function () {
-            const t = c.dataset.t;
-            if (selTags.includes(t)) selTags = selTags.filter(function (x) { return x !== t; });
-            else selTags.push(t);
-            c.classList.toggle('active');
-          };
-        });
-        const delBtn = document.getElementById('m-del');
-        if (delBtn) delBtn.onclick = function () { mutate(function () { state.missions = state.missions.filter(function (x) { return x.id !== base.id; }); }); closeModal(); };
-        document.getElementById('m-save').onclick = function () {
-          const title = document.getElementById('m-title').value.trim();
-          if (!title) return showToast('タイトルを入力してください');
-          const data = normalizeMission({
-            id: (mode === 'ov_replace' && opts.targetId) ? opts.targetId : (base && mode === 'base_edit' ? base.id : uid('m')),
-            period: period,
-            mode: document.getElementById('m-mode').value,
-            title: title,
-            target: Math.max(0, Number(document.getElementById('m-target').value) || 0),
-            points: Math.max(0, Number(document.getElementById('m-pts').value) || 0),
-            penalty: Math.max(0, Number(document.getElementById('m-pen').value) || 0),
-            weekday: Number(document.getElementById('m-wd').value),
-            time: document.getElementById('m-time').value,
-            memo: document.getElementById('m-memo').value.trim(),
-            tags: selTags.slice(),
-            current: base ? base.current : 0,
-            order: base ? base.order : state.missions.length
-          }, state.missions.length, period);
-
-          mutate(function () {
-            if (mode === 'ov_add') {
-              const bucket = period === 'daily' ? ensureDateOverride(pKey) : ensurePeriodOverride(pKey);
-              bucket.add.push(data);
-            } else if (mode === 'ov_replace') {
-              const bucket = period === 'daily' ? ensureDateOverride(pKey) : ensurePeriodOverride(pKey);
-              bucket.replace[opts.targetId] = data;
-              bucket.hideIds = bucket.hideIds.filter(function (x) { return x !== opts.targetId; });
-            } else if (mode === 'base_edit') {
-              const idx = state.missions.findIndex(function (x) { return x.id === data.id; });
-              if (idx >= 0) state.missions[idx] = data;
-            } else {
-              state.missions.push(data);
-            }
-          });
-          closeModal();
-          showToast('保存しました');
-        };
-      }
-
-      function openCapModal(period) {
-        openModal(
-          '<div class="row-between"><span class="section-title">上限ポイント変更</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">上限PT</label><input type="number" class="input" id="m-cap" min="50" step="50" value="' + (state.caps[period] || 400) + '"></div>' +
-          '<button type="button" class="btn btn-primary" id="m-save">保存</button>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        document.getElementById('m-save').onclick = function () { mutate(function () { state.caps[period] = Math.max(50, Number(document.getElementById('m-cap').value) || 400); }); closeModal(); };
-      }
-
-      function openGoalModal(id) {
-        const g = id ? state.goals.find(function (x) { return x.id === id; }) : null;
-        openModal(
-          '<div class="row-between"><span class="section-title">' + (g ? '目標編集' : '目標追加') + '</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">目標タイトル</label><input class="input" id="g-title" value="' + (g ? esc(g.title) : '') + '"></div>' +
-          '<div class="grid-2"><div class="field-group"><label class="field-label">現在値</label><input type="number" class="input" id="g-cur" value="' + (g ? g.current : 0) + '"></div><div class="field-group"><label class="field-label">目標値</label><input type="number" class="input" id="g-tar" value="' + (g ? g.target : 100) + '"></div></div>' +
-          '<div class="grid-2">' + (g ? '<button type="button" class="btn btn-danger" id="g-del">削除</button>' : '<span></span>') + '<button type="button" class="btn btn-primary" id="g-save">保存</button></div>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        if (g) document.getElementById('g-del').onclick = function () { mutate(function () { state.goals = state.goals.filter(function (x) { return x.id !== g.id; }); }); closeModal(); };
-        document.getElementById('g-save').onclick = function () {
-          const title = document.getElementById('g-title').value.trim();
-          if (!title) return;
-          mutate(function () {
-            const payload = { title: title, current: Number(document.getElementById('g-cur').value) || 0, target: Math.max(1, Number(document.getElementById('g-tar').value) || 100), status: 'in_progress', tags: [] };
-            if (g) Object.assign(g, payload);
-            else state.goals.push(Object.assign({ id: uid('g') }, payload));
-          });
-          closeModal();
-        };
-      }
-
-      function openRewardModal(id) {
-        const r = id ? state.rewards.find(function (x) { return x.id === id; }) : null;
-        const curCat = r ? (r.category || 'その他') : (rewardCategoryFilter !== 'ALL' ? rewardCategoryFilter : '食事');
-        openModal(
-          '<div class="row-between"><span class="section-title">' + (r ? 'ご褒美編集' : 'ご褒美追加') + '</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">ご褒美名</label><input class="input" id="r-title" placeholder="例: ラーメン食べれる券" value="' + (r ? esc(r.title) : '') + '"></div>' +
-          '<div class="grid-2">' +
-            '<div class="field-group"><label class="field-label">カテゴリ</label><select class="input" id="r-cat-sel">' + state.rewardCategories.map(function (c) { return '<option value="' + esc(c) + '" ' + (curCat === c ? 'selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
-            '<div class="field-group"><label class="field-label">新規カテゴリ（任意）</label><input class="input" id="r-cat-new" placeholder="例: 旅行"></div>' +
-          '</div>' +
-          '<div class="field-group"><label class="field-label">必要PT</label><input type="number" class="input" id="r-cost" value="' + (r ? r.cost : 300) + '"></div>' +
-          '<label class="row-gap" style="cursor:pointer;padding:4px 0;"><input type="checkbox" id="r-fav" ' + (r && r.favorite ? 'checked' : '') + '><span class="field-label" style="margin:0;">お気に入りに登録する（★）</span></label>' +
-          '<div class="grid-2">' + (r ? '<button type="button" class="btn btn-danger" id="r-del">削除</button>' : '<span></span>') + '<button type="button" class="btn btn-primary" id="r-save">保存</button></div>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        if (r) document.getElementById('r-del').onclick = function () { mutate(function () { state.rewards = state.rewards.filter(function (x) { return x.id !== r.id; }); }); closeModal(); };
-        document.getElementById('r-save').onclick = function () {
-          const title = document.getElementById('r-title').value.trim();
-          if (!title) return showToast('ご褒美名を入力してください');
-          const customCat = document.getElementById('r-cat-new').value.trim();
-          const category = customCat || document.getElementById('r-cat-sel').value || 'その他';
-          mutate(function () {
-            if (!state.rewardCategories.includes(category)) state.rewardCategories.push(category);
-            expandedCats[category] = true;
-            const cost = Math.max(1, Number(document.getElementById('r-cost').value) || 100);
-            const favorite = Boolean(document.getElementById('r-fav').checked);
-            if (r) { r.title = title; r.category = category; r.cost = cost; r.favorite = favorite; }
-            else state.rewards.push({ id: uid('r'), title: title, category: category, cost: cost, favorite: favorite, order: state.rewards.length });
-          });
-          closeModal();
-        };
-      }
-
-      function openTodoModal(id) {
-        const t = id ? state.todos.find(function (x) { return x.id === id; }) : null;
-        openModal(
-          '<div class="row-between"><span class="section-title">' + (t ? 'ToDo編集' : 'カレンダーにToDoを追加') + '</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">内容</label><input class="input" id="t-title" placeholder="やりたいこと" value="' + (t ? esc(t.title) : '') + '"></div>' +
-          '<div class="grid-2">' +
-            '<div class="field-group"><label class="field-label">日付</label><input type="date" class="input" id="t-date" value="' + (t ? esc(t.dueDate) : (todoFilter === 'undated' ? '' : selectedCalDate)) + '"></div>' +
-            '<div class="field-group"><label class="field-label">優先順位</label><select class="input" id="t-pri"><option value="high" ' + ((t ? t.priority : 'medium') === 'high' ? 'selected' : '') + '>高（1番上）</option><option value="medium" ' + ((t ? t.priority : 'medium') === 'medium' ? 'selected' : '') + '>中</option><option value="low" ' + ((t ? t.priority : '') === 'low' ? 'selected' : '') + '>低</option></select></div>' +
-          '</div>' +
-          '<div class="grid-2">' +
-            '<div class="field-group"><label class="field-label">タグ</label><select class="input" id="t-tag">' + state.tags.map(function (tg) { return '<option value="' + esc(tg) + '" ' + ((t ? t.tag : '#生活') === tg ? 'selected' : '') + '>' + esc(tg) + '</option>'; }).join('') + '</select></div>' +
-            '<div class="field-group"><label class="field-label">時刻（任意）</label><input type="time" class="input" id="t-time" value="' + (t ? esc(t.dueTime) : '') + '"></div>' +
-          '</div>' +
-          '<div class="grid-2">' + (t ? '<button type="button" class="btn btn-danger" id="t-del">削除</button>' : '<span></span>') + '<button type="button" class="btn btn-primary" id="t-save">保存</button></div>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        if (t) document.getElementById('t-del').onclick = function () { mutate(function () { state.todos = state.todos.filter(function (x) { return x.id !== t.id; }); }); closeModal(); };
-        document.getElementById('t-save').onclick = function () {
-          const title = document.getElementById('t-title').value.trim();
-          if (!title) return showToast('内容を入力してください');
-          const dueDate = document.getElementById('t-date').value;
-          const priority = document.getElementById('t-pri').value;
-          mutate(function () {
-            const payload = { title: title, dueDate: dueDate, dueTime: document.getElementById('t-time').value, tag: document.getElementById('t-tag').value, priority: priority };
-            if (t) Object.assign(t, payload);
-            else state.todos.unshift(Object.assign({ id: uid('t'), done: false, order: state.todos.length }, payload));
-            if (dueDate) {
-              selectedCalDate = dueDate;
-              todoFilter = 'selected';
-              calViewMode = 'todos';
-              delete state.todoOrdersByDate[dueDate];
-            }
-          });
-          closeModal();
-          showToast('保存しました');
-        };
-      }
-
-      function openReviewModal(id) {
-        const r = state.reviews.find(function (x) { return x.id === id; });
-        if (!r) return;
-        openModal(
-          '<div class="row-between"><span class="section-title">' + esc(r.label) + '</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="muted">達成数: ' + r.completedCount + '件 / 記録日: ' + esc(r.createdAt) + '</div>' +
-          '<div class="field-group"><label class="field-label">振り返りメモ</label><textarea class="textarea" id="rv-memo" rows="3">' + esc(r.memo || '') + '</textarea></div>' +
-          '<button type="button" class="btn btn-primary" id="rv-save">保存</button>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        document.getElementById('rv-save').onclick = function () { mutate(function () { r.memo = document.getElementById('rv-memo').value; }); closeModal(); };
-      }
-
-      function openStorageModal() {
-        openModal(
-          '<div class="row-between"><span class="section-title">保存診断＆バックアップ</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="card" style="font-size:12px;">localStorage: ' + (diag.lsOk ? 'OK' : '制限') + ' / window.name: ' + (diag.wnOk ? 'OK' : '制限') + ' / IndexedDB: ' + (diag.idbOk ? 'OK' : '確認中') + '<br>復元元: ' + esc(diag.source) + ' / rev.' + state.rev + '</div>' +
-          '<div class="grid-2"><button type="button" class="btn btn-primary" id="st-exp">JSON書出</button><label class="btn" style="cursor:pointer;">JSON読込<input type="file" id="st-imp" accept=".json" style="display:none;"></label></div>' +
-          '<button type="button" class="btn" id="st-copy">JSONをクリップボードへコピー</button>' +
-          '<button type="button" class="btn btn-danger" id="st-reset">全データ初期化</button>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        document.getElementById('st-exp').onclick = function () {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'spur_backup_' + dateKey() + '.json';
-          a.click();
-        };
-        document.getElementById('st-copy').onclick = function () {
-          const ta = document.createElement('textarea');
-          ta.value = JSON.stringify(state);
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); showToast('コピーしました'); } catch (_) {}
-          document.body.removeChild(ta);
-        };
-        document.getElementById('st-imp').onchange = function (e) {
-          const f = e.target.files[0];
-          if (!f) return;
-          const reader = new FileReader();
-          reader.onload = function () {
-            const c = parseCandidate(String(reader.result), 'import');
-            if (!c) return showToast('無効なJSONです');
-            state = c.state;
-            persistSync(true);
-            setupFallbackManifest();
-            closeModal();
-            render();
-            showToast('復元しました');
-          };
-          reader.readAsText(f);
-        };
-        document.getElementById('st-reset').onclick = function () {
-          state = createStarterState();
-          persistSync(true);
-          setupFallbackManifest();
-          closeModal();
-          render();
-          showToast('初期化しました');
-        };
-      }
-
-      function openSettingsModal() {
-        openModal(
-          '<div class="row-between"><span class="section-title">設定</span><button type="button" class="btn btn-sm" id="m-x">閉じる</button></div>' +
-          '<div class="field-group"><label class="field-label">アプリタイトル (4文字)</label><input class="input" id="set-brand" maxlength="4" value="' + esc(state.brand) + '"></div>' +
-          '<div class="card muted">アイコン参照: <code>./IMG_9932.png</code>（リポジトリ直下に配置済み）</div>' +
-          '<button type="button" class="btn btn-primary" id="set-save">保存</button>'
-        );
-        document.getElementById('m-x').onclick = closeModal;
-        document.getElementById('set-save').onclick = function () {
-          mutate(function () { state.brand = sanitizeBrand(document.getElementById('set-brand').value); });
-          setupFallbackManifest();
-          closeModal();
-          showToast('設定を保存しました');
-        };
-      }
-
-      // Global Controls
-      document.getElementById('btn-storage').onclick = openStorageModal;
-      document.getElementById('btn-settings').onclick = openSettingsModal;
       document.getElementById('fab-add').onclick = function () {
-        if (activeTab === 'goals') openGoalModal(null);
-        else if (activeTab === 'rewards') openRewardModal(null);
-        else if (activeTab === 'calendar') openTodoModal(null);
-        else openMissionModal({ mode: 'base_new', period: missionPeriod, pKey: dailyDate });
+        const tab = state.ui.activeTab;
+        if (tab === 'missions') openMissionModal(null);
+        else if (tab === 'goals') openGoalModal(null);
+        else if (tab === 'rewards') openRewardModal(null);
+        else openTodoModal(null);
       };
-      document.querySelectorAll('.nav-btn').forEach(function (btn) {
-        btn.onclick = function () { activeTab = btn.dataset.tab; reorderMode = false; rewardReorderMode = false; todoReorderMode = false; render(); };
-      });
 
-      window.addEventListener('pagehide', function () { persistSync(false); });
-      window.addEventListener('beforeunload', function () { persistSync(false); });
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) persistSync(false);
-        else { checkRollover(true); render(); }
-      });
+      document.getElementById('btn-settings').onclick = openSettingsModal;
 
-      setInterval(function () {
-        checkRollover(true);
-        const hm = formatHM();
-        const dk = dateKey();
-        resolveDailyMissions(dk).forEach(function (m) {
-          if (!m.time || m.time !== hm) return;
-          const k = dk + '_' + m.id + '_' + hm;
-          if (state.notifiedMap[k]) return;
-          state.notifiedMap[k] = true;
-          persistSync(false);
-          showToast('時間です (' + m.time + '): ' + m.title);
-        });
-      }, 60000);
+      /* Horizontal Swipe for Mission Periods */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const mainEl = document.getElementById('main-content');
+      mainEl.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      mainEl.addEventListener('touchend', function (e) {
+        if (state.ui.activeTab !== 'missions' || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          const idx = PERIODS.indexOf(state.ui.missionPeriod);
+          state.ui.missionPeriod = PERIODS[(idx + (dx < 0 ? 1 : -1) + PERIODS.length) % PERIODS.length];
+          save(); render();
+        }
+      }, { passive: true });
 
-      // Boot sequence
-      setupFallbackManifest();
-      checkRollover(true);
-      persistSync(false);
+      let scrollTimer = null;
+      window.addEventListener('scroll', function () {
+        state.ui.scrollPositions[state.ui.activeTab] = window.scrollY || 0;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(save, 250);
+      }, { passive: true });
+
+      /* Boot */
       render();
-      reconcileIndexedDB();
+      if (state.ui.scrollPositions[state.ui.activeTab]) {
+        setTimeout(function () { window.scrollTo(0, Number(state.ui.scrollPositions[state.ui.activeTab]) || 0); }, 0);
+      }
+      readIDB().then(function (idbData) {
+        if (!readLocal() && idbData) {
+          state = normalizeState(idbData);
+          writeLocal(state);
+          render();
+        }
+      });
     })();
   </script>
 </body>
