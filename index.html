@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#090d1a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_nobottomgap" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_nobottomgap" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #141c33;
-      --surface-2: #1c2747;
-      --line: rgba(255, 255, 255, 0.1);
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
+      --bg: #090d1a;
+      --surface: rgba(20, 29, 54, 0.92);
+      --surface-2: rgba(31, 44, 80, 0.9);
+      --line: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --gold: #f5c542;
       --accent: #38bdf8;
-      --danger: #ff5a67;
+      --danger: #fb7185;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -28,7 +28,10 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(245, 197, 66, 0.1), transparent 38%),
+        var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       min-height: 100%;
@@ -37,8 +40,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: calc(36px + var(--safe-top)) 14px 12px;
-      background: var(--bg);
+      padding: calc(18px + var(--safe-top)) 14px 12px;
+      background: rgba(9, 13, 26, 0.86);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -49,85 +53,74 @@
     .brand-icon {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
+      border-radius: 12px;
       object-fit: cover;
-      border: 1px solid rgba(245, 197, 66, 0.5);
+      border: 1px solid rgba(245, 197, 66, 0.45);
       background: var(--surface-2);
       flex-shrink: 0;
     }
-    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: 0.03em; }
     .brand-sub { font-size: 11px; color: var(--muted); }
     .header-badges { display: flex; align-items: center; gap: 6px; }
     .pill {
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      color: var(--gold);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
     }
-    .pill.gold { color: var(--gold); border-color: rgba(245, 197, 66, 0.35); }
     .icon-btn {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
     }
     .main {
-      padding: 14px 14px calc(76px + var(--safe-bottom));
+      padding: 14px 14px calc(86px + var(--safe-bottom));
       max-width: 720px;
       margin: 0 auto;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 13px;
+      border-radius: 18px;
+      padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .period-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .period-bar .icon-btn {
-      width: 32px;
-      height: 34px;
-      border-radius: 9px;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
+    .period-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .period-bar .icon-btn { width: 32px; height: 34px; border-radius: 10px; flex-shrink: 0; }
     .period-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
+      gap: 6px;
       flex: 1;
       min-width: 0;
     }
     .seg-btn {
-      padding: 9px 4px;
-      border-radius: 10px;
+      padding: 8px 6px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--muted);
       font-weight: 700;
       font-size: 11px;
-      line-height: 1.1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
     }
-    .seg-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .seg-btn.active { background: var(--gold); color: #090d1a; border-color: var(--gold); }
     .progress-track {
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
@@ -150,15 +143,15 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .chip.active { background: var(--accent); color: #071321; border-color: var(--accent); }
+    .chip.active { background: var(--accent); color: #061220; border-color: var(--accent); }
     .mission-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 13px;
+      border-radius: 18px;
+      padding: 14px;
       margin-bottom: 10px;
     }
-    .mission-card.forbidden { border-color: rgba(255, 90, 103, 0.55); background: rgba(255, 90, 103, 0.08); }
+    .mission-card.forbidden { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.07); }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -169,11 +162,10 @@
       background: var(--surface-2);
       color: var(--text);
     }
-    .mission-card .badge { font-size: 10.5px; padding: 3px 7px; }
     .badge.gold { color: var(--gold); }
-    .badge.danger { color: var(--danger); background: rgba(255, 90, 103, 0.16); }
+    .badge.danger { color: var(--danger); background: rgba(251, 113, 133, 0.16); }
     .btn {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-2);
@@ -182,17 +174,17 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn.primary { background: var(--accent); color: #071321; border-color: var(--accent); }
-    .btn.gold { background: var(--gold); color: #111; border-color: var(--gold); }
-    .btn.danger { background: rgba(255, 90, 103, 0.18); color: #ff9aa2; border-color: rgba(255, 90, 103, 0.45); }
+    .btn.primary { background: var(--accent); color: #061220; border-color: var(--accent); }
+    .btn.gold { background: var(--gold); color: #090d1a; border-color: var(--gold); }
+    .btn.danger { background: rgba(251, 113, 133, 0.16); color: #fda4af; border-color: rgba(251, 113, 133, 0.4); }
     .points-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(245, 197, 66, 0.2), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.18), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(245, 197, 66, 0.35);
       margin-bottom: 12px;
     }
     .points-banner strong { font-size: 26px; color: var(--gold); }
@@ -203,7 +195,7 @@
       justify-content: space-between;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 13px 14px;
       color: var(--text);
       font-weight: 700;
@@ -212,10 +204,10 @@
     }
     .accordion-body { display: none; margin-bottom: 10px; }
     .accordion-body.open { display: block; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
     .cal-day {
       min-height: 46px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
@@ -233,17 +225,17 @@
     .fab {
       position: fixed;
       right: 18px;
-      bottom: calc(56px + var(--safe-bottom));
+      bottom: calc(68px + var(--safe-bottom));
       z-index: 25;
       width: 54px;
       height: 54px;
       border-radius: 18px;
       border: none;
-      background: var(--gold);
-      color: #111;
+      background: linear-gradient(135deg, #fde047, var(--gold));
+      color: #090d1a;
       font-size: 28px;
       font-weight: 800;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
     .bottom-nav {
@@ -254,8 +246,9 @@
       z-index: 20;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 2px 8px 0;
-      background: var(--bg);
+      padding: 4px 8px 0;
+      background: rgba(9, 13, 26, 0.92);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--line);
     }
     .nav-btn {
@@ -268,64 +261,69 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      gap: 1px;
+      gap: 2px;
       cursor: pointer;
-      padding: 2px 0 calc(2px + var(--safe-bottom));
-      min-height: 44px;
+      padding: 4px 0 calc(6px + var(--safe-bottom));
+      min-height: 52px;
     }
     .nav-btn.active { color: var(--gold); }
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(3, 6, 15, 0.78);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 520px;
-      max-height: 86dvh;
+      max-width: 560px;
+      max-height: 92dvh;
       overflow-y: auto;
-      background: var(--surface);
+      background: #111930;
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    .modal.compact { padding: 12px; }
+    .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .field { margin-bottom: 8px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
     }
     .dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .dow-btn {
-      padding: 8px 0;
+      padding: 6px 0;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--muted);
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
-    .dow-btn.active { background: var(--accent); color: #071321; border-color: var(--accent); }
+    .dow-btn.active { background: var(--accent); color: #061220; border-color: var(--accent); }
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(66px + var(--safe-bottom));
+      bottom: calc(78px + var(--safe-bottom));
       transform: translateX(-50%) translateY(20px);
       z-index: 70;
       padding: 10px 16px;
       border-radius: 999px;
-      background: #111827;
+      background: #0f172a;
       border: 1px solid rgba(245, 197, 66, 0.5);
       color: var(--text);
       font-size: 13px;
@@ -343,7 +341,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261229_nobottomgap"
+        src="./IMG_9932.png?v=20261229_ui"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -353,7 +351,7 @@
       </div>
     </div>
     <div class="header-badges">
-      <span class="pill gold" id="headerPoints">0 PT</span>
+      <span class="pill" id="headerPoints">0 PT</span>
       <button class="icon-btn" id="openBonusBtn" type="button" title="ボーナス設定">★</button>
       <button class="icon-btn" id="openSettingsBtn" type="button" title="バックアップ・リセット">⚙</button>
     </div>
@@ -389,6 +387,10 @@
       svg.setAttribute("class", "brand-icon");
       svg.innerHTML = '<rect width="64" height="64" rx="14" fill="#1c2747"/><circle cx="32" cy="32" r="18" fill="#f5c542"/><path d="M24 33l6 6 11-13" stroke="#0b1020" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
       return svg;
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
     function todayStr() {
@@ -496,6 +498,10 @@
         state = {
           ...base,
           ...parsed,
+          goals: Array.isArray(parsed.goals) ? parsed.goals : base.goals,
+          rewards: Array.isArray(parsed.rewards) ? parsed.rewards : base.rewards,
+          rewardHistory: Array.isArray(parsed.rewardHistory) ? parsed.rewardHistory : [],
+          todosByDate: parsed.todosByDate && typeof parsed.todosByDate === "object" ? parsed.todosByDate : base.todosByDate,
           periodBonus: { ...base.periodBonus, ...(parsed.periodBonus || {}) },
           bonusClaimed: { ...(parsed.bonusClaimed || {}) },
           ui: {
@@ -617,7 +623,7 @@
           <div class="row">
             <div>
               <div style="font-size:12px;color:var(--muted)">${PERIOD_LABELS[period]}実績（上限なし）</div>
-              <div style="font-size:22px;font-weight:800">${net} PT</div>
+              <div style="font-size:24px;font-weight:800">${net} PT</div>
             </div>
             <div style="text-align:right">
               <div class="badge gold">${claimed ? `ボーナス受取済 +${cfg.bonus}` : `あと ${Math.max(0, cfg.threshold - net)} PT`}</div>
@@ -632,7 +638,7 @@
         </div>
 
         <div class="chips">
-          ${tags.map((t) => `<button class="chip ${state.ui.missionTag === t ? "active" : ""}" data-tag="${t}" type="button">${t}</button>`).join("")}
+          ${tags.map((t) => `<button class="chip ${state.ui.missionTag === t ? "active" : ""}" data-tag="${escapeHtml(t)}" type="button">${escapeHtml(t)}</button>`).join("")}
         </div>
 
         ${filtered.length ? filtered.map((m) => {
@@ -650,12 +656,12 @@
               <div class="row">
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <span class="badge ${isForbidden ? "danger" : "gold"}">${isForbidden ? `禁止 ${m.points}PT (${start}回目〜減点)` : `+${m.points}PT`}</span>
-                  <span class="badge">${schedLabel}</span>
-                  ${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
+                  <span class="badge">${escapeHtml(schedLabel)}</span>
+                  ${m.tag ? `<span class="badge">${escapeHtml(m.tag)}</span>` : ""}
                 </div>
                 <button class="btn" data-edit-mission="${m.id}" type="button">編集</button>
               </div>
-              <div style="font-size:16px;font-weight:800;margin:8px 0">${m.title}</div>
+              <div style="font-size:16px;font-weight:800;margin:8px 0">${escapeHtml(m.title)}</div>
               <div class="row">
                 <span style="font-size:12px;color:var(--muted)">${isForbidden ? `違反: ${viol}回` : `達成: ${count} / ${m.target || 1}`}</span>
                 <div style="display:flex;gap:6px">
@@ -675,8 +681,7 @@
         if (Math.abs(dx) > 55) {
           const next = PERIODS[(pIdx + (dx < 0 ? 1 : -1) + PERIODS.length) % PERIODS.length];
           state.ui.missionPeriod = next;
-          saveState();
-          render();
+          saveState(); render();
         }
       }, { passive: true });
 
@@ -749,20 +754,40 @@
     }
 
     function renderGoals(main) {
-      main.innerHTML = state.goals.map((g) => `
-        <div class="card">
-          <div class="row">
-            <strong>${g.title}</strong>
-            <span class="badge gold">${g.progress}%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${g.progress}%"></div></div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${g.note || ""}</div>
-          <div class="row">
-            <button class="btn" data-goal-step="${g.id}" data-d="-10" type="button">−10%</button>
-            <button class="btn primary" data-goal-step="${g.id}" data-d="10" type="button">+10%</button>
-          </div>
+      main.innerHTML = `
+        <div class="row" style="margin-bottom:10px">
+          <strong style="font-size:15px">長期・中期ゴール</strong>
+          <button class="btn gold" id="addGoalBtn" type="button">+ 目標を追加</button>
         </div>
-      `).join("");
+        ${state.goals.length ? state.goals.map((g) => `
+          <div class="card">
+            <div class="row">
+              <strong style="font-size:15px">${escapeHtml(g.title)}</strong>
+              <div style="display:flex;gap:6px;align-items:center">
+                <span class="badge gold">${g.progress}%</span>
+                <button class="btn" data-edit-goal="${g.id}" type="button">編集</button>
+                <button class="btn danger" data-del-goal="${g.id}" type="button">削除</button>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${g.progress}%"></div></div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${escapeHtml(g.note || "")}</div>
+            <div class="row">
+              <button class="btn" data-goal-step="${g.id}" data-d="-10" type="button">−10%</button>
+              <button class="btn primary" data-goal-step="${g.id}" data-d="10" type="button">+10%</button>
+            </div>
+          </div>
+        `).join("") : `<div class="card" style="color:var(--muted);text-align:center">目標がありません。右下の＋から追加できます。</div>`}
+      `;
+      document.getElementById("addGoalBtn").onclick = () => openGoalModal(null);
+      document.querySelectorAll("[data-edit-goal]").forEach((b) => {
+        b.onclick = () => openGoalModal(state.goals.find((x) => x.id === b.dataset.editGoal));
+      });
+      document.querySelectorAll("[data-del-goal]").forEach((b) => {
+        b.onclick = () => {
+          state.goals = state.goals.filter((x) => x.id !== b.dataset.delGoal);
+          saveState(); render(); showToast("目標を削除しました");
+        };
+      });
       document.querySelectorAll("[data-goal-step]").forEach((b) => {
         b.onclick = () => {
           const g = state.goals.find((x) => x.id === b.dataset.goalStep);
@@ -789,16 +814,19 @@
             <div style="font-size:12px;color:var(--muted)">現在の所持ポイント</div>
             <strong>${state.points} PT</strong>
           </div>
-          <span class="badge gold">交換可能 ${state.rewards.filter((r) => state.points >= r.cost).length}件</span>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="badge gold">交換可能 ${state.rewards.filter((r) => state.points >= r.cost).length}件</span>
+            <button class="btn gold" id="addRewardBtn" type="button">+ 交換先を追加</button>
+          </div>
         </div>
         <div class="chips">
-          ${cats.map((c) => `<button class="chip ${filter === c ? "active" : ""}" data-rcat="${c}" type="button">${c}</button>`).join("")}
+          ${cats.map((c) => `<button class="chip ${filter === c ? "active" : ""}" data-rcat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`).join("")}
         </div>
         ${Object.keys(grouped).length ? Object.entries(grouped).map(([cat, items]) => {
           const open = !!state.ui.expandedCats[cat];
           return `
-            <button class="accordion-head" data-acc="${cat}" type="button">
-              <span>${open ? "▾" : "▸"} ${cat}</span>
+            <button class="accordion-head" data-acc="${escapeHtml(cat)}" type="button">
+              <span>${open ? "▾" : "▸"} ${escapeHtml(cat)}</span>
               <span class="badge">${items.length}件</span>
             </button>
             <div class="accordion-body ${open ? "open" : ""}">
@@ -806,17 +834,33 @@
                 <div class="card">
                   <div class="row">
                     <div>
-                      <div style="font-weight:800">${r.title}</div>
+                      <div style="font-weight:800">${escapeHtml(r.title)}</div>
                       <div style="font-size:12px;color:var(--gold)">${r.cost} PT</div>
                     </div>
-                    <button class="btn gold" data-redeem="${r.id}" type="button" ${state.points < r.cost ? "disabled" : ""}>交換</button>
+                    <div style="display:flex;gap:6px">
+                      <button class="btn" data-edit-reward="${r.id}" type="button">編集</button>
+                      <button class="btn danger" data-del-reward="${r.id}" type="button">削除</button>
+                      <button class="btn gold" data-redeem="${r.id}" type="button" ${state.points < r.cost ? "disabled" : ""}>交換</button>
+                    </div>
                   </div>
                 </div>
               `).join("")}
             </div>
           `;
         }).join("") : `<div class="card" style="color:var(--muted);text-align:center">交換先がありません</div>`}
+        ${state.rewardHistory.length ? `
+          <div class="card">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px">最近の交換履歴</div>
+            ${state.rewardHistory.slice(0, 5).map((h) => `
+              <div class="row" style="padding:5px 0;border-top:1px solid var(--line);font-size:12px">
+                <span>${escapeHtml(h.title)} (${h.date})</span>
+                <span class="badge gold">-${h.cost} PT</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
       `;
+      document.getElementById("addRewardBtn").onclick = () => openRewardModal(null);
       document.querySelectorAll("[data-rcat]").forEach((b) => {
         b.onclick = () => { state.ui.rewardFilter = b.dataset.rcat; saveState(); render(); };
       });
@@ -825,6 +869,15 @@
           const c = b.dataset.acc;
           state.ui.expandedCats[c] = !state.ui.expandedCats[c];
           saveState(); render();
+        };
+      });
+      document.querySelectorAll("[data-edit-reward]").forEach((b) => {
+        b.onclick = () => openRewardModal(state.rewards.find((x) => x.id === b.dataset.editReward));
+      });
+      document.querySelectorAll("[data-del-reward]").forEach((b) => {
+        b.onclick = () => {
+          state.rewards = state.rewards.filter((x) => x.id !== b.dataset.delReward);
+          saveState(); render(); showToast("交換先を削除しました");
         };
       });
       document.querySelectorAll("[data-redeem]").forEach((b) => {
@@ -867,17 +920,19 @@
         <div class="card">
           <div class="row" style="margin-bottom:8px">
             <strong>${sel} のやりたいこと</strong>
-            <button class="btn primary" id="addTodoBtn" type="button">追加</button>
+            <button class="btn primary" id="addTodoBtn" type="button">+ 追加</button>
           </div>
           ${todos.length ? todos.map((t, idx) => `
             <div class="row" style="padding:8px 0;border-top:1px solid var(--line)">
-              <div>
+              <div style="min-width:0;flex:1">
                 <span class="badge ${t.priority === "high" ? "danger" : "gold"}">${t.priority === "high" ? "高" : t.priority === "low" ? "低" : "中"}</span>
-                <span style="margin-left:6px;${t.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${t.title}</span>
+                <span style="margin-left:6px;${t.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${escapeHtml(t.title)}</span>
               </div>
-              <div style="display:flex;gap:4px">
-                <button class="btn" data-move-todo="${idx}" data-dir="-1" type="button">▲</button>
-                <button class="btn" data-move-todo="${idx}" data-dir="1" type="button">▼</button>
+              <div style="display:flex;gap:4px;flex-wrap:wrap">
+                <button class="btn" data-move-todo="${t.id}" data-dir="-1" type="button">▲</button>
+                <button class="btn" data-move-todo="${t.id}" data-dir="1" type="button">▼</button>
+                <button class="btn" data-edit-todo="${t.id}" type="button">編集</button>
+                <button class="btn danger" data-del-todo="${t.id}" type="button">削除</button>
                 <button class="btn" data-toggle-todo="${t.id}" type="button">${t.done ? "戻す" : "完了"}</button>
               </div>
             </div>
@@ -897,7 +952,7 @@
       document.querySelectorAll("[data-cal-day]").forEach((b) => {
         b.onclick = () => { state.ui.selectedDate = b.dataset.calDay; saveState(); render(); };
       });
-      document.getElementById("addTodoBtn").onclick = openTodoModal;
+      document.getElementById("addTodoBtn").onclick = () => openTodoModal(null);
       document.querySelectorAll("[data-toggle-todo]").forEach((b) => {
         b.onclick = () => {
           const list = state.todosByDate[sel] || [];
@@ -906,12 +961,24 @@
           saveState(); render();
         };
       });
+      document.querySelectorAll("[data-edit-todo]").forEach((b) => {
+        b.onclick = () => {
+          const item = (state.todosByDate[sel] || []).find((x) => x.id === b.dataset.editTodo);
+          if (item) openTodoModal(item);
+        };
+      });
+      document.querySelectorAll("[data-del-todo]").forEach((b) => {
+        b.onclick = () => {
+          state.todosByDate[sel] = (state.todosByDate[sel] || []).filter((x) => x.id !== b.dataset.delTodo);
+          saveState(); render(); showToast("予定を削除しました");
+        };
+      });
       document.querySelectorAll("[data-move-todo]").forEach((b) => {
         b.onclick = () => {
           const list = state.todosByDate[sel] || [];
-          const i = Number(b.dataset.moveTodo);
+          const i = list.findIndex((x) => x.id === b.dataset.moveTodo);
           const j = i + Number(b.dataset.dir);
-          if (j < 0 || j >= list.length) return;
+          if (i < 0 || j < 0 || j >= list.length) return;
           [list[i], list[j]] = [list[j], list[i]];
           state.todosByDate[sel] = list;
           saveState(); render();
@@ -919,8 +986,9 @@
       });
     }
 
-    function openModal(html) {
+    function openModal(html, compact = false) {
       const box = document.getElementById("modalBox");
+      box.className = compact ? "modal compact" : "modal";
       box.innerHTML = html;
       document.getElementById("modalBackdrop").classList.add("open");
     }
@@ -936,45 +1004,49 @@
       };
       const selectedDays = new Set(m.daysOfWeek || []);
       openModal(`
-        <h3 style="margin-top:0">${existing ? "ミッション編集" : "ミッション追加"}</h3>
-        <div class="field"><label>タイトル</label><input id="mTitle" value="${m.title}" /></div>
-        <div class="field"><label>種別</label>
-          <select id="mType">
-            <option value="normal" ${m.type === "normal" ? "selected" : ""}>通常ミッション</option>
-            <option value="forbidden" ${m.type === "forbidden" ? "selected" : ""}>禁止項目（ペナルティ）</option>
-          </select>
-        </div>
-        <div class="field"><label>ポイント（禁止項目はマイナス値）</label><input id="mPoints" type="number" value="${m.points}" /></div>
-        <div class="field"><label>禁止項目の減点開始回数（例: 3 → 3回目から減点）</label><input id="mPenaltyStart" type="number" min="1" value="${m.penaltyStartCount || 1}" /></div>
-        <div class="field"><label>周期</label>
-          <select id="mPeriod">
-            <option value="daily" ${m.period === "daily" ? "selected" : ""}>デイリー</option>
-            <option value="weekly" ${m.period === "weekly" ? "selected" : ""}>ウィークリー</option>
-            <option value="monthly" ${m.period === "monthly" ? "selected" : ""}>マンスリー</option>
-          </select>
-        </div>
-        <div class="field"><label>登録方法</label>
-          <select id="mSched">
-            <option value="daily" ${m.scheduleType === "daily" ? "selected" : ""}>毎日一括</option>
-            <option value="weekly" ${m.scheduleType === "weekly" ? "selected" : ""}>毎週（曜日指定）</option>
-            <option value="one_time" ${m.scheduleType === "one_time" ? "selected" : ""}>この日だけ</option>
-          </select>
-        </div>
-        <div class="field"><label>曜日指定</label>
-          <div class="dow-grid">
-            ${DOW_LABELS.map((lbl, idx) => `<button type="button" class="dow-btn ${selectedDays.has(idx) ? "active" : ""}" data-dow="${idx}">${lbl}</button>`).join("")}
-          </div>
-        </div>
-        <div class="field"><label>指定日（この日だけ用）</label><input id="mDate" type="date" value="${m.specificDate}" /></div>
-        <div class="field"><label>タグ</label><input id="mTag" value="${m.tag || ""}" placeholder="#ボディメイク" /></div>
-        <div class="row">
-          ${existing ? `<button class="btn danger" id="mDel" type="button">削除</button>` : `<span></span>`}
-          <div style="display:flex;gap:8px">
-            <button class="btn" id="mCancel" type="button">キャンセル</button>
+        <div class="row" style="margin-bottom:8px">
+          <strong style="font-size:15px">${existing ? "ミッション編集" : "ミッション追加"}</strong>
+          <div style="display:flex;gap:6px">
+            ${existing ? `<button class="btn danger" id="mDel" type="button">削除</button>` : ""}
+            <button class="btn" id="mCancel" type="button">閉じる</button>
             <button class="btn gold" id="mSave" type="button">保存</button>
           </div>
         </div>
-      `);
+        <div class="field"><label>タイトル</label><input id="mTitle" value="${escapeHtml(m.title)}" placeholder="例: 水を2L飲む" /></div>
+        <div class="modal-grid-2">
+          <div class="field"><label>種別</label>
+            <select id="mType">
+              <option value="normal" ${m.type === "normal" ? "selected" : ""}>通常ミッション</option>
+              <option value="forbidden" ${m.type === "forbidden" ? "selected" : ""}>禁止項目</option>
+            </select>
+          </div>
+          <div class="field"><label>周期</label>
+            <select id="mPeriod">
+              <option value="daily" ${m.period === "daily" ? "selected" : ""}>デイリー</option>
+              <option value="weekly" ${m.period === "weekly" ? "selected" : ""}>ウィークリー</option>
+              <option value="monthly" ${m.period === "monthly" ? "selected" : ""}>マンスリー</option>
+            </select>
+          </div>
+          <div class="field"><label>ポイント</label><input id="mPoints" type="number" value="${m.points}" /></div>
+          <div class="field"><label>減点開始回数</label><input id="mPenaltyStart" type="number" min="1" value="${m.penaltyStartCount || 1}" /></div>
+          <div class="field"><label>登録方法</label>
+            <select id="mSched">
+              <option value="daily" ${m.scheduleType === "daily" ? "selected" : ""}>毎日一括</option>
+              <option value="weekly" ${m.scheduleType === "weekly" ? "selected" : ""}>毎週（曜日）</option>
+              <option value="one_time" ${m.scheduleType === "one_time" ? "selected" : ""}>この日だけ</option>
+            </select>
+          </div>
+          <div class="field"><label>タグ</label><input id="mTag" value="${escapeHtml(m.tag || "")}" placeholder="#ボディメイク" /></div>
+        </div>
+        <div class="modal-grid-2">
+          <div class="field"><label>曜日指定</label>
+            <div class="dow-grid">
+              ${DOW_LABELS.map((lbl, idx) => `<button type="button" class="dow-btn ${selectedDays.has(idx) ? "active" : ""}" data-dow="${idx}">${lbl}</button>`).join("")}
+            </div>
+          </div>
+          <div class="field"><label>指定日</label><input id="mDate" type="date" value="${m.specificDate}" /></div>
+        </div>
+      `, true);
       document.querySelectorAll("[data-dow]").forEach((b) => {
         b.onclick = () => {
           const idx = Number(b.dataset.dow);
@@ -986,7 +1058,7 @@
       if (existing) {
         document.getElementById("mDel").onclick = () => {
           state.missions = state.missions.filter((x) => x.id !== m.id);
-          saveState(); closeModal(); render();
+          saveState(); closeModal(); render(); showToast("削除しました");
         };
       }
       document.getElementById("mSave").onclick = () => {
@@ -1000,6 +1072,73 @@
         m.specificDate = document.getElementById("mDate").value || todayStr();
         m.tag = document.getElementById("mTag").value.trim();
         if (!existing) state.missions.push(m);
+        saveState(); closeModal(); render(); showToast("保存しました");
+      };
+    }
+
+    function openGoalModal(existing = null) {
+      const g = existing || { id: "g_" + Date.now(), title: "", progress: 0, note: "" };
+      openModal(`
+        <h3 style="margin-top:0">${existing ? "目標編集" : "目標追加"}</h3>
+        <div class="field"><label>タイトル</label><input id="gTitle" value="${escapeHtml(g.title)}" /></div>
+        <div class="field"><label>進捗 (%)</label><input id="gProg" type="number" min="0" max="100" value="${g.progress}" /></div>
+        <div class="field"><label>メモ</label><input id="gNote" value="${escapeHtml(g.note || "")}" /></div>
+        <div class="row">
+          ${existing ? `<button class="btn danger" id="gDel" type="button">削除</button>` : `<span></span>`}
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="gCancel" type="button">キャンセル</button>
+            <button class="btn gold" id="gSave" type="button">保存</button>
+          </div>
+        </div>
+      `);
+      document.getElementById("gCancel").onclick = closeModal;
+      if (existing) {
+        document.getElementById("gDel").onclick = () => {
+          state.goals = state.goals.filter((x) => x.id !== g.id);
+          saveState(); closeModal(); render();
+        };
+      }
+      document.getElementById("gSave").onclick = () => {
+        g.title = document.getElementById("gTitle").value.trim() || "無題の目標";
+        g.progress = Math.min(100, Math.max(0, Number(document.getElementById("gProg").value || 0)));
+        g.note = document.getElementById("gNote").value.trim();
+        if (!existing) state.goals.push(g);
+        saveState(); closeModal(); render();
+      };
+    }
+
+    function openRewardModal(existing = null) {
+      const r = existing || { id: "r_" + Date.now(), title: "", category: "食事", cost: 500, favorite: false };
+      const cats = [...new Set([...DEFAULT_CATS, ...state.rewards.map((x) => x.category)])];
+      openModal(`
+        <h3 style="margin-top:0">${existing ? "交換先編集" : "交換先追加"}</h3>
+        <div class="field"><label>タイトル</label><input id="rTitle" value="${escapeHtml(r.title)}" /></div>
+        <div class="field"><label>カテゴリ</label>
+          <select id="rCat">
+            ${cats.map((c) => `<option value="${escapeHtml(c)}" ${r.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label>必要ポイント</label><input id="rCost" type="number" min="0" value="${r.cost}" /></div>
+        <div class="row">
+          ${existing ? `<button class="btn danger" id="rDel" type="button">削除</button>` : `<span></span>`}
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="rCancel" type="button">キャンセル</button>
+            <button class="btn gold" id="rSave" type="button">保存</button>
+          </div>
+        </div>
+      `);
+      document.getElementById("rCancel").onclick = closeModal;
+      if (existing) {
+        document.getElementById("rDel").onclick = () => {
+          state.rewards = state.rewards.filter((x) => x.id !== r.id);
+          saveState(); closeModal(); render();
+        };
+      }
+      document.getElementById("rSave").onclick = () => {
+        r.title = document.getElementById("rTitle").value.trim() || "ご褒美";
+        r.category = document.getElementById("rCat").value;
+        r.cost = Math.max(0, Number(document.getElementById("rCost").value || 0));
+        if (!existing) state.rewards.push(r);
         saveState(); closeModal(); render();
       };
     }
@@ -1012,8 +1151,10 @@
           return `
             <div class="card">
               <strong>${PERIOD_LABELS[p]}</strong>
-              <div class="field" style="margin-top:8px"><label>到達ライン (PT)</label><input id="bTh_${p}" type="number" value="${cfg.threshold}" /></div>
-              <div class="field"><label>ボーナス (PT)</label><input id="bPt_${p}" type="number" value="${cfg.bonus}" /></div>
+              <div class="modal-grid-2" style="margin-top:8px">
+                <div class="field"><label>到達ライン (PT)</label><input id="bTh_${p}" type="number" value="${cfg.threshold}" /></div>
+                <div class="field"><label>ボーナス (PT)</label><input id="bPt_${p}" type="number" value="${cfg.bonus}" /></div>
+              </div>
             </div>
           `;
         }).join("")}
@@ -1033,29 +1174,41 @@
       };
     }
 
-    function openTodoModal() {
+    function openTodoModal(existing = null) {
       const sel = state.ui.selectedDate || todayStr();
+      const t = existing || { id: "t_" + Date.now(), title: "", priority: "medium", done: false };
       openModal(`
-        <h3 style="margin-top:0">${sel} に追加</h3>
-        <div class="field"><label>内容</label><input id="tTitle" /></div>
+        <h3 style="margin-top:0">${sel} ${existing ? "の予定を編集" : "に追加"}</h3>
+        <div class="field"><label>内容</label><input id="tTitle" value="${escapeHtml(t.title)}" /></div>
         <div class="field"><label>優先順位</label>
           <select id="tPrio">
-            <option value="high">高</option>
-            <option value="medium" selected>中</option>
-            <option value="low">低</option>
+            <option value="high" ${t.priority === "high" ? "selected" : ""}>高</option>
+            <option value="medium" ${t.priority === "medium" ? "selected" : ""}>中</option>
+            <option value="low" ${t.priority === "low" ? "selected" : ""}>低</option>
           </select>
         </div>
         <div class="row">
-          <button class="btn" id="tCancel" type="button">キャンセル</button>
-          <button class="btn gold" id="tSave" type="button">追加</button>
+          ${existing ? `<button class="btn danger" id="tDel" type="button">削除</button>` : `<span></span>`}
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="tCancel" type="button">キャンセル</button>
+            <button class="btn gold" id="tSave" type="button">保存</button>
+          </div>
         </div>
       `);
       document.getElementById("tCancel").onclick = closeModal;
+      if (existing) {
+        document.getElementById("tDel").onclick = () => {
+          state.todosByDate[sel] = (state.todosByDate[sel] || []).filter((x) => x.id !== t.id);
+          saveState(); closeModal(); render();
+        };
+      }
       document.getElementById("tSave").onclick = () => {
         const title = document.getElementById("tTitle").value.trim();
         if (!title) return;
+        t.title = title;
+        t.priority = document.getElementById("tPrio").value;
         state.todosByDate[sel] = state.todosByDate[sel] || [];
-        state.todosByDate[sel].push({ id: "t_" + Date.now(), title, priority: document.getElementById("tPrio").value, done: false });
+        if (!existing) state.todosByDate[sel].push(t);
         saveState(); closeModal(); render();
       };
     }
@@ -1063,7 +1216,7 @@
     function openSettingsModal() {
       openModal(`
         <h3 style="margin-top:0">設定・バックアップ</h3>
-        <div class="field"><label>JSONバックアップ</label><textarea id="backupArea" rows="5">${JSON.stringify(state)}</textarea></div>
+        <div class="field"><label>JSONバックアップ</label><textarea id="backupArea" rows="5">${escapeHtml(JSON.stringify(state))}</textarea></div>
         <div class="row">
           <button class="btn primary" id="restoreBtn" type="button">JSONから復元</button>
           <button class="btn danger" id="resetBtn" type="button">初期化</button>
@@ -1092,7 +1245,9 @@
       b.onclick = () => switchTab(b.dataset.tab);
     });
     document.getElementById("fabBtn").onclick = () => {
-      if (state.ui.activeTab === "calendar") openTodoModal();
+      if (state.ui.activeTab === "goals") openGoalModal(null);
+      else if (state.ui.activeTab === "rewards") openRewardModal(null);
+      else if (state.ui.activeTab === "calendar") openTodoModal(null);
       else openMissionModal(null);
     };
     document.getElementById("openBonusBtn").onclick = openBonusModal;
