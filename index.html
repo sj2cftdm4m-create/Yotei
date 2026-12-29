@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_dock1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_dock1" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_fit" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_fit" />
   <style>
     :root {
       --bg: #0b1020;
@@ -28,23 +28,15 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-    }
-    .app-shell {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
+      min-height: 100%;
     }
     .app-header {
-      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
       padding: calc(10px + var(--safe-top)) 14px 12px;
       background: var(--bg);
       border-bottom: 1px solid var(--line);
@@ -87,13 +79,8 @@
       cursor: pointer;
     }
     .main {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 12px 14px 96px;
+      padding: 12px 14px calc(104px + var(--safe-bottom));
       max-width: 720px;
-      width: 100%;
       margin: 0 auto;
     }
     .card {
@@ -260,14 +247,16 @@
       cursor: pointer;
     }
     .bottom-nav {
-      flex-shrink: 0;
-      width: 100%;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 6px 8px calc(8px + var(--safe-bottom));
       background: var(--bg);
       border-top: 1px solid var(--line);
-      z-index: 20;
     }
     .nav-btn {
       background: transparent;
@@ -348,39 +337,36 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="brand">
-        <img
-          id="appIconImg"
-          class="brand-icon"
-          src="./IMG_9932.png?v=20261229_dock1"
-          alt="目標管理アイコン"
-          onerror="this.replaceWith(createFallbackIcon())"
-        />
-        <div>
-          <div class="brand-title">目標管理</div>
-          <div class="brand-sub" id="todayLabel"></div>
-        </div>
+  <header class="app-header">
+    <div class="brand">
+      <img
+        id="appIconImg"
+        class="brand-icon"
+        src="./IMG_9932.png?v=20261229_fit"
+        alt="目標管理アイコン"
+        onerror="this.replaceWith(createFallbackIcon())"
+      />
+      <div>
+        <div class="brand-title">目標管理</div>
+        <div class="brand-sub" id="todayLabel"></div>
       </div>
-      <div class="header-badges">
-        <span class="pill gold" id="headerPoints">0 PT</span>
-        <button class="icon-btn" id="openBonusBtn" type="button" title="ボーナス設定">★</button>
-        <button class="icon-btn" id="openSettingsBtn" type="button" title="バックアップ・リセット">⚙</button>
-      </div>
-    </header>
+    </div>
+    <div class="header-badges">
+      <span class="pill gold" id="headerPoints">0 PT</span>
+      <button class="icon-btn" id="openBonusBtn" type="button" title="ボーナス設定">★</button>
+      <button class="icon-btn" id="openSettingsBtn" type="button" title="バックアップ・リセット">⚙</button>
+    </div>
+  </header>
 
-    <main class="main" id="mainView"></main>
-
-    <nav class="bottom-nav" aria-label="メインナビゲーション">
-      <button class="nav-btn" data-tab="missions" type="button"><span>⚡</span><span>ミッション</span></button>
-      <button class="nav-btn" data-tab="goals" type="button"><span>🎯</span><span>目標</span></button>
-      <button class="nav-btn" data-tab="rewards" type="button"><span>🎁</span><span>交換</span></button>
-      <button class="nav-btn" data-tab="calendar" type="button"><span>📅</span><span>カレンダー</span></button>
-    </nav>
-  </div>
-
+  <main class="main" id="mainView"></main>
   <button class="fab" id="fabBtn" type="button" aria-label="追加">+</button>
+
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <button class="nav-btn" data-tab="missions" type="button"><span>⚡</span><span>ミッション</span></button>
+    <button class="nav-btn" data-tab="goals" type="button"><span>🎯</span><span>目標</span></button>
+    <button class="nav-btn" data-tab="rewards" type="button"><span>🎁</span><span>交換</span></button>
+    <button class="nav-btn" data-tab="calendar" type="button"><span>📅</span><span>カレンダー</span></button>
+  </nav>
 
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" id="modalBox"></div>
@@ -579,12 +565,11 @@
     }
 
     function switchTab(tab) {
-      const main = document.getElementById("mainView");
-      state.ui.scrollY[state.ui.activeTab] = main.scrollTop || 0;
+      state.ui.scrollY[state.ui.activeTab] = window.scrollY || 0;
       state.ui.activeTab = tab;
       saveState();
       render();
-      requestAnimationFrame(() => { main.scrollTop = state.ui.scrollY[tab] || 0; });
+      requestAnimationFrame(() => window.scrollTo(0, state.ui.scrollY[tab] || 0));
     }
 
     function render() {
