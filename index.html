@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_pwa1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_pwa1" />
   <style>
     :root {
       --bg: #0b1020;
@@ -21,32 +21,37 @@
       --gold: #f5c542;
       --accent: #38bdf8;
       --danger: #ff5a67;
-      --ok: #34d399;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
+    html {
+      height: 100%;
+      background: var(--bg);
+    }
+    body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      min-height: 100dvh;
-      overflow-x: hidden;
+      min-height: 100%;
+      overflow-x: clip;
+      -webkit-overflow-scrolling: touch;
     }
     .app-header {
       position: sticky;
       top: 0;
       z-index: 30;
       padding: calc(10px + var(--safe-top)) 14px 12px;
-      background: rgba(11, 16, 32, 0.92);
-      backdrop-filter: blur(14px);
+      background: #0b1020;
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
@@ -82,7 +87,7 @@
       cursor: pointer;
     }
     .main {
-      padding: 12px 14px calc(92px + var(--safe-bottom));
+      padding: 12px 14px calc(104px + var(--safe-bottom));
       max-width: 720px;
       margin: 0 auto;
     }
@@ -239,8 +244,8 @@
     .fab {
       position: fixed;
       right: 18px;
-      bottom: calc(74px + var(--safe-bottom));
-      z-index: 35;
+      bottom: calc(84px + var(--safe-bottom));
+      z-index: 45;
       width: 54px;
       height: 54px;
       border-radius: 18px;
@@ -251,19 +256,22 @@
       font-weight: 800;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
     }
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 30;
+      z-index: 40;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(8px + var(--safe-bottom));
-      background: rgba(11, 16, 32, 0.95);
-      backdrop-filter: blur(14px);
+      padding: 8px 8px calc(10px + var(--safe-bottom));
+      background: #0b1020;
       border-top: 1px solid var(--line);
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
     }
     .nav-btn {
       background: transparent;
@@ -276,13 +284,14 @@
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      padding: 4px 0;
+      padding: 6px 0;
+      min-height: 44px;
     }
     .nav-btn.active { color: var(--gold); }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 60;
       background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
@@ -325,9 +334,9 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(86px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(20px);
-      z-index: 60;
+      bottom: calc(92px + var(--safe-bottom));
+      transform: translate3d(-50%, 20px, 0);
+      z-index: 70;
       padding: 10px 16px;
       border-radius: 999px;
       background: #111827;
@@ -339,7 +348,7 @@
       pointer-events: none;
       transition: all 0.2s ease;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
   </style>
 </head>
 <body>
@@ -348,7 +357,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261229_ui"
+        src="./IMG_9932.png?v=20261229_pwa1"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -365,13 +374,13 @@
   </header>
 
   <main class="main" id="mainView"></main>
-  <button class="fab" id="fabBtn" aria-label="追加">+</button>
+  <button class="fab" id="fabBtn" type="button" aria-label="追加">+</button>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn" data-tab="missions"><span>⚡</span><span>ミッション</span></button>
-    <button class="nav-btn" data-tab="goals"><span>🎯</span><span>目標</span></button>
-    <button class="nav-btn" data-tab="rewards"><span>🎁</span><span>交換</span></button>
-    <button class="nav-btn" data-tab="calendar"><span>📅</span><span>カレンダー</span></button>
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <button class="nav-btn" data-tab="missions" type="button"><span>⚡</span><span>ミッション</span></button>
+    <button class="nav-btn" data-tab="goals" type="button"><span>🎯</span><span>目標</span></button>
+    <button class="nav-btn" data-tab="rewards" type="button"><span>🎁</span><span>交換</span></button>
+    <button class="nav-btn" data-tab="calendar" type="button"><span>📅</span><span>カレンダー</span></button>
   </nav>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -506,6 +515,9 @@
           ui: {
             ...base.ui,
             ...(parsed.ui || {}),
+            // 開く度に常に1枚目（ミッション・デイリー）から開始
+            activeTab: "missions",
+            missionPeriod: "daily",
             expandedCats: {},
             scrollY: { ...base.ui.scrollY, ...((parsed.ui && parsed.ui.scrollY) || {}) }
           }
@@ -611,11 +623,11 @@
       main.innerHTML = `
         <div class="card" id="swipeZone">
           <div class="period-bar">
-            <button class="icon-btn" id="prevPeriodBtn" aria-label="前の周期">‹</button>
+            <button class="icon-btn" id="prevPeriodBtn" type="button" aria-label="前の周期">‹</button>
             <div class="period-tabs">
-              ${PERIODS.map((p) => `<button class="seg-btn ${p === period ? "active" : ""}" data-period="${p}">${PERIOD_LABELS[p]}</button>`).join("")}
+              ${PERIODS.map((p) => `<button class="seg-btn ${p === period ? "active" : ""}" data-period="${p}" type="button">${PERIOD_LABELS[p]}</button>`).join("")}
             </div>
-            <button class="icon-btn" id="nextPeriodBtn" aria-label="次の周期">›</button>
+            <button class="icon-btn" id="nextPeriodBtn" type="button" aria-label="次の周期">›</button>
           </div>
           <div class="row">
             <div>
@@ -630,12 +642,12 @@
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div class="row" style="margin-top:8px">
             <input type="date" id="missionDateInput" value="${dateStr}" style="padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)" />
-            <button class="btn" id="bonusModalBtn">ボーナス編集</button>
+            <button class="btn" id="bonusModalBtn" type="button">ボーナス編集</button>
           </div>
         </div>
 
         <div class="chips">
-          ${tags.map((t) => `<button class="chip ${state.ui.missionTag === t ? "active" : ""}" data-tag="${t}">${t}</button>`).join("")}
+          ${tags.map((t) => `<button class="chip ${state.ui.missionTag === t ? "active" : ""}" data-tag="${t}" type="button">${t}</button>`).join("")}
         </div>
 
         ${filtered.length ? filtered.map((m) => {
@@ -656,14 +668,14 @@
                   <span class="badge">${schedLabel}</span>
                   ${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
                 </div>
-                <button class="btn" data-edit-mission="${m.id}">編集</button>
+                <button class="btn" data-edit-mission="${m.id}" type="button">編集</button>
               </div>
               <div style="font-size:16px;font-weight:800;margin:8px 0">${m.title}</div>
               <div class="row">
                 <span style="font-size:12px;color:var(--muted)">${isForbidden ? `違反: ${viol}回` : `達成: ${count} / ${m.target || 1}`}</span>
                 <div style="display:flex;gap:6px">
-                  <button class="btn" data-undo-mission="${m.id}">−1</button>
-                  <button class="btn ${isForbidden ? "danger" : "primary"}" data-do-mission="${m.id}">${isForbidden ? "違反 +1" : "達成 +1"}</button>
+                  <button class="btn" data-undo-mission="${m.id}" type="button">−1</button>
+                  <button class="btn ${isForbidden ? "danger" : "primary"}" data-do-mission="${m.id}" type="button">${isForbidden ? "違反 +1" : "達成 +1"}</button>
                 </div>
               </div>
             </div>
@@ -761,8 +773,8 @@
           <div class="progress-track"><div class="progress-fill" style="width:${g.progress}%"></div></div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${g.note || ""}</div>
           <div class="row">
-            <button class="btn" data-goal-step="${g.id}" data-d="-10">−10%</button>
-            <button class="btn primary" data-goal-step="${g.id}" data-d="10">+10%</button>
+            <button class="btn" data-goal-step="${g.id}" data-d="-10" type="button">−10%</button>
+            <button class="btn primary" data-goal-step="${g.id}" data-d="10" type="button">+10%</button>
           </div>
         </div>
       `).join("");
@@ -795,12 +807,12 @@
           <span class="badge gold">交換可能 ${state.rewards.filter((r) => state.points >= r.cost).length}件</span>
         </div>
         <div class="chips">
-          ${cats.map((c) => `<button class="chip ${filter === c ? "active" : ""}" data-rcat="${c}">${c}</button>`).join("")}
+          ${cats.map((c) => `<button class="chip ${filter === c ? "active" : ""}" data-rcat="${c}" type="button">${c}</button>`).join("")}
         </div>
         ${Object.keys(grouped).length ? Object.entries(grouped).map(([cat, items]) => {
           const open = !!state.ui.expandedCats[cat];
           return `
-            <button class="accordion-head" data-acc="${cat}">
+            <button class="accordion-head" data-acc="${cat}" type="button">
               <span>${open ? "▾" : "▸"} ${cat}</span>
               <span class="badge">${items.length}件</span>
             </button>
@@ -812,7 +824,7 @@
                       <div style="font-weight:800">${r.title}</div>
                       <div style="font-size:12px;color:var(--gold)">${r.cost} PT</div>
                     </div>
-                    <button class="btn gold" data-redeem="${r.id}" ${state.points < r.cost ? "disabled" : ""}>交換</button>
+                    <button class="btn gold" data-redeem="${r.id}" type="button" ${state.points < r.cost ? "disabled" : ""}>交換</button>
                   </div>
                 </div>
               `).join("")}
@@ -855,22 +867,22 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const ds = `${y}-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const hasTodo = (state.todosByDate[ds] || []).length > 0;
-        cells += `<button class="cal-day ${ds === sel ? "selected" : ""}" data-cal-day="${ds}">${day}${hasTodo ? '<span class="cal-dot"></span>' : ""}</button>`;
+        cells += `<button class="cal-day ${ds === sel ? "selected" : ""}" data-cal-day="${ds}" type="button">${day}${hasTodo ? '<span class="cal-dot"></span>' : ""}</button>`;
       }
 
       main.innerHTML = `
         <div class="card">
           <div class="row">
-            <button class="icon-btn" id="prevMonthBtn">‹</button>
+            <button class="icon-btn" id="prevMonthBtn" type="button">‹</button>
             <strong>${y}年${m}月</strong>
-            <button class="icon-btn" id="nextMonthBtn">›</button>
+            <button class="icon-btn" id="nextMonthBtn" type="button">›</button>
           </div>
           <div class="cal-grid">${cells}</div>
         </div>
         <div class="card">
           <div class="row" style="margin-bottom:8px">
             <strong>${sel} のやりたいこと</strong>
-            <button class="btn primary" id="addTodoBtn">追加</button>
+            <button class="btn primary" id="addTodoBtn" type="button">追加</button>
           </div>
           ${todos.length ? todos.map((t, idx) => `
             <div class="row" style="padding:8px 0;border-top:1px solid var(--line)">
@@ -879,9 +891,9 @@
                 <span style="margin-left:6px;${t.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${t.title}</span>
               </div>
               <div style="display:flex;gap:4px">
-                <button class="btn" data-move-todo="${idx}" data-dir="-1">▲</button>
-                <button class="btn" data-move-todo="${idx}" data-dir="1">▼</button>
-                <button class="btn" data-toggle-todo="${t.id}">${t.done ? "戻す" : "完了"}</button>
+                <button class="btn" data-move-todo="${idx}" data-dir="-1" type="button">▲</button>
+                <button class="btn" data-move-todo="${idx}" data-dir="1" type="button">▼</button>
+                <button class="btn" data-toggle-todo="${t.id}" type="button">${t.done ? "戻す" : "完了"}</button>
               </div>
             </div>
           `).join("") : `<div style="color:var(--muted);font-size:13px">予定はありません</div>`}
@@ -971,10 +983,10 @@
         <div class="field"><label>指定日（この日だけ用）</label><input id="mDate" type="date" value="${m.specificDate}" /></div>
         <div class="field"><label>タグ</label><input id="mTag" value="${m.tag || ""}" placeholder="#ボディメイク" /></div>
         <div class="row">
-          ${existing ? `<button class="btn danger" id="mDel">削除</button>` : `<span></span>`}
+          ${existing ? `<button class="btn danger" id="mDel" type="button">削除</button>` : `<span></span>`}
           <div style="display:flex;gap:8px">
-            <button class="btn" id="mCancel">キャンセル</button>
-            <button class="btn gold" id="mSave">保存</button>
+            <button class="btn" id="mCancel" type="button">キャンセル</button>
+            <button class="btn gold" id="mSave" type="button">保存</button>
           </div>
         </div>
       `);
@@ -1021,8 +1033,8 @@
           `;
         }).join("")}
         <div class="row">
-          <button class="btn" id="bCancel">閉じる</button>
-          <button class="btn gold" id="bSave">保存して再計算</button>
+          <button class="btn" id="bCancel" type="button">閉じる</button>
+          <button class="btn gold" id="bSave" type="button">保存して再計算</button>
         </div>
       `);
       document.getElementById("bCancel").onclick = closeModal;
@@ -1049,8 +1061,8 @@
           </select>
         </div>
         <div class="row">
-          <button class="btn" id="tCancel">キャンセル</button>
-          <button class="btn gold" id="tSave">追加</button>
+          <button class="btn" id="tCancel" type="button">キャンセル</button>
+          <button class="btn gold" id="tSave" type="button">追加</button>
         </div>
       `);
       document.getElementById("tCancel").onclick = closeModal;
@@ -1068,13 +1080,15 @@
         <h3 style="margin-top:0">設定・バックアップ</h3>
         <div class="field"><label>JSONバックアップ</label><textarea id="backupArea" rows="5">${JSON.stringify(state)}</textarea></div>
         <div class="row">
-          <button class="btn primary" id="restoreBtn">JSONから復元</button>
-          <button class="btn danger" id="resetBtn">初期化</button>
+          <button class="btn primary" id="restoreBtn" type="button">JSONから復元</button>
+          <button class="btn danger" id="resetBtn" type="button">初期化</button>
         </div>
       `);
       document.getElementById("restoreBtn").onclick = () => {
         try {
           state = { ...defaultState(), ...JSON.parse(document.getElementById("backupArea").value) };
+          state.ui.activeTab = "missions";
+          state.ui.missionPeriod = "daily";
           saveState(); closeModal(); render(); showToast("復元しました");
         } catch (_) { showToast("JSONが不正です"); }
       };
