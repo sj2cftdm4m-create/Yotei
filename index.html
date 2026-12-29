@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_dock2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_dock2" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_final" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_final" />
   <style>
     :root {
       --bg: #0b1020;
@@ -23,8 +23,6 @@
       --danger: #ff5a67;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      /* 2枚目基準で少し下目に調整する値（必要に応じて 0px〜12px で微調整可） */
-      --nav-drop: 6px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -35,11 +33,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       min-height: 100%;
     }
+    /* 一番上を少しだけ下げて余裕を確保 */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: calc(10px + var(--safe-top)) 14px 12px;
+      padding: calc(18px + var(--safe-top)) 14px 12px;
       background: var(--bg);
       border-bottom: 1px solid var(--line);
       display: flex;
@@ -81,7 +80,7 @@
       cursor: pointer;
     }
     .main {
-      padding: 12px 14px calc(92px + var(--safe-bottom));
+      padding: 16px 14px calc(86px + var(--safe-bottom));
       max-width: 720px;
       margin: 0 auto;
     }
@@ -235,7 +234,7 @@
     .fab {
       position: fixed;
       right: 18px;
-      bottom: calc(74px + var(--safe-bottom) - var(--nav-drop));
+      bottom: calc(68px + var(--safe-bottom));
       z-index: 25;
       width: 54px;
       height: 54px;
@@ -248,15 +247,16 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
+    /* 一番下の項目を画面最下端に密着 */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(var(--nav-drop) * -1);
+      bottom: 0;
       z-index: 20;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 4px 8px calc(4px + var(--safe-bottom));
+      padding: 4px 8px 0;
       background: var(--bg);
       border-top: 1px solid var(--line);
     }
@@ -269,10 +269,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-end;
       gap: 2px;
       cursor: pointer;
-      padding: 3px 0;
-      min-height: 44px;
+      padding: 4px 0 calc(6px + var(--safe-bottom));
+      min-height: 52px;
     }
     .nav-btn.active { color: var(--gold); }
     .modal-backdrop {
@@ -321,7 +322,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(82px + var(--safe-bottom));
+      bottom: calc(76px + var(--safe-bottom));
       transform: translateX(-50%) translateY(20px);
       z-index: 70;
       padding: 10px 16px;
@@ -344,7 +345,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261229_dock2"
+        src="./IMG_9932.png?v=20261229_final"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
