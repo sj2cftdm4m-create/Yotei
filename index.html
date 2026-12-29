@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229a" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229a" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
   <style>
     :root {
       --bg: #0b1020;
@@ -39,14 +39,14 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      padding: calc(10px + var(--safe-top)) 16px 12px;
+      padding: calc(10px + var(--safe-top)) 14px 12px;
       background: rgba(11, 16, 32, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
@@ -82,31 +82,56 @@
       cursor: pointer;
     }
     .main {
-      padding: 14px 16px calc(92px + var(--safe-bottom));
+      padding: 12px 14px calc(92px + var(--safe-bottom));
       max-width: 720px;
       margin: 0 auto;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 15px;
+      padding: 13px;
       margin-bottom: 12px;
     }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .period-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .period-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1; }
+
+    /* iPhone 17 向け：期間切替バー＆カード微調整 */
+    .period-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .period-bar .icon-btn {
+      width: 32px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .period-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      flex: 1;
+      min-width: 0;
+    }
     .seg-btn {
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--muted);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
     }
     .seg-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+
     .progress-track {
       height: 10px;
       border-radius: 999px;
@@ -135,8 +160,8 @@
     .mission-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 15px;
+      padding: 13px;
       margin-bottom: 10px;
     }
     .mission-card.forbidden { border-color: rgba(255, 90, 103, 0.55); background: rgba(255, 90, 103, 0.08); }
@@ -150,6 +175,7 @@
       background: var(--surface-2);
       color: var(--text);
     }
+    .mission-card .badge { font-size: 10.5px; padding: 3px 7px; }
     .badge.gold { color: var(--gold); }
     .badge.danger { color: var(--danger); background: rgba(255, 90, 103, 0.16); }
     .btn {
@@ -322,7 +348,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261229a"
+        src="./IMG_9932.png?v=20261229_ui"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -480,7 +506,7 @@
           ui: {
             ...base.ui,
             ...(parsed.ui || {}),
-            expandedCats: {}, // 仕様通りデフォルトは閉じた状態
+            expandedCats: {},
             scrollY: { ...base.ui.scrollY, ...((parsed.ui && parsed.ui.scrollY) || {}) }
           }
         };
@@ -585,11 +611,11 @@
       main.innerHTML = `
         <div class="card" id="swipeZone">
           <div class="period-bar">
-            <button class="icon-btn" id="prevPeriodBtn">‹</button>
+            <button class="icon-btn" id="prevPeriodBtn" aria-label="前の周期">‹</button>
             <div class="period-tabs">
               ${PERIODS.map((p) => `<button class="seg-btn ${p === period ? "active" : ""}" data-period="${p}">${PERIOD_LABELS[p]}</button>`).join("")}
             </div>
-            <button class="icon-btn" id="nextPeriodBtn">›</button>
+            <button class="icon-btn" id="nextPeriodBtn" aria-label="次の周期">›</button>
           </div>
           <div class="row">
             <div>
