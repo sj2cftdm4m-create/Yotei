@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_full_restore" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_full_restore" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_sink_done" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_sink_done" />
   <style>
     :root {
       --bg: #090d1a;
@@ -169,9 +169,10 @@
       border-radius: 18px;
       padding: 14px;
       margin-bottom: 10px;
+      transition: opacity 0.2s ease;
     }
     .mission-card.forbidden { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.07); }
-    .mission-card.completed { border-color: rgba(52, 211, 153, 0.45); }
+    .mission-card.completed { border-color: rgba(52, 211, 153, 0.45); opacity: 0.78; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -338,7 +339,7 @@
       color: var(--text);
       font-size: 16px;
     }
-    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .check-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .check-row input { width: auto; transform: scale(1.15); }
     .dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .dow-btn {
@@ -378,7 +379,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261231_full_restore"
+        src="./IMG_9932.png?v=20261231_sink_done"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -479,6 +480,8 @@
           missionDate: t,
           missionTag: "すべて",
           missionSort: "manual",
+          autoSinkCompleted: true,
+          completedOrderByDate: {},
           goalSort: "manual",
           rewardFilter: "すべて",
           rewardSort: "manual",
@@ -547,6 +550,7 @@
       const mergedUi = { ...base.ui, ...(parsed.ui || {}) };
       mergedUi.scrollY = { ...base.ui.scrollY, ...((parsed.ui && parsed.ui.scrollY) || {}) };
       mergedUi.expandedCats = { ...(parsed.ui && parsed.ui.expandedCats ? parsed.ui.expandedCats : {}) };
+      mergedUi.completedOrderByDate = { ...(parsed.ui && parsed.ui.completedOrderByDate ? parsed.ui.completedOrderByDate : {}) };
       return {
         ...base,
         ...parsed,
@@ -607,6 +611,28 @@
       const [y, mo, d] = dateStr.split("-").map(Number);
       const dow = new Date(y, mo - 1, d).getDay();
       return Array.isArray(m.daysOfWeek) && m.daysOfWeek.includes(dow);
+    }
+
+    function isMissionCompletedOnDate(m, dateStr) {
+      if (m.type === "forbidden") return false;
+      const count = (m.countsByDate && m.countsByDate[dateStr]) || 0;
+      const target = Math.max(1, Number(m.target || 1));
+      return count >= target;
+    }
+
+    function recordCompletionOrder(missionId, dateStr, completed) {
+      const bucketKey = `${dateStr}`;
+      const order = Array.isArray(state.ui.completedOrderByDate[bucketKey])
+        ? [...state.ui.completedOrderByDate[bucketKey]]
+        : [];
+      const idx = order.indexOf(missionId);
+      if (completed) {
+        if (idx !== -1) order.splice(idx, 1);
+        order.push(missionId);
+      } else if (idx !== -1) {
+        order.splice(idx, 1);
+      }
+      state.ui.completedOrderByDate[bucketKey] = order;
     }
 
     function calcPeriodNetPoints(period, dateStr) {
@@ -696,11 +722,21 @@
       if (state.ui.missionSort === "points_desc") filtered = [...filtered].sort((a, b) => (b.points || 0) - (a.points || 0));
       else if (state.ui.missionSort === "points_asc") filtered = [...filtered].sort((a, b) => (a.points || 0) - (b.points || 0));
       else if (state.ui.missionSort === "title") filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, "ja"));
-      else if (state.ui.missionSort === "incomplete_first") {
+
+      if (state.ui.autoSinkCompleted) {
+        const doneOrder = state.ui.completedOrderByDate[dateStr] || [];
         filtered = [...filtered].sort((a, b) => {
-          const ad = ((a.countsByDate && a.countsByDate[dateStr]) || 0) >= (a.target || 1) ? 1 : 0;
-          const bd = ((b.countsByDate && b.countsByDate[dateStr]) || 0) >= (b.target || 1) ? 1 : 0;
-          return ad - bd;
+          const ad = isMissionCompletedOnDate(a, dateStr) ? 1 : 0;
+          const bd = isMissionCompletedOnDate(b, dateStr) ? 1 : 0;
+          if (ad !== bd) return ad - bd;
+          if (ad === 1 && bd === 1) {
+            const ai = doneOrder.indexOf(a.id);
+            const bi = doneOrder.indexOf(b.id);
+            if (ai !== -1 || bi !== -1) {
+              return (ai === -1 ? Number.MAX_SAFE_INTEGER : ai) - (bi === -1 ? Number.MAX_SAFE_INTEGER : bi);
+            }
+          }
+          return 0;
         });
       }
 
@@ -737,13 +773,12 @@
         </div>
 
         <div class="toolbar">
-          <span style="font-size:12px;color:var(--muted)">${canManualMove ? "▲▼で手動並び替え可" : "手動順に戻すと▲▼が使えます"}</span>
+          <label class="check-row"><input id="autoSinkCheck" type="checkbox" ${state.ui.autoSinkCompleted ? "checked" : ""} />達成後自動で下へ</label>
           <select id="missionSortSelect">
             <option value="manual" ${state.ui.missionSort === "manual" ? "selected" : ""}>並び順: 手動</option>
-            <option value="incomplete_first" ${state.ui.missionSort === "incomplete_first" ? "selected" : ""}>並び順: 未達成優先</option>
-            <option value="points_desc" ${state.ui.missionSort === "points_desc" ? "selected" : ""}>並び順: PT高い順</option>
-            <option value="points_asc" ${state.ui.missionSort === "points_asc" ? "selected" : ""}>並び順: PT低い順</option>
-            <option value="title" ${state.ui.missionSort === "title" ? "selected" : ""}>並び順: 名前順</option>
+            <option value="points_desc" ${state.ui.missionSort === "points_desc" ? "selected" : ""}>PT高い順</option>
+            <option value="points_asc" ${state.ui.missionSort === "points_asc" ? "selected" : ""}>PT低い順</option>
+            <option value="title" ${state.ui.missionSort === "title" ? "selected" : ""}>名前順</option>
           </select>
         </div>
 
@@ -752,7 +787,7 @@
           const count = (m.countsByDate && m.countsByDate[dateStr]) || 0;
           const viol = (m.violationsByDate && m.violationsByDate[dateStr]) || 0;
           const target = Math.max(1, Number(m.target || 1));
-          const isDone = !isForbidden && count >= target;
+          const isDone = isMissionCompletedOnDate(m, dateStr);
           const start = Math.max(1, Number(m.penaltyStartCount || 1));
           const schedLabel = m.scheduleType === "one_time"
             ? `この日だけ (${m.specificDate})`
@@ -815,6 +850,10 @@
         saveState(); render();
       };
       document.getElementById("bonusModalBtn").onclick = openBonusModal;
+      document.getElementById("autoSinkCheck").onchange = (e) => {
+        state.ui.autoSinkCompleted = !!e.target.checked;
+        saveState(); render();
+      };
       document.getElementById("missionSortSelect").onchange = (e) => {
         state.ui.missionSort = e.target.value;
         saveState(); render();
@@ -848,9 +887,12 @@
               showToast(`警告（${v}/${start - 1}回目セーフ）`);
             }
           } else {
+            const wasDone = isMissionCompletedOnDate(m, dateStr);
             m.countsByDate[dateStr] = (m.countsByDate[dateStr] || 0) + 1;
             state.points += Number(m.points || 0);
-            showToast(`+${m.points} PT`);
+            const nowDone = isMissionCompletedOnDate(m, dateStr);
+            if (nowDone) recordCompletionOrder(m.id, dateStr, true);
+            showToast(!wasDone && nowDone ? `達成！+${m.points} PT` : `+${m.points} PT`);
           }
           recalculateBonuses(dateStr);
           saveState(); render();
@@ -871,6 +913,7 @@
             if (c <= 0) return;
             m.countsByDate[dateStr] = c - 1;
             state.points -= Number(m.points || 0);
+            if (!isMissionCompletedOnDate(m, dateStr)) recordCompletionOrder(m.id, dateStr, false);
           }
           recalculateBonuses(dateStr);
           saveState(); render();
@@ -1308,6 +1351,7 @@
         m.specificDate = document.getElementById("mDate").value || todayStr();
         m.tag = document.getElementById("mTag").value.trim();
         if (!existing) state.missions.push(m);
+        recordCompletionOrder(m.id, state.ui.missionDate, isMissionCompletedOnDate(m, state.ui.missionDate));
         saveState(); closeModal(); render(); showToast("保存しました");
       };
     }
