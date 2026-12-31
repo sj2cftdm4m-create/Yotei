@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_auto_allocate" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_auto_allocate" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_ledger_v1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_ledger_v1" />
   <style>
     :root {
       --bg: #090d1a;
@@ -472,7 +472,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261231_auto_allocate"
+        src="./IMG_9932.png?v=20261231_ledger_v1"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -596,6 +596,8 @@
           weekly: { enabled: true, threshold: 5000, bonus: 2000, capEnabled: false, cap: 8000, weights: { large: 1.5, medium: 1.0, small: 0.5 } },
           monthly: { enabled: true, threshold: 20000, bonus: 8000, capEnabled: false, cap: 30000, weights: { large: 1.5, medium: 1.0, small: 0.5 } }
         },
+        // 確定済みPT台帳: { [periodKey]: { [missionId]: number[] } }
+        ledgerByKey: {},
         periodGrantedByKey: {},
         bonusClaimed: {},
         ui: {
@@ -678,6 +680,7 @@
         rewardHistory: Array.isArray(parsed.rewardHistory) ? parsed.rewardHistory : [],
         todosByDate: parsed.todosByDate && typeof parsed.todosByDate === "object" ? parsed.todosByDate : base.todosByDate,
         periodBonus: { daily: normBonus("daily"), weekly: normBonus("weekly"), monthly: normBonus("monthly") },
+        ledgerByKey: { ...(parsed.ledgerByKey || {}) },
         periodGrantedByKey: { ...(parsed.periodGrantedByKey || {}) },
         bonusClaimed: { ...(parsed.bonusClaimed || {}) },
         ui: mergedUi
@@ -757,18 +760,39 @@
       state.ui.completedOrderByPeriod[key] = order;
     }
 
-    function calcRawPeriodNetPoints(period, dateStr) {
-      let total = 0;
-      for (const m of state.missions) {
-        if (m.period !== period) continue;
-        total += getMissionCount(m, dateStr) * Number(m.points || 0);
-        const v = getMissionViolation(m, dateStr);
-        if (v > 0) {
-          const start = Math.max(1, Number(m.penaltyStartCount || 1));
-          total += Math.max(0, v - (start - 1)) * getPenaltyPerViolation(m);
-        }
+    function getLedgerEntry(period, dateStr, missionId) {
+      const key = periodKey(period, dateStr);
+      state.ledgerByKey[key] = state.ledgerByKey[key] || {};
+      if (!Array.isArray(state.ledgerByKey[key][missionId])) state.ledgerByKey[key][missionId] = [];
+      return state.ledgerByKey[key][missionId];
+    }
+
+    function appendLedgerPoints(period, dateStr, missionId, deltaPt) {
+      const entry = getLedgerEntry(period, dateStr, missionId);
+      entry.push(Number(deltaPt || 0));
+      state.points += Number(deltaPt || 0);
+      const key = periodKey(period, dateStr);
+      state.periodGrantedByKey[key] = calcLedgerRawPeriodPoints(period, dateStr);
+    }
+
+    function popLedgerPoints(period, dateStr, missionId, fallbackPt) {
+      const entry = getLedgerEntry(period, dateStr, missionId);
+      const removed = entry.length > 0 ? Number(entry.pop()) : Number(fallbackPt || 0);
+      state.points -= removed;
+      const key = periodKey(period, dateStr);
+      state.periodGrantedByKey[key] = calcLedgerRawPeriodPoints(period, dateStr);
+    }
+
+    function calcLedgerRawPeriodPoints(period, dateStr) {
+      const key = periodKey(period, dateStr);
+      const map = state.ledgerByKey[key];
+      if (!map) return 0;
+      let sum = 0;
+      for (const arr of Object.values(map)) {
+        if (!Array.isArray(arr)) continue;
+        for (const v of arr) sum += Number(v || 0);
       }
-      return total;
+      return sum;
     }
 
     function applyPeriodCap(period, rawPoints) {
@@ -777,15 +801,8 @@
       return Math.min(Math.max(0, Number(cfg.cap || 0)), rawPoints);
     }
 
-    function calcPeriodNetPoints(period, dateStr) { return applyPeriodCap(period, calcRawPeriodNetPoints(period, dateStr)); }
-
-    function syncPeriodPointsDelta(period, dateStr, toastMsg = "") {
-      const key = periodKey(period, dateStr);
-      const effective = calcPeriodNetPoints(period, dateStr);
-      const prevGranted = Number(state.periodGrantedByKey[key] || 0);
-      state.points += effective - prevGranted;
-      state.periodGrantedByKey[key] = effective;
-      if (toastMsg) showToast(toastMsg);
+    function calcPeriodNetPoints(period, dateStr) {
+      return applyPeriodCap(period, calcLedgerRawPeriodPoints(period, dateStr));
     }
 
     function getAllocationTarget(period) {
@@ -832,10 +849,10 @@
           allocatedSum += perUnit * tCount;
         }
       }
-      syncPeriodPointsDelta(period, dateStr);
+      // 過去の確定済みPT（ledgerByKey）は動かさず、配点だけを書き換える
       recalculateBonuses(dateStr);
       saveState();
-      showToast(`${PERIOD_LABELS[period]}を ${targetTotal} PT 基準で自動配分しました`);
+      showToast(`${PERIOD_LABELS[period]}を ${targetTotal} PT 基準で自動配分しました（過去PTは維持）`);
       return true;
     }
 
@@ -848,42 +865,28 @@
         if (p === "daily") {
           for (let day = 1; day <= days; day++) {
             const ds = `${ym}-${String(day).padStart(2, "0")}`;
-            let dayEarned = 0;
+            earned += calcPeriodNetPoints(p, ds);
             for (const m of state.missions) {
-              if (m.period !== p || !isMissionScheduled(m, ds)) continue;
-              if (m.type !== "forbidden") {
-                totalCount += 1; const target = Math.max(1, Number(m.target || 1));
-                const c = Number((m.countsByDate && m.countsByDate[ds]) || 0);
-                maxPossible += target * Number(m.points || 0); dayEarned += c * Number(m.points || 0);
-                if (c >= target) completedCount += 1;
-              } else {
-                const v = Number((m.violationsByDate && m.violationsByDate[ds]) || 0);
-                const start = Math.max(1, Number(m.penaltyStartCount || 1));
-                dayEarned += Math.max(0, v - (start - 1)) * getPenaltyPerViolation(m);
-              }
+              if (m.period !== p || !isMissionScheduled(m, ds) || m.type === "forbidden") continue;
+              totalCount += 1;
+              const target = Math.max(1, Number(m.target || 1));
+              maxPossible += target * Number(m.points || 0);
+              if (getMissionCount(m, ds) >= target) completedCount += 1;
             }
-            earned += applyPeriodCap(p, dayEarned);
           }
         } else {
           const keys = new Set();
           for (let day = 1; day <= days; day++) keys.add(periodKey(p, `${ym}-${String(day).padStart(2, "0")}`));
           for (const pk of keys) {
             const refDate = p === "weekly" ? pk.split(":")[1] : `${pk.split(":")[1]}-01`;
-            let pEarned = 0;
+            earned += calcPeriodNetPoints(p, refDate);
             for (const m of state.missions) {
-              if (m.period !== p || !isMissionScheduled(m, refDate)) continue;
-              if (m.type !== "forbidden") {
-                totalCount += 1; const target = Math.max(1, Number(m.target || 1));
-                const c = Number((m.countsByPeriod && m.countsByPeriod[pk]) || 0);
-                maxPossible += target * Number(m.points || 0); pEarned += c * Number(m.points || 0);
-                if (c >= target) completedCount += 1;
-              } else {
-                const v = Number((m.violationsByPeriod && m.violationsByPeriod[pk]) || 0);
-                const start = Math.max(1, Number(m.penaltyStartCount || 1));
-                pEarned += Math.max(0, v - (start - 1)) * getPenaltyPerViolation(m);
-              }
+              if (m.period !== p || !isMissionScheduled(m, refDate) || m.type === "forbidden") continue;
+              totalCount += 1;
+              const target = Math.max(1, Number(m.target || 1));
+              maxPossible += target * Number(m.points || 0);
+              if (getMissionCount(m, refDate) >= target) completedCount += 1;
             }
-            earned += applyPeriodCap(p, pEarned);
           }
         }
         result[p] = { earned, maxPossible, completedCount, totalCount };
@@ -993,7 +996,7 @@
 
     function renderMissions(main) {
       const period = state.ui.missionPeriod, dateStr = state.ui.missionDate, pIdx = PERIODS.indexOf(period);
-      const cfg = state.periodBonus[period], net = calcPeriodNetPoints(period, dateStr), rawNet = calcRawPeriodNetPoints(period, dateStr);
+      const cfg = state.periodBonus[period], net = calcPeriodNetPoints(period, dateStr), rawNet = calcLedgerRawPeriodPoints(period, dateStr);
       const claimed = !!state.bonusClaimed[periodKey(period, dateStr)];
       const pct = cfg.enabled && cfg.threshold > 0 ? Math.min(100, Math.max(0, Math.round((net / cfg.threshold) * 100))) : 0;
       const reorderMode = !!state.ui.reorderMode;
@@ -1174,21 +1177,33 @@
           if (m.type === "forbidden") {
             const nextV = getMissionViolation(m, dateStr) + 1; setMissionViolation(m, dateStr, nextV);
             const start = Math.max(1, Number(m.penaltyStartCount || 1));
-            toast = nextV >= start ? `違反${nextV}回目：${getPenaltyPerViolation(m)} PT` : `警告（${nextV}/${start - 1}回目セーフ）`;
+            const deltaPt = nextV >= start ? getPenaltyPerViolation(m) : 0;
+            appendLedgerPoints(m.period, dateStr, m.id, deltaPt);
+            toast = nextV >= start ? `違反${nextV}回目：${deltaPt} PT` : `警告（${nextV}/${start - 1}回目セーフ）`;
           } else {
             const wasDone = isMissionCompletedOnDate(m, dateStr); setMissionCount(m, dateStr, getMissionCount(m, dateStr) + 1);
+            const deltaPt = Number(m.points || 0);
+            appendLedgerPoints(m.period, dateStr, m.id, deltaPt);
             const nowDone = isMissionCompletedOnDate(m, dateStr); if (nowDone) recordCompletionOrder(m.id, m.period, dateStr, true);
-            toast = !wasDone && nowDone ? `達成！+${m.points} PT` : `+${m.points} PT`;
+            toast = !wasDone && nowDone ? `達成！+${deltaPt} PT` : `+${deltaPt} PT`;
           }
-          syncPeriodPointsDelta(m.period, dateStr, toast); recalculateBonuses(dateStr); saveState(); render();
+          recalculateBonuses(dateStr); saveState(); render(); showToast(toast);
         };
       });
       document.querySelectorAll("[data-undo-mission]").forEach((b) => {
         b.onclick = () => {
           const m = state.missions.find((x) => x.id === b.dataset.undoMission); if (!m) return;
-          if (m.type === "forbidden") { const v = getMissionViolation(m, dateStr); if (v <= 0) return; setMissionViolation(m, dateStr, v - 1); }
-          else { const c = getMissionCount(m, dateStr); if (c <= 0) return; setMissionCount(m, dateStr, c - 1); if (!isMissionCompletedOnDate(m, dateStr)) recordCompletionOrder(m.id, m.period, dateStr, false); }
-          syncPeriodPointsDelta(m.period, dateStr, "−1 反映しました"); recalculateBonuses(dateStr); saveState(); render();
+          if (m.type === "forbidden") {
+            const v = getMissionViolation(m, dateStr); if (v <= 0) return;
+            setMissionViolation(m, dateStr, v - 1);
+            popLedgerPoints(m.period, dateStr, m.id, 0);
+          } else {
+            const c = getMissionCount(m, dateStr); if (c <= 0) return;
+            setMissionCount(m, dateStr, c - 1);
+            popLedgerPoints(m.period, dateStr, m.id, Number(m.points || 0));
+            if (!isMissionCompletedOnDate(m, dateStr)) recordCompletionOrder(m.id, m.period, dateStr, false);
+          }
+          recalculateBonuses(dateStr); saveState(); render(); showToast("−1 反映しました");
         };
       });
     }
@@ -1200,7 +1215,7 @@
       openModal(`
         <h3 style="margin-top:0">${PERIOD_LABELS[period]} 配分設定</h3>
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
-          今回の基準: <strong>${targetTotal} PT</strong>（禁止事項・対象外チェック済みは除外）
+          今回の基準: <strong>${targetTotal} PT</strong>（過去の確定PTは変動しません）
         </div>
         <div class="card" style="margin-bottom:10px">
           <div style="font-size:12px;font-weight:700;margin-bottom:6px">大変度ごとの倍率調整</div>
@@ -1428,7 +1443,7 @@
     function openBonusModal() {
       openModal(`<h3 style="margin-top:0">上限・ボーナス設定</h3>${PERIODS.map((p) => { const cfg = state.periodBonus[p]; return `<div class="card"><div class="row"><strong>${PERIOD_LABELS[p]}</strong><div style="display:flex;gap:12px"><label class="check-row"><input id="bEn_${p}" type="checkbox" ${cfg.enabled ? "checked" : ""} />ボーナス有効</label><label class="check-row"><input id="cEn_${p}" type="checkbox" ${cfg.capEnabled ? "checked" : ""} />上限有効</label></div></div><div class="modal-grid-2" style="margin-top:8px"><div class="field"><label>ボーナス到達ライン (PT)</label><input id="bTh_${p}" type="number" value="${cfg.threshold}" /></div><div class="field"><label>ボーナス (PT)</label><input id="bPt_${p}" type="number" value="${cfg.bonus}" /></div></div><div class="field"><label>獲得ポイント上限 (PT)</label><input id="cVal_${p}" type="number" min="0" value="${cfg.cap ?? 0}" /></div></div>`; }).join("")}<div class="row"><button class="btn" id="bCancel" type="button">閉じる</button><button class="btn gold" id="bSave" type="button">保存して再計算</button></div>`);
       document.getElementById("bCancel").onclick = closeModal;
-      document.getElementById("bSave").onclick = () => { const dStr = state.ui.missionDate || todayStr(); for (const p of PERIODS) { state.periodBonus[p].enabled = !!document.getElementById(`bEn_${p}`).checked; state.periodBonus[p].threshold = Math.max(0, Number(document.getElementById(`bTh_${p}`).value || 0)); state.periodBonus[p].bonus = Number(document.getElementById(`bPt_${p}`).value || 0); state.periodBonus[p].capEnabled = !!document.getElementById(`cEn_${p}`).checked; state.periodBonus[p].cap = Math.max(0, Number(document.getElementById(`cVal_${p}`).value || 0)); syncPeriodPointsDelta(p, dStr); } recalculateBonuses(dStr); saveState(); closeModal(); render(); showToast("上限・ボーナスを更新しました"); };
+      document.getElementById("bSave").onclick = () => { const dStr = state.ui.missionDate || todayStr(); for (const p of PERIODS) { state.periodBonus[p].enabled = !!document.getElementById(`bEn_${p}`).checked; state.periodBonus[p].threshold = Math.max(0, Number(document.getElementById(`bTh_${p}`).value || 0)); state.periodBonus[p].bonus = Number(document.getElementById(`bPt_${p}`).value || 0); state.periodBonus[p].capEnabled = !!document.getElementById(`cEn_${p}`).checked; state.periodBonus[p].cap = Math.max(0, Number(document.getElementById(`cVal_${p}`).value || 0)); } recalculateBonuses(dStr); saveState(); closeModal(); render(); showToast("上限・ボーナスを更新しました"); };
     }
 
     function openTodoModal(existing = null) {
@@ -1442,7 +1457,7 @@
     function mergeById(baseArr, incomingArr) { const map = new Map(baseArr.map((x) => [x.id, x])); for (const item of incomingArr || []) map.set(item.id, item); return [...map.values()]; }
     function applyImportedState(rawText, mode = "overwrite") {
       const parsed = normalizeState(JSON.parse(rawText));
-      if (mode === "merge") { state = { ...state, points: Math.max(state.points, parsed.points), missions: mergeById(state.missions, parsed.missions), goals: mergeById(state.goals, parsed.goals), rewards: mergeById(state.rewards, parsed.rewards), rewardHistory: [...parsed.rewardHistory, ...state.rewardHistory], monthlyReviewHistory: mergeById(state.monthlyReviewHistory, parsed.monthlyReviewHistory), todosByDate: { ...state.todosByDate, ...parsed.todosByDate }, periodBonus: { ...state.periodBonus, ...parsed.periodBonus }, periodGrantedByKey: { ...state.periodGrantedByKey, ...parsed.periodGrantedByKey }, bonusClaimed: { ...state.bonusClaimed, ...parsed.bonusClaimed } }; showToast("バックアップをマージ復元しました"); }
+      if (mode === "merge") { state = { ...state, points: Math.max(state.points, parsed.points), missions: mergeById(state.missions, parsed.missions), goals: mergeById(state.goals, parsed.goals), rewards: mergeById(state.rewards, parsed.rewards), rewardHistory: [...parsed.rewardHistory, ...state.rewardHistory], monthlyReviewHistory: mergeById(state.monthlyReviewHistory, parsed.monthlyReviewHistory), todosByDate: { ...state.todosByDate, ...parsed.todosByDate }, periodBonus: { ...state.periodBonus, ...parsed.periodBonus }, ledgerByKey: { ...state.ledgerByKey, ...parsed.ledgerByKey }, periodGrantedByKey: { ...state.periodGrantedByKey, ...parsed.periodGrantedByKey }, bonusClaimed: { ...state.bonusClaimed, ...parsed.bonusClaimed } }; showToast("バックアップをマージ復元しました"); }
       else { state = parsed; showToast("バックアップを上書き復元しました"); }
       syncToCurrentDate(false); saveState(); closeModal(); render();
     }
