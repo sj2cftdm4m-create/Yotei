@@ -2,14 +2,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#090d1a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_file_backup" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_file_backup" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_no_zoom" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_no_zoom" />
   <style>
     :root {
       --bg: #090d1a;
@@ -35,6 +35,7 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       min-height: 100%;
+      -webkit-text-size-adjust: 100%;
     }
     .app-header {
       position: sticky;
@@ -298,6 +299,7 @@
     .modal-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .field { margin-bottom: 8px; }
     .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+    /* iOS Safari 自動ズーム防止のため 16px に固定 */
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 8px 10px;
@@ -305,7 +307,15 @@
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 13px;
+      font-size: 16px;
+    }
+    .date-input {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
     }
     .dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .dow-btn {
@@ -345,7 +355,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261231_file_backup"
+        src="./IMG_9932.png?v=20261231_no_zoom"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -663,7 +673,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
           <div class="row" style="margin-top:8px">
-            <input type="date" id="missionDateInput" value="${dateStr}" style="padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)" />
+            <input class="date-input" type="date" id="missionDateInput" value="${dateStr}" />
             <button class="btn" id="bonusModalBtn" type="button">ボーナス編集</button>
           </div>
         </div>
@@ -1017,14 +1027,30 @@
       });
     }
 
+    function resetViewportZoom() {
+      const vp = document.querySelector('meta[name="viewport"]');
+      if (!vp) return;
+      vp.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover");
+      window.scrollTo(0, 0);
+    }
+
     function openModal(html, compact = false) {
       const box = document.getElementById("modalBox");
       box.className = compact ? "modal compact" : "modal";
       box.innerHTML = html;
       document.getElementById("modalBackdrop").classList.add("open");
+      box.querySelectorAll("input, select, textarea").forEach((el) => {
+        el.addEventListener("blur", () => {
+          setTimeout(resetViewportZoom, 60);
+        });
+      });
     }
     function closeModal() {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       document.getElementById("modalBackdrop").classList.remove("open");
+      setTimeout(resetViewportZoom, 60);
     }
 
     function openMissionModal(existing = null) {
