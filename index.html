@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_period_cap_bonus" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_period_cap_bonus" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_compact_penalty_period" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_compact_penalty_period" />
   <style>
     :root {
       --bg: #090d1a;
@@ -85,31 +85,31 @@
       cursor: pointer;
     }
     .main {
-      padding: 14px 14px calc(92px + var(--safe-bottom));
+      padding: 12px 12px calc(92px + var(--safe-bottom));
       max-width: 720px;
       margin: 0 auto;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .period-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-    .period-bar .icon-btn { width: 32px; height: 34px; border-radius: 10px; flex-shrink: 0; }
+    .period-bar { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+    .period-bar .icon-btn { width: 30px; height: 32px; border-radius: 10px; flex-shrink: 0; font-size: 13px; }
     .period-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       flex: 1;
       min-width: 0;
     }
     .seg-btn {
-      padding: 8px 6px;
-      border-radius: 11px;
+      padding: 7px 5px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--muted);
@@ -122,20 +122,20 @@
     }
     .seg-btn.active { background: var(--gold); color: #090d1a; border-color: var(--gold); }
     .progress-track {
-      height: 8px;
+      height: 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      margin: 10px 0 6px;
+      margin: 8px 0 4px;
     }
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--accent), var(--gold));
       transition: width 0.25s ease;
     }
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
     .chip {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -152,10 +152,10 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .toolbar select {
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-2);
@@ -166,29 +166,61 @@
     .mission-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
       transition: opacity 0.2s ease;
     }
+    .mission-card.compact {
+      padding: 8px 10px;
+      margin-bottom: 5px;
+      border-radius: 12px;
+    }
     .mission-card.forbidden { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.07); }
-    .mission-card.completed { border-color: rgba(52, 211, 153, 0.45); opacity: 0.78; }
+    .mission-card.completed { border-color: rgba(52, 211, 153, 0.45); opacity: 0.76; }
+    .mission-compact-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .mission-compact-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .mission-compact-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mission-compact-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       background: var(--surface-2);
       color: var(--text);
+      white-space: nowrap;
     }
     .badge.gold { color: var(--gold); }
     .badge.ok { color: var(--ok); background: rgba(52, 211, 153, 0.14); }
     .badge.danger { color: var(--danger); background: rgba(251, 113, 133, 0.16); }
     .btn {
-      padding: 7px 10px;
-      border-radius: 10px;
+      padding: 6px 9px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
@@ -200,7 +232,8 @@
       justify-content: center;
       gap: 4px;
     }
-    .btn.sm { padding: 5px 8px; font-size: 11px; }
+    .btn.sm { padding: 4px 6px; font-size: 11px; }
+    .btn.xs { padding: 3px 6px; font-size: 10px; border-radius: 7px; }
     .btn.primary { background: var(--accent); color: #061220; border-color: var(--accent); }
     .btn.gold { background: var(--gold); color: #090d1a; border-color: var(--gold); }
     .btn.ok { background: var(--ok); color: #062016; border-color: var(--ok); }
@@ -225,7 +258,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 15px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       color: var(--text);
       font-weight: 700;
       cursor: pointer;
@@ -333,14 +366,14 @@
       font-size: 16px;
     }
     .date-input {
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
       font-size: 16px;
     }
-    .check-row { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .check-row { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .check-row input { width: auto; transform: scale(1.15); }
     .dow-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .dow-btn {
@@ -393,7 +426,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261231_period_cap_bonus"
+        src="./IMG_9932.png?v=20261231_compact_penalty_period"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -463,6 +496,19 @@
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
     }
 
+    function shiftDateByDays(dateStr, days) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function shiftDateByMonths(dateStr, months) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const lastDay = new Date(y, m + months, 0).getDate();
+      const dt = new Date(y, m - 1 + months, Math.min(d, lastDay));
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
     function periodKey(period, dateStr) {
       if (period === "daily") return `daily:${dateStr}`;
       if (period === "weekly") return `weekly:${weekKeyFromDate(dateStr)}`;
@@ -473,6 +519,13 @@
       const [y, m] = ym.split("-").map(Number);
       const dt = new Date(y, m - 2, 1);
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function getPenaltyPerViolation(m) {
+      const raw = m.penaltyPoints !== undefined && m.penaltyPoints !== null && m.penaltyPoints !== ""
+        ? Number(m.penaltyPoints)
+        : Number(m.points ?? -100);
+      return -Math.abs(raw);
     }
 
     function defaultState() {
@@ -489,25 +542,25 @@
           {
             id: "m1", title: "水を2L飲む", period: "daily", type: "normal", points: 100, target: 1,
             tag: "#ボディメイク", scheduleType: "daily", daysOfWeek: [], specificDate: t,
-            specificWeek: wk, specificMonth: ym,
+            specificWeek: wk, specificMonth: ym, untilDate: "",
             countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {}
           },
           {
-            id: "m2", title: "夜更かししない", period: "daily", type: "forbidden", points: -100,
+            id: "m2", title: "夜更かししない", period: "daily", type: "forbidden", points: -100, penaltyPoints: -100,
             penaltyStartCount: 3, target: 1, tag: "#生活習慣", scheduleType: "daily", daysOfWeek: [], specificDate: t,
-            specificWeek: wk, specificMonth: ym,
+            specificWeek: wk, specificMonth: ym, untilDate: "",
             countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {}
           },
           {
             id: "m3", title: "週3回ジムに行く", period: "weekly", type: "normal", points: 500, target: 3,
             tag: "#ボディメイク", scheduleType: "weekly", daysOfWeek: [], specificDate: t,
-            specificWeek: wk, specificMonth: ym,
+            specificWeek: wk, specificMonth: ym, untilDate: "",
             countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {}
           },
           {
             id: "m4", title: "読書を3冊終わらせる", period: "monthly", type: "normal", points: 1000, target: 3,
             tag: "#自己肯定感", scheduleType: "monthly", daysOfWeek: [], specificDate: t,
-            specificWeek: wk, specificMonth: ym,
+            specificWeek: wk, specificMonth: ym, untilDate: "",
             countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {}
           }
         ],
@@ -539,6 +592,7 @@
           missionDate: t,
           missionTag: "すべて",
           missionSort: "manual",
+          compactMissions: true,
           autoSinkCompleted: true,
           completedOrderByPeriod: {},
           goalFilterTag: "すべて",
@@ -612,7 +666,8 @@
           const period = PERIODS.includes(m.period) ? m.period : "daily";
           const scheduleType = m.scheduleType || (period === "daily" ? "daily" : period === "weekly" ? "weekly" : "monthly");
           return {
-            target: 1, penaltyStartCount: 3, daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym,
+            target: 1, penaltyStartCount: 3, penaltyPoints: m.penaltyPoints ?? m.points ?? -100,
+            daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "",
             countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {},
             ...m, period, scheduleType
           };
@@ -703,9 +758,10 @@
     }
 
     function isMissionScheduled(m, dateStr) {
+      if (m.untilDate && dateStr > m.untilDate) return false;
       const type = m.scheduleType || (m.period === "daily" ? "daily" : m.period === "weekly" ? "weekly" : "monthly");
       if (m.period === "daily") {
-        if (type === "daily") return true;
+        if (type === "daily" || type === "until_daily") return true;
         if (type === "one_time") return m.specificDate === dateStr;
         const [y, mo, d] = dateStr.split("-").map(Number);
         return Array.isArray(m.daysOfWeek) && m.daysOfWeek.includes(new Date(y, mo - 1, d).getDay());
@@ -749,7 +805,7 @@
         const v = getMissionViolation(m, dateStr);
         if (v > 0) {
           const start = Math.max(1, Number(m.penaltyStartCount || 1));
-          total += Math.max(0, v - (start - 1)) * Math.min(0, Number(m.points || -100));
+          total += Math.max(0, v - (start - 1)) * getPenaltyPerViolation(m);
         }
       }
       return total;
@@ -758,8 +814,7 @@
     function applyPeriodCap(period, rawPoints) {
       const cfg = state.periodBonus[period];
       if (!cfg || !cfg.capEnabled) return rawPoints;
-      const cap = Math.max(0, Number(cfg.cap || 0));
-      return Math.min(cap, rawPoints);
+      return Math.min(Math.max(0, Number(cfg.cap || 0)), rawPoints);
     }
 
     function calcPeriodNetPoints(period, dateStr) {
@@ -770,8 +825,7 @@
       const key = periodKey(period, dateStr);
       const effective = calcPeriodNetPoints(period, dateStr);
       const prevGranted = Number(state.periodGrantedByKey[key] || 0);
-      const delta = effective - prevGranted;
-      state.points += delta;
+      state.points += effective - prevGranted;
       state.periodGrantedByKey[key] = effective;
       if (toastMsg) showToast(toastMsg);
     }
@@ -779,10 +833,7 @@
     function calcMonthSummary(ym) {
       const result = {};
       for (const p of PERIODS) {
-        let earned = 0;
-        let maxPossible = 0;
-        let completedCount = 0;
-        let totalCount = 0;
+        let earned = 0, maxPossible = 0, completedCount = 0, totalCount = 0;
         const [y, mo] = ym.split("-").map(Number);
         const days = new Date(y, mo, 0).getDate();
         if (p === "daily") {
@@ -801,7 +852,7 @@
               } else {
                 const v = Number((m.violationsByDate && m.violationsByDate[ds]) || 0);
                 const start = Math.max(1, Number(m.penaltyStartCount || 1));
-                dayEarned += Math.max(0, v - (start - 1)) * Math.min(0, Number(m.points || -100));
+                dayEarned += Math.max(0, v - (start - 1)) * getPenaltyPerViolation(m);
               }
             }
             earned += applyPeriodCap(p, dayEarned);
@@ -825,7 +876,7 @@
               } else {
                 const v = Number((m.violationsByPeriod && m.violationsByPeriod[pk]) || 0);
                 const start = Math.max(1, Number(m.penaltyStartCount || 1));
-                pEarned += Math.max(0, v - (start - 1)) * Math.min(0, Number(m.points || -100));
+                pEarned += Math.max(0, v - (start - 1)) * getPenaltyPerViolation(m);
               }
             }
             earned += applyPeriodCap(p, pEarned);
@@ -852,9 +903,7 @@
         changed = true;
       }
       if (prevMonth !== nowMonth) {
-        if (!state.monthlyReviewHistory.some((r) => r.month === prevMonth)) {
-          state.pendingMonthReview = prevMonth;
-        }
+        if (!state.monthlyReviewHistory.some((r) => r.month === prevMonth)) state.pendingMonthReview = prevMonth;
         state.lastSeenMonth = nowMonth;
         changed = true;
       }
@@ -955,6 +1004,8 @@
       const canManualMove = state.ui.missionSort === "manual";
       const pKeyLabel = periodKey(period, dateStr).split(":")[1];
       const capLabel = cfg.capEnabled ? `上限 ${cfg.cap} PT` : "上限なし";
+      const prevStepLabel = period === "weekly" ? "前週" : period === "monthly" ? "前月" : "前周期";
+      const nextStepLabel = period === "weekly" ? "次週" : period === "monthly" ? "次月" : "次周期";
 
       main.innerHTML = `
         <div class="card" id="swipeZone">
@@ -967,20 +1018,24 @@
           </div>
           <div class="row">
             <div>
-              <div style="font-size:12px;color:var(--muted)">${PERIOD_LABELS[period]}実績（${escapeHtml(pKeyLabel)}・${capLabel}${cfg.enabled ? "" : "・ボーナスOFF"}）</div>
-              <div style="font-size:24px;font-weight:800">${net} PT${cfg.capEnabled && rawNet > cfg.cap ? ` <span style="font-size:12px;color:var(--muted)">(累計 ${rawNet} PT)</span>` : ""}</div>
+              <div style="font-size:11px;color:var(--muted)">${PERIOD_LABELS[period]}実績（${escapeHtml(pKeyLabel)}・${capLabel}${cfg.enabled ? "" : "・ボーナスOFF"}）</div>
+              <div style="font-size:22px;font-weight:800">${net} PT${cfg.capEnabled && rawNet > cfg.cap ? ` <span style="font-size:11px;color:var(--muted)">(累計 ${rawNet} PT)</span>` : ""}</div>
             </div>
             <div style="text-align:right">
-              <div class="badge gold">${!cfg.enabled ? "ボーナス無効" : claimed ? `ボーナス受取済 +${cfg.bonus}` : `あと ${Math.max(0, cfg.threshold - net)} PT`}</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:4px">基準 ${cfg.threshold} PT / +${cfg.bonus} PT</div>
+              <div class="badge gold">${!cfg.enabled ? "ボーナス無効" : claimed ? `受取済 +${cfg.bonus}` : `あと ${Math.max(0, cfg.threshold - net)} PT`}</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:3px">基準 ${cfg.threshold} PT / +${cfg.bonus} PT</div>
             </div>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-          <div class="row" style="margin-top:8px">
-            <input class="date-input" type="date" id="missionDateInput" value="${dateStr}" />
-            <div style="display:flex;gap:6px">
-              <button class="btn" id="reviewPreviewBtn" type="button">月次振り返り</button>
-              <button class="btn" id="bonusModalBtn" type="button">上限・ボーナス</button>
+          <div class="row" style="margin-top:6px">
+            <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
+              ${period !== "daily" ? `<button class="btn sm" id="stepBackBtn" type="button">‹ ${prevStepLabel}</button>` : ""}
+              <input class="date-input" type="date" id="missionDateInput" value="${dateStr}" />
+              ${period !== "daily" ? `<button class="btn sm" id="stepFwdBtn" type="button">${nextStepLabel} ›</button>` : ""}
+            </div>
+            <div style="display:flex;gap:5px">
+              <button class="btn sm" id="reviewPreviewBtn" type="button">月次振り返り</button>
+              <button class="btn sm" id="bonusModalBtn" type="button">上限・ボーナス</button>
             </div>
           </div>
         </div>
@@ -990,7 +1045,10 @@
         </div>
 
         <div class="toolbar">
-          <label class="check-row"><input id="autoSinkCheck" type="checkbox" ${state.ui.autoSinkCompleted ? "checked" : ""} />達成後自動で下へ</label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <label class="check-row"><input id="compactCheck" type="checkbox" ${state.ui.compactMissions ? "checked" : ""} />コンパクト表示</label>
+            <label class="check-row"><input id="autoSinkCheck" type="checkbox" ${state.ui.autoSinkCompleted ? "checked" : ""} />達成後自動で下へ</label>
+          </div>
           <select id="missionSortSelect">
             <option value="manual" ${state.ui.missionSort === "manual" ? "selected" : ""}>並び順: 手動</option>
             <option value="points_desc" ${state.ui.missionSort === "points_desc" ? "selected" : ""}>PT高い順</option>
@@ -1006,34 +1064,51 @@
           const target = Math.max(1, Number(m.target || 1));
           const isDone = isMissionCompletedOnDate(m, dateStr);
           const start = Math.max(1, Number(m.penaltyStartCount || 1));
+          const penPt = getPenaltyPerViolation(m);
           const schedLabel = m.period === "monthly"
-            ? (m.scheduleType === "one_time" ? `${m.specificMonth || monthStr(dateStr)}限定` : "毎月リセット")
+            ? (m.scheduleType === "one_time" ? `${m.specificMonth || monthStr(dateStr)}限定` : m.untilDate ? `${m.untilDate}まで毎月` : "毎月")
             : m.period === "weekly"
-              ? (m.scheduleType === "one_time" ? `週${m.specificWeek || weekKeyFromDate(dateStr)}限定` : "毎週リセット")
-              : (m.scheduleType === "one_time" ? `この日だけ (${m.specificDate})` : m.scheduleType === "weekly" ? `毎週 (${(m.daysOfWeek || []).map((d) => DOW_LABELS[d]).join("・") || "未指定"})` : "毎日");
+              ? (m.scheduleType === "one_time" ? `週${m.specificWeek || weekKeyFromDate(dateStr)}限定` : m.untilDate ? `${m.untilDate}まで毎週` : "毎週")
+              : (m.scheduleType === "one_time" ? `${m.specificDate}のみ` : m.scheduleType === "weekly" ? `毎週(${(m.daysOfWeek || []).map((d) => DOW_LABELS[d]).join("")})` : m.untilDate ? `${m.untilDate}まで毎日` : "毎日");
+
+          if (state.ui.compactMissions) {
+            return `
+              <div class="mission-card compact ${isForbidden ? "forbidden" : ""} ${isDone ? "completed" : ""}">
+                <div class="mission-compact-line">
+                  <div class="mission-compact-main">
+                    <span class="badge ${isForbidden ? "danger" : isDone ? "ok" : "gold"}">${isForbidden ? `${penPt}PT` : isDone ? "済" : `${count}/${target}`}</span>
+                    <span class="mission-compact-title">${escapeHtml(m.title)}</span>
+                  </div>
+                  <div class="mission-compact-actions">
+                    <button class="btn xs" data-undo-mission="${m.id}" type="button">−1</button>
+                    <button class="btn xs ${isForbidden ? "danger" : "primary"}" data-do-mission="${m.id}" type="button">${isForbidden ? `違${viol}` : "+1"}</button>
+                    ${canManualMove ? `<button class="btn xs" data-move-mission="${m.id}" data-dir="-1" type="button">▲</button><button class="btn xs" data-move-mission="${m.id}" data-dir="1" type="button">▼</button>` : ""}
+                    <button class="btn xs" data-edit-mission="${m.id}" type="button">編</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <div class="mission-card ${isForbidden ? "forbidden" : ""} ${isDone ? "completed" : ""}">
               <div class="row">
-                <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  <span class="badge ${isForbidden ? "danger" : "gold"}">${isForbidden ? `禁止 ${m.points}PT (${start}回目〜減点)` : `+${m.points}PT`}</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap">
+                  <span class="badge ${isForbidden ? "danger" : "gold"}">${isForbidden ? `禁止 ${penPt}PT (${start}回目〜)` : `+${m.points}PT`}</span>
                   ${isDone ? `<span class="badge ok">達成</span>` : ""}
                   <span class="badge">${escapeHtml(schedLabel)}</span>
-                  ${m.tag ? `<span class="badge">${escapeHtml(m.tag)}</span>` : ""}
                 </div>
                 <div style="display:flex;gap:4px">
-                  ${canManualMove ? `
-                    <button class="btn sm" data-move-mission="${m.id}" data-dir="-1" type="button">▲</button>
-                    <button class="btn sm" data-move-mission="${m.id}" data-dir="1" type="button">▼</button>
-                  ` : ""}
+                  ${canManualMove ? `<button class="btn sm" data-move-mission="${m.id}" data-dir="-1" type="button">▲</button><button class="btn sm" data-move-mission="${m.id}" data-dir="1" type="button">▼</button>` : ""}
                   <button class="btn sm" data-edit-mission="${m.id}" type="button">編集</button>
                 </div>
               </div>
-              <div style="font-size:16px;font-weight:800;margin:8px 0">${escapeHtml(m.title)}</div>
+              <div style="font-size:15px;font-weight:800;margin:6px 0">${escapeHtml(m.title)}</div>
               <div class="row">
                 <span style="font-size:12px;color:var(--muted)">${isForbidden ? `違反: ${viol}回` : `達成: ${count} / ${target}`}</span>
                 <div style="display:flex;gap:6px">
-                  <button class="btn" data-undo-mission="${m.id}" type="button">−1</button>
-                  <button class="btn ${isForbidden ? "danger" : "primary"}" data-do-mission="${m.id}" type="button">${isForbidden ? "違反 +1" : "達成 +1"}</button>
+                  <button class="btn sm" data-undo-mission="${m.id}" type="button">−1</button>
+                  <button class="btn sm ${isForbidden ? "danger" : "primary"}" data-do-mission="${m.id}" type="button">${isForbidden ? "違反 +1" : "達成 +1"}</button>
                 </div>
               </div>
             </div>
@@ -1054,9 +1129,20 @@
       document.getElementById("prevPeriodBtn").onclick = () => { state.ui.missionPeriod = PERIODS[(pIdx - 1 + PERIODS.length) % PERIODS.length]; saveState(); render(); };
       document.getElementById("nextPeriodBtn").onclick = () => { state.ui.missionPeriod = PERIODS[(pIdx + 1) % PERIODS.length]; saveState(); render(); };
       document.querySelectorAll("[data-period]").forEach((b) => { b.onclick = () => { state.ui.missionPeriod = b.dataset.period; saveState(); render(); }; });
+      const backBtn = document.getElementById("stepBackBtn");
+      const fwdBtn = document.getElementById("stepFwdBtn");
+      if (backBtn) backBtn.onclick = () => {
+        state.ui.missionDate = period === "weekly" ? shiftDateByDays(dateStr, -7) : shiftDateByMonths(dateStr, -1);
+        saveState(); render();
+      };
+      if (fwdBtn) fwdBtn.onclick = () => {
+        state.ui.missionDate = period === "weekly" ? shiftDateByDays(dateStr, 7) : shiftDateByMonths(dateStr, 1);
+        saveState(); render();
+      };
       document.getElementById("missionDateInput").onchange = (e) => { state.ui.missionDate = e.target.value || todayStr(); saveState(); render(); };
       document.getElementById("reviewPreviewBtn").onclick = () => openMonthReviewModal(prevMonthStr(monthStr(dateStr)), true);
       document.getElementById("bonusModalBtn").onclick = openBonusModal;
+      document.getElementById("compactCheck").onchange = (e) => { state.ui.compactMissions = !!e.target.checked; saveState(); render(); };
       document.getElementById("autoSinkCheck").onchange = (e) => { state.ui.autoSinkCompleted = !!e.target.checked; saveState(); render(); };
       document.getElementById("missionSortSelect").onchange = (e) => { state.ui.missionSort = e.target.value; saveState(); render(); };
       document.querySelectorAll("[data-tag]").forEach((b) => { b.onclick = () => { state.ui.missionTag = b.dataset.tag; saveState(); render(); }; });
@@ -1075,7 +1161,8 @@
             const nextV = getMissionViolation(m, dateStr) + 1;
             setMissionViolation(m, dateStr, nextV);
             const start = Math.max(1, Number(m.penaltyStartCount || 1));
-            toast = nextV >= start ? `違反${nextV}回目：${Math.min(0, Number(m.points || -100))} PT` : `警告（${nextV}/${start - 1}回目セーフ）`;
+            const pen = getPenaltyPerViolation(m);
+            toast = nextV >= start ? `違反${nextV}回目：${pen} PT` : `警告（${nextV}/${start - 1}回目セーフ）`;
           } else {
             const wasDone = isMissionCompletedOnDate(m, dateStr);
             setMissionCount(m, dateStr, getMissionCount(m, dateStr) + 1);
@@ -1354,66 +1441,153 @@
       setTimeout(resetViewportZoom, 60);
     }
 
-    function renderScheduleOptionsForPeriod(period, selectedType) {
-      if (period === "monthly") return `<option value="monthly" ${selectedType === "monthly" ? "selected" : ""}>毎月リセット</option><option value="one_time" ${selectedType === "one_time" ? "selected" : ""}>この月だけ</option>`;
-      if (period === "weekly") return `<option value="weekly" ${selectedType === "weekly" ? "selected" : ""}>毎週リセット</option><option value="one_time" ${selectedType === "one_time" ? "selected" : ""}>この週だけ</option>`;
-      return `<option value="daily" ${selectedType === "daily" ? "selected" : ""}>毎日一括</option><option value="weekly" ${selectedType === "weekly" ? "selected" : ""}>毎週（曜日）</option><option value="one_time" ${selectedType === "one_time" ? "selected" : ""}>この日だけ</option>`;
+    function renderPeriodFieldsHtml(period, m, selectedDays) {
+      if (period === "weekly") {
+        return `
+          <div class="modal-grid-2">
+            <div class="field"><label>登録方法</label>
+              <select id="mSched">
+                <option value="weekly" ${m.scheduleType === "weekly" ? "selected" : ""}>毎週リセット</option>
+                <option value="one_time" ${m.scheduleType === "one_time" ? "selected" : ""}>この週だけ</option>
+              </select>
+            </div>
+            <div class="field"><label>指定日まで毎週追加</label><input id="mUntil" type="date" value="${escapeHtml(m.untilDate || "")}" /></div>
+          </div>
+          <div class="field"><label>対象曜日（空なら週全体）</label>
+            <div class="dow-grid">${DOW_LABELS.map((lbl, idx) => `<button type="button" class="dow-btn ${selectedDays.has(idx) ? "active" : ""}" data-dow="${idx}">${lbl}</button>`).join("")}</div>
+          </div>
+          <input id="mDate" type="hidden" value="${escapeHtml(m.specificDate || todayStr())}" />
+          <input id="mMonth" type="hidden" value="${escapeHtml(m.specificMonth || monthStr(todayStr()))}" />
+        `;
+      }
+      if (period === "monthly") {
+        return `
+          <div class="modal-grid-2">
+            <div class="field"><label>登録方法</label>
+              <select id="mSched">
+                <option value="monthly" ${m.scheduleType === "monthly" ? "selected" : ""}>毎月リセット</option>
+                <option value="one_time" ${m.scheduleType === "one_time" ? "selected" : ""}>この月だけ</option>
+              </select>
+            </div>
+            <div class="field"><label>指定月</label><input id="mMonth" type="month" value="${escapeHtml(m.specificMonth || monthStr(todayStr()))}" /></div>
+          </div>
+          <div class="field"><label>指定日まで毎月追加</label><input id="mUntil" type="date" value="${escapeHtml(m.untilDate || "")}" /></div>
+          <input id="mDate" type="hidden" value="${escapeHtml(m.specificDate || todayStr())}" />
+        `;
+      }
+      return `
+        <div class="modal-grid-2">
+          <div class="field"><label>登録方法</label>
+            <select id="mSched">
+              <option value="daily" ${m.scheduleType === "daily" ? "selected" : ""}>毎日一括</option>
+              <option value="weekly" ${m.scheduleType === "weekly" ? "selected" : ""}>毎週（曜日）</option>
+              <option value="one_time" ${m.scheduleType === "one_time" ? "selected" : ""}>この日だけ</option>
+            </select>
+          </div>
+          <div class="field"><label>指定日まで毎日追加</label><input id="mUntil" type="date" value="${escapeHtml(m.untilDate || "")}" /></div>
+        </div>
+        <div class="modal-grid-2">
+          <div class="field"><label>曜日指定</label>
+            <div class="dow-grid">${DOW_LABELS.map((lbl, idx) => `<button type="button" class="dow-btn ${selectedDays.has(idx) ? "active" : ""}" data-dow="${idx}">${lbl}</button>`).join("")}</div>
+          </div>
+          <div class="field"><label>指定日</label><input id="mDate" type="date" value="${escapeHtml(m.specificDate || todayStr())}" /></div>
+        </div>
+        <input id="mMonth" type="hidden" value="${escapeHtml(m.specificMonth || monthStr(todayStr()))}" />
+      `;
+    }
+
+    function bindDowButtons() {
+      document.querySelectorAll("[data-dow]").forEach((b) => {
+        b.onclick = () => { b.classList.toggle("active"); };
+      });
     }
 
     function openMissionModal(existing = null) {
       const t = state.ui.missionDate || todayStr();
+      const initialPeriod = existing ? existing.period : state.ui.missionPeriod;
       const m = existing || {
-        id: "m_" + Date.now(), title: "", period: state.ui.missionPeriod, type: "normal",
-        points: 100, penaltyStartCount: 3, target: 1, tag: "",
-        scheduleType: state.ui.missionPeriod === "daily" ? "daily" : state.ui.missionPeriod === "weekly" ? "weekly" : "monthly",
-        daysOfWeek: [], specificDate: t, specificWeek: weekKeyFromDate(t), specificMonth: monthStr(t),
+        id: "m_" + Date.now(), title: "", period: initialPeriod, type: "normal",
+        points: 100, penaltyPoints: -100, penaltyStartCount: 3, target: 1, tag: "",
+        scheduleType: initialPeriod === "daily" ? "daily" : initialPeriod === "weekly" ? "weekly" : "monthly",
+        daysOfWeek: [], specificDate: t, specificWeek: weekKeyFromDate(t), specificMonth: monthStr(t), untilDate: "",
         countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {}
       };
       const selectedDays = new Set(m.daysOfWeek || []);
-      openModal(`
-        <div class="row" style="margin-bottom:8px">
-          <strong style="font-size:15px">${existing ? "ミッション編集" : "ミッション追加"}</strong>
-          <div style="display:flex;gap:6px">
-            ${existing ? `<button class="btn danger" id="mDel" type="button">削除</button>` : ""}
-            <button class="btn" id="mCancel" type="button">閉じる</button>
-            <button class="btn gold" id="mSave" type="button">保存</button>
+
+      function renderBody(period) {
+        const isForbidden = m.type === "forbidden";
+        openModal(`
+          <div class="row" style="margin-bottom:8px">
+            <strong style="font-size:15px">${PERIOD_LABELS[period]}設定（${existing ? "編集" : "追加"}）</strong>
+            <div style="display:flex;gap:6px">
+              ${existing ? `<button class="btn danger" id="mDel" type="button">削除</button>` : ""}
+              <button class="btn" id="mCancel" type="button">閉じる</button>
+              <button class="btn gold" id="mSave" type="button">保存</button>
+            </div>
           </div>
-        </div>
-        <div class="field"><label>タイトル</label><input id="mTitle" value="${escapeHtml(m.title)}" placeholder="例: 水を2L飲む" /></div>
-        <div class="modal-grid-2">
-          <div class="field"><label>種別</label><select id="mType"><option value="normal" ${m.type === "normal" ? "selected" : ""}>通常ミッション</option><option value="forbidden" ${m.type === "forbidden" ? "selected" : ""}>禁止項目</option></select></div>
-          <div class="field"><label>周期</label><select id="mPeriod"><option value="daily" ${m.period === "daily" ? "selected" : ""}>デイリー</option><option value="weekly" ${m.period === "weekly" ? "selected" : ""}>ウィークリー</option><option value="monthly" ${m.period === "monthly" ? "selected" : ""}>マンスリー</option></select></div>
-          <div class="field"><label>ポイント</label><input id="mPoints" type="number" value="${m.points}" /></div>
-          <div class="field"><label>目標回数 / 減点開始回数</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"><input id="mTarget" type="number" min="1" value="${m.target || 1}" /><input id="mPenaltyStart" type="number" min="1" value="${m.penaltyStartCount || 1}" /></div></div>
-          <div class="field"><label>リセット・登録方法</label><select id="mSched">${renderScheduleOptionsForPeriod(m.period, m.scheduleType)}</select></div>
-          <div class="field"><label>タグ</label><input id="mTag" value="${escapeHtml(m.tag || "")}" placeholder="#ボディメイク" /></div>
-        </div>
-        <div class="modal-grid-2">
-          <div class="field"><label>曜日指定（任意）</label><div class="dow-grid">${DOW_LABELS.map((lbl, idx) => `<button type="button" class="dow-btn ${selectedDays.has(idx) ? "active" : ""}" data-dow="${idx}">${lbl}</button>`).join("")}</div></div>
-          <div class="field"><label>指定日 / 指定月</label><input id="mDate" type="date" value="${m.specificDate || t}" style="margin-bottom:4px" /><input id="mMonth" type="month" value="${m.specificMonth || monthStr(t)}" /></div>
-        </div>
-      `, true);
-      document.getElementById("mPeriod").onchange = (e) => { const p = e.target.value; document.getElementById("mSched").innerHTML = renderScheduleOptionsForPeriod(p, p === "daily" ? "daily" : p === "weekly" ? "weekly" : "monthly"); };
-      document.querySelectorAll("[data-dow]").forEach((b) => { b.onclick = () => { const idx = Number(b.dataset.dow); if (selectedDays.has(idx)) selectedDays.delete(idx); else selectedDays.add(idx); b.classList.toggle("active"); }; });
-      document.getElementById("mCancel").onclick = closeModal;
-      if (existing) { document.getElementById("mDel").onclick = () => { state.missions = state.missions.filter((x) => x.id !== m.id); saveState(); closeModal(); render(); showToast("削除しました"); }; }
-      document.getElementById("mSave").onclick = () => {
-        m.title = document.getElementById("mTitle").value.trim() || "無題ミッション";
-        m.type = document.getElementById("mType").value;
-        m.points = Number(document.getElementById("mPoints").value || 0);
-        m.target = Math.max(1, Number(document.getElementById("mTarget").value || 1));
-        m.penaltyStartCount = Math.max(1, Number(document.getElementById("mPenaltyStart").value || 1));
-        m.period = document.getElementById("mPeriod").value;
-        m.scheduleType = document.getElementById("mSched").value;
-        m.daysOfWeek = [...selectedDays];
-        m.specificDate = document.getElementById("mDate").value || todayStr();
-        m.specificWeek = weekKeyFromDate(m.specificDate);
-        m.specificMonth = document.getElementById("mMonth").value || monthStr(m.specificDate);
-        m.tag = document.getElementById("mTag").value.trim();
-        if (!existing) state.missions.push(m);
-        recordCompletionOrder(m.id, m.period, state.ui.missionDate, isMissionCompletedOnDate(m, state.ui.missionDate));
-        saveState(); closeModal(); render(); showToast("保存しました");
-      };
+          <div class="field"><label>タイトル</label><input id="mTitle" value="${escapeHtml(m.title)}" placeholder="例: 水を2L飲む" /></div>
+          <div class="modal-grid-2">
+            <div class="field"><label>種別</label>
+              <select id="mType">
+                <option value="normal" ${m.type === "normal" ? "selected" : ""}>通常ミッション</option>
+                <option value="forbidden" ${m.type === "forbidden" ? "selected" : ""}>禁止項目</option>
+              </select>
+            </div>
+            <div class="field"><label>目標回数</label><input id="mTarget" type="number" min="1" value="${m.target || 1}" /></div>
+          </div>
+          <div class="modal-grid-2" id="normalPtsRow" style="${isForbidden ? "display:none" : ""}">
+            <div class="field"><label>達成ポイント</label><input id="mPoints" type="number" value="${m.points ?? 100}" /></div>
+          </div>
+          <div class="modal-grid-2" id="forbiddenPtsRow" style="${isForbidden ? "" : "display:none"}">
+            <div class="field"><label>違反時の減点PT（例: -100）</label><input id="mPenaltyPoints" type="number" value="${getPenaltyPerViolation(m)}" /></div>
+            <div class="field"><label>減点開始回数（例: 3）</label><input id="mPenaltyStart" type="number" min="1" value="${m.penaltyStartCount || 1}" /></div>
+          </div>
+          <div id="periodSpecificFields">${renderPeriodFieldsHtml(period, m, selectedDays)}</div>
+        `, true);
+
+        bindDowButtons();
+        document.getElementById("mType").onchange = (e) => {
+          m.type = e.target.value;
+          m.title = document.getElementById("mTitle").value;
+          m.target = Math.max(1, Number(document.getElementById("mTarget").value || 1));
+          const f = m.type === "forbidden";
+          document.getElementById("normalPtsRow").style.display = f ? "none" : "";
+          document.getElementById("forbiddenPtsRow").style.display = f ? "" : "none";
+        };
+        document.getElementById("mCancel").onclick = closeModal;
+        if (existing) {
+          document.getElementById("mDel").onclick = () => {
+            state.missions = state.missions.filter((x) => x.id !== m.id);
+            saveState(); closeModal(); render(); showToast("削除しました");
+          };
+        }
+        document.getElementById("mSave").onclick = () => {
+          const dows = [...document.querySelectorAll("[data-dow].active")].map((b) => Number(b.dataset.dow));
+          m.title = document.getElementById("mTitle").value.trim() || "無題ミッション";
+          m.type = document.getElementById("mType").value;
+          m.period = period;
+          m.target = Math.max(1, Number(document.getElementById("mTarget").value || 1));
+          if (m.type === "forbidden") {
+            const pen = -Math.abs(Number(document.getElementById("mPenaltyPoints").value || 100));
+            m.penaltyPoints = pen;
+            m.points = pen;
+            m.penaltyStartCount = Math.max(1, Number(document.getElementById("mPenaltyStart").value || 1));
+          } else {
+            m.points = Number(document.getElementById("mPoints").value || 0);
+          }
+          m.scheduleType = document.getElementById("mSched").value;
+          m.daysOfWeek = dows;
+          m.specificDate = document.getElementById("mDate").value || todayStr();
+          m.specificWeek = weekKeyFromDate(m.specificDate);
+          m.specificMonth = document.getElementById("mMonth").value || monthStr(m.specificDate);
+          m.untilDate = document.getElementById("mUntil").value || "";
+          if (!existing) state.missions.push(m);
+          recordCompletionOrder(m.id, m.period, state.ui.missionDate, isMissionCompletedOnDate(m, state.ui.missionDate));
+          saveState(); closeModal(); render(); showToast("保存しました");
+        };
+      }
+
+      renderBody(initialPeriod);
     }
 
     function openGoalModal(existing = null) {
