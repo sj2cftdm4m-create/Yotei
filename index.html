@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261229_ui" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_file_backup" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_file_backup" />
   <style>
     :root {
       --bg: #090d1a;
@@ -173,6 +173,10 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
     .btn.primary { background: var(--accent); color: #061220; border-color: var(--accent); }
     .btn.gold { background: var(--gold); color: #090d1a; border-color: var(--gold); }
@@ -341,7 +345,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261229_ui"
+        src="./IMG_9932.png?v=20261231_file_backup"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -402,6 +406,7 @@
       const t = todayStr();
       return {
         points: 0,
+        lastSeenDate: t,
         missions: [
           {
             id: "m1", title: "水を2L飲む", period: "daily", type: "normal", points: 100, target: 1,
@@ -479,6 +484,50 @@
       }
     }
 
+    function syncToCurrentDate(notify = false) {
+      const now = todayStr();
+      const prev = state.lastSeenDate || state.ui.missionDate || now;
+      if (prev !== now || (!state.lastSeenDate && state.ui.missionDate !== now)) {
+        state.ui.missionDate = now;
+        state.ui.calMonth = now.slice(0, 7);
+        state.ui.selectedDate = now;
+        state.ui.missionTag = "すべて";
+        state.lastSeenDate = now;
+        saveState();
+        if (notify) showToast(`日付が ${now} に更新されました`);
+        return true;
+      }
+      if (!state.lastSeenDate) {
+        state.lastSeenDate = now;
+        saveState();
+      }
+      return false;
+    }
+
+    function normalizeState(parsed) {
+      const base = defaultState();
+      return {
+        ...base,
+        ...parsed,
+        lastSeenDate: parsed.lastSeenDate || (parsed.ui && parsed.ui.missionDate) || todayStr(),
+        missions: Array.isArray(parsed.missions) ? parsed.missions : base.missions,
+        goals: Array.isArray(parsed.goals) ? parsed.goals : base.goals,
+        rewards: Array.isArray(parsed.rewards) ? parsed.rewards : base.rewards,
+        rewardHistory: Array.isArray(parsed.rewardHistory) ? parsed.rewardHistory : [],
+        todosByDate: parsed.todosByDate && typeof parsed.todosByDate === "object" ? parsed.todosByDate : base.todosByDate,
+        periodBonus: { ...base.periodBonus, ...(parsed.periodBonus || {}) },
+        bonusClaimed: { ...(parsed.bonusClaimed || {}) },
+        ui: {
+          ...base.ui,
+          ...(parsed.ui || {}),
+          activeTab: "missions",
+          missionPeriod: "daily",
+          expandedCats: {},
+          scrollY: { ...base.ui.scrollY, ...((parsed.ui && parsed.ui.scrollY) || {}) }
+        }
+      };
+    }
+
     async function loadState() {
       let raw = null;
       try { raw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
@@ -493,27 +542,9 @@
         }
       }
       if (raw) {
-        const parsed = JSON.parse(raw);
-        const base = defaultState();
-        state = {
-          ...base,
-          ...parsed,
-          goals: Array.isArray(parsed.goals) ? parsed.goals : base.goals,
-          rewards: Array.isArray(parsed.rewards) ? parsed.rewards : base.rewards,
-          rewardHistory: Array.isArray(parsed.rewardHistory) ? parsed.rewardHistory : [],
-          todosByDate: parsed.todosByDate && typeof parsed.todosByDate === "object" ? parsed.todosByDate : base.todosByDate,
-          periodBonus: { ...base.periodBonus, ...(parsed.periodBonus || {}) },
-          bonusClaimed: { ...(parsed.bonusClaimed || {}) },
-          ui: {
-            ...base.ui,
-            ...(parsed.ui || {}),
-            activeTab: "missions",
-            missionPeriod: "daily",
-            expandedCats: {},
-            scrollY: { ...base.ui.scrollY, ...((parsed.ui && parsed.ui.scrollY) || {}) }
-          }
-        };
+        state = normalizeState(JSON.parse(raw));
       }
+      syncToCurrentDate(false);
     }
 
     function periodKey(period, dateStr) {
@@ -922,7 +953,7 @@
             <strong>${sel} のやりたいこと</strong>
             <button class="btn primary" id="addTodoBtn" type="button">+ 追加</button>
           </div>
-          ${todos.length ? todos.map((t, idx) => `
+          ${todos.length ? todos.map((t) => `
             <div class="row" style="padding:8px 0;border-top:1px solid var(--line)">
               <div style="min-width:0;flex:1">
                 <span class="badge ${t.priority === "high" ? "danger" : "gold"}">${t.priority === "high" ? "高" : t.priority === "low" ? "低" : "中"}</span>
@@ -1213,21 +1244,61 @@
       };
     }
 
+    function applyImportedState(rawText) {
+      const parsed = JSON.parse(rawText);
+      state = normalizeState(parsed);
+      syncToCurrentDate(false);
+      saveState();
+      closeModal();
+      render();
+      showToast("バックアップを復元しました");
+    }
+
     function openSettingsModal() {
       openModal(`
         <h3 style="margin-top:0">設定・バックアップ</h3>
-        <div class="field"><label>JSONバックアップ</label><textarea id="backupArea" rows="5">${escapeHtml(JSON.stringify(state))}</textarea></div>
+        <div class="card" style="margin-bottom:10px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px">ファイルバックアップ</div>
+          <div class="row">
+            <button class="btn gold" id="downloadBackupBtn" type="button">JSONファイルを保存</button>
+            <label class="btn primary" for="uploadBackupInput" style="cursor:pointer">ファイルから復元</label>
+            <input id="uploadBackupInput" type="file" accept=".json,application/json" style="display:none" />
+          </div>
+        </div>
+        <div class="field"><label>JSONテキスト（コピペ用）</label><textarea id="backupArea" rows="5">${escapeHtml(JSON.stringify(state, null, 2))}</textarea></div>
         <div class="row">
-          <button class="btn primary" id="restoreBtn" type="button">JSONから復元</button>
+          <button class="btn primary" id="restoreBtn" type="button">テキストから復元</button>
           <button class="btn danger" id="resetBtn" type="button">初期化</button>
         </div>
       `);
+
+      document.getElementById("downloadBackupBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `mokuhyou-kanri-backup-${todayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("バックアップファイルを保存しました");
+      };
+
+      document.getElementById("uploadBackupInput").onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          applyImportedState(text);
+        } catch (_) {
+          showToast("ファイルの読み込みに失敗しました");
+        }
+      };
+
       document.getElementById("restoreBtn").onclick = () => {
         try {
-          state = { ...defaultState(), ...JSON.parse(document.getElementById("backupArea").value) };
-          state.ui.activeTab = "missions";
-          state.ui.missionPeriod = "daily";
-          saveState(); closeModal(); render(); showToast("復元しました");
+          applyImportedState(document.getElementById("backupArea").value);
         } catch (_) { showToast("JSONが不正です"); }
       };
       document.getElementById("resetBtn").onclick = async () => {
@@ -1252,6 +1323,16 @@
     };
     document.getElementById("openBonusBtn").onclick = openBonusModal;
     document.getElementById("openSettingsBtn").onclick = openSettingsModal;
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && syncToCurrentDate(true)) render();
+    });
+    window.addEventListener("focus", () => {
+      if (syncToCurrentDate(true)) render();
+    });
+    setInterval(() => {
+      if (syncToCurrentDate(true)) render();
+    }, 60000);
 
     (async () => {
       await loadState();
