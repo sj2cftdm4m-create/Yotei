@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="目標管理" />
   <title>目標管理</title>
-  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_ledger_v1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_ledger_v1" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./IMG_9932.png?v=20261231_dynamic_alloc" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./IMG_9932.png?v=20261231_dynamic_alloc" />
   <style>
     :root {
       --bg: #090d1a;
@@ -472,7 +472,7 @@
       <img
         id="appIconImg"
         class="brand-icon"
-        src="./IMG_9932.png?v=20261231_ledger_v1"
+        src="./IMG_9932.png?v=20261231_dynamic_alloc"
         alt="目標管理アイコン"
         onerror="this.replaceWith(createFallbackIcon())"
       />
@@ -578,8 +578,8 @@
         missions: [
           { id: "m1", title: "水を2L飲む", period: "daily", type: "normal", points: 100, difficulty: "medium", excludeAutoAlloc: false, target: 1, tag: "", scheduleType: "daily", daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "", countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {} },
           { id: "m2", title: "夜更かししない", period: "daily", type: "forbidden", points: -100, penaltyPoints: -100, penaltyStartCount: 3, difficulty: "medium", excludeAutoAlloc: false, target: 1, tag: "", scheduleType: "daily", daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "", countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {} },
-          { id: "m3", title: "週3回ジムに行く", period: "weekly", type: "normal", points: 500, difficulty: "medium", excludeAutoAlloc: false, target: 3, tag: "", scheduleType: "weekly", daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "", countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {} },
-          { id: "m4", title: "読書を3冊終わらせる", period: "monthly", type: "normal", points: 1000, difficulty: "medium", excludeAutoAlloc: false, target: 3, tag: "", scheduleType: "monthly", daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "", countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {} }
+          { id: "m3", title: "週3回ジムに行く", period: "weekly", type: "normal", points: 400, difficulty: "medium", excludeAutoAlloc: false, target: 3, tag: "", scheduleType: "weekly", daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "", countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {} },
+          { id: "m4", title: "読書を3冊終わらせる", period: "monthly", type: "normal", points: 2667, difficulty: "medium", excludeAutoAlloc: false, target: 3, tag: "", scheduleType: "monthly", daysOfWeek: [], specificDate: t, specificWeek: wk, specificMonth: ym, untilDate: "", countsByDate: {}, violationsByDate: {}, countsByPeriod: {}, violationsByPeriod: {} }
         ],
         goals: [
           { id: "g1", title: "週3回のジム習慣を定着させる", tag: "自己肯定感", mode: "percent", progress: 40, completed: false, note: "水・金・土をベースに調整" }
@@ -592,11 +592,10 @@
         rewardHistory: [],
         todosByDate: { [t]: [{ id: "t1", title: "買い物リスト確認", priority: "high", note: "", done: false }] },
         periodBonus: {
-          daily: { enabled: true, threshold: 1000, bonus: 500, capEnabled: false, cap: 1500, weights: { large: 1.5, medium: 1.0, small: 0.5 } },
-          weekly: { enabled: true, threshold: 5000, bonus: 2000, capEnabled: false, cap: 8000, weights: { large: 1.5, medium: 1.0, small: 0.5 } },
-          monthly: { enabled: true, threshold: 20000, bonus: 8000, capEnabled: false, cap: 30000, weights: { large: 1.5, medium: 1.0, small: 0.5 } }
+          daily: { enabled: true, threshold: 600, bonus: 200, capEnabled: true, cap: 1000, autoAllocEnabled: true, weights: { large: 1.5, medium: 1.0, small: 0.5 } },
+          weekly: { enabled: true, threshold: 1200, bonus: 400, capEnabled: true, cap: 2000, autoAllocEnabled: true, weights: { large: 1.5, medium: 1.0, small: 0.5 } },
+          monthly: { enabled: true, threshold: 8000, bonus: 2000, capEnabled: true, cap: 15000, autoAllocEnabled: true, weights: { large: 1.5, medium: 1.0, small: 0.5 } }
         },
-        // 確定済みPT台帳: { [periodKey]: { [missionId]: number[] } }
         ledgerByKey: {},
         periodGrantedByKey: {},
         bonusClaimed: {},
@@ -655,6 +654,7 @@
         return {
           ...base.periodBonus[p],
           ...src,
+          autoAllocEnabled: src.autoAllocEnabled !== undefined ? !!src.autoAllocEnabled : true,
           weights: { ...base.periodBonus[p].weights, ...(src.weights || {}) }
         };
       };
@@ -760,6 +760,78 @@
       state.ui.completedOrderByPeriod[key] = order;
     }
 
+    function getAllocationTarget(period) {
+      const cfg = state.periodBonus[period];
+      const threshold = Math.max(0, Number(cfg.threshold || 0));
+      if (cfg.capEnabled) return Math.min(threshold, Math.max(0, Number(cfg.cap || 0)));
+      return threshold;
+    }
+
+    // 指定した日・週・月のミッション数（目標回数×倍率）から動的に配点マップを計算
+    function computeDynamicPointsMap(period, dateStr) {
+      const cfg = state.periodBonus[period];
+      const targetTotal = getAllocationTarget(period);
+      const candidates = state.missions.filter(
+        (m) => m.period === period && m.type !== "forbidden" && !m.excludeAutoAlloc && isMissionScheduled(m, dateStr)
+      );
+      const map = {};
+      if (!candidates.length) return map;
+
+      const weights = cfg.weights || { large: 1.5, medium: 1.0, small: 0.5 };
+      const weightOf = (m) => {
+        const mult = m.difficulty === "large" ? Number(weights.large ?? 1.5)
+          : m.difficulty === "small" ? Number(weights.small ?? 0.5)
+          : Number(weights.medium ?? 1.0);
+        return Math.max(1, Number(m.target || 1)) * Math.max(0, mult);
+      };
+      const weightSum = candidates.reduce((acc, m) => acc + weightOf(m), 0);
+      if (weightSum <= 0) return map;
+
+      let allocatedSum = 0;
+      for (let i = 0; i < candidates.length; i++) {
+        const m = candidates[i];
+        const tCount = Math.max(1, Number(m.target || 1));
+        if (i === candidates.length - 1) {
+          const rem = targetTotal - allocatedSum;
+          map[m.id] = Math.round(rem / tCount);
+        } else {
+          const share = Math.round((targetTotal * weightOf(m)) / weightSum);
+          const perUnit = Math.round(share / tCount);
+          map[m.id] = perUnit;
+          allocatedSum += perUnit * tCount;
+        }
+      }
+      return map;
+    }
+
+    // その日・週・月におけるミッション1回あたりのポイントを取得
+    function getMissionPoints(m, dateStr, precomputedMap = null) {
+      if (m.type === "forbidden") return getPenaltyPerViolation(m);
+      const cfg = state.periodBonus[m.period];
+      if (cfg && cfg.autoAllocEnabled && !m.excludeAutoAlloc) {
+        const map = precomputedMap || computeDynamicPointsMap(m.period, dateStr);
+        if (Object.prototype.hasOwnProperty.call(map, m.id)) return Number(map[m.id] || 0);
+      }
+      return Number(m.points || 0);
+    }
+
+    function autoAllocatePoints(period, dateStr) {
+      const targetTotal = getAllocationTarget(period);
+      const map = computeDynamicPointsMap(period, dateStr);
+      const ids = Object.keys(map);
+      if (!ids.length) {
+        showToast("自動配分できる対象ミッションがありません");
+        return false;
+      }
+      for (const m of state.missions) {
+        if (Object.prototype.hasOwnProperty.call(map, m.id)) m.points = map[m.id];
+      }
+      recalculateBonuses(dateStr);
+      saveState();
+      showToast(`${PERIOD_LABELS[period]}を ${targetTotal} PT 基準で配分しました（過去PTは維持）`);
+      return true;
+    }
+
     function getLedgerEntry(period, dateStr, missionId) {
       const key = periodKey(period, dateStr);
       state.ledgerByKey[key] = state.ledgerByKey[key] || {};
@@ -805,57 +877,6 @@
       return applyPeriodCap(period, calcLedgerRawPeriodPoints(period, dateStr));
     }
 
-    function getAllocationTarget(period) {
-      const cfg = state.periodBonus[period];
-      const threshold = Math.max(0, Number(cfg.threshold || 0));
-      if (cfg.capEnabled) return Math.min(threshold, Math.max(0, Number(cfg.cap || 0)));
-      return threshold;
-    }
-
-    function autoAllocatePoints(period, dateStr) {
-      const cfg = state.periodBonus[period];
-      const targetTotal = getAllocationTarget(period);
-      const candidates = state.missions.filter(
-        (m) => m.period === period && m.type !== "forbidden" && !m.excludeAutoAlloc && isMissionScheduled(m, dateStr)
-      );
-      if (!candidates.length) {
-        showToast("自動配分できる対象ミッションがありません");
-        return false;
-      }
-      const weights = cfg.weights || { large: 1.5, medium: 1.0, small: 0.5 };
-      const weightOf = (m) => {
-        const mult = m.difficulty === "large" ? Number(weights.large ?? 1.5)
-          : m.difficulty === "small" ? Number(weights.small ?? 0.5)
-          : Number(weights.medium ?? 1.0);
-        return Math.max(1, Number(m.target || 1)) * Math.max(0, mult);
-      };
-      const weightSum = candidates.reduce((acc, m) => acc + weightOf(m), 0);
-      if (weightSum <= 0) {
-        showToast("倍率の合計が0のため配分できません");
-        return false;
-      }
-
-      let allocatedSum = 0;
-      for (let i = 0; i < candidates.length; i++) {
-        const m = candidates[i];
-        const tCount = Math.max(1, Number(m.target || 1));
-        if (i === candidates.length - 1) {
-          const rem = targetTotal - allocatedSum;
-          m.points = Math.round(rem / tCount);
-        } else {
-          const share = Math.round((targetTotal * weightOf(m)) / weightSum);
-          const perUnit = Math.round(share / tCount);
-          m.points = perUnit;
-          allocatedSum += perUnit * tCount;
-        }
-      }
-      // 過去の確定済みPT（ledgerByKey）は動かさず、配点だけを書き換える
-      recalculateBonuses(dateStr);
-      saveState();
-      showToast(`${PERIOD_LABELS[period]}を ${targetTotal} PT 基準で自動配分しました（過去PTは維持）`);
-      return true;
-    }
-
     function calcMonthSummary(ym) {
       const result = {};
       for (const p of PERIODS) {
@@ -865,12 +886,13 @@
         if (p === "daily") {
           for (let day = 1; day <= days; day++) {
             const ds = `${ym}-${String(day).padStart(2, "0")}`;
+            const pMap = computeDynamicPointsMap(p, ds);
             earned += calcPeriodNetPoints(p, ds);
             for (const m of state.missions) {
               if (m.period !== p || !isMissionScheduled(m, ds) || m.type === "forbidden") continue;
               totalCount += 1;
               const target = Math.max(1, Number(m.target || 1));
-              maxPossible += target * Number(m.points || 0);
+              maxPossible += target * getMissionPoints(m, ds, pMap);
               if (getMissionCount(m, ds) >= target) completedCount += 1;
             }
           }
@@ -879,12 +901,13 @@
           for (let day = 1; day <= days; day++) keys.add(periodKey(p, `${ym}-${String(day).padStart(2, "0")}`));
           for (const pk of keys) {
             const refDate = p === "weekly" ? pk.split(":")[1] : `${pk.split(":")[1]}-01`;
+            const pMap = computeDynamicPointsMap(p, refDate);
             earned += calcPeriodNetPoints(p, refDate);
             for (const m of state.missions) {
               if (m.period !== p || !isMissionScheduled(m, refDate) || m.type === "forbidden") continue;
               totalCount += 1;
               const target = Math.max(1, Number(m.target || 1));
-              maxPossible += target * Number(m.points || 0);
+              maxPossible += target * getMissionPoints(m, refDate, pMap);
               if (getMissionCount(m, refDate) >= target) completedCount += 1;
             }
           }
@@ -1000,6 +1023,7 @@
       const claimed = !!state.bonusClaimed[periodKey(period, dateStr)];
       const pct = cfg.enabled && cfg.threshold > 0 ? Math.min(100, Math.max(0, Math.round((net / cfg.threshold) * 100))) : 0;
       const reorderMode = !!state.ui.reorderMode;
+      const dynMap = computeDynamicPointsMap(period, dateStr);
 
       const tags = ["すべて", "⛔ 禁止項目", ...new Set(state.missions.map((m) => m.tag).filter(Boolean))];
       let filtered = state.missions.filter((m) => {
@@ -1010,8 +1034,8 @@
       });
 
       if (!reorderMode) {
-        if (state.ui.missionSort === "points_desc") filtered = [...filtered].sort((a, b) => (b.points || 0) - (a.points || 0));
-        else if (state.ui.missionSort === "points_asc") filtered = [...filtered].sort((a, b) => (a.points || 0) - (b.points || 0));
+        if (state.ui.missionSort === "points_desc") filtered = [...filtered].sort((a, b) => getMissionPoints(b, dateStr, dynMap) - getMissionPoints(a, dateStr, dynMap));
+        else if (state.ui.missionSort === "points_asc") filtered = [...filtered].sort((a, b) => getMissionPoints(a, dateStr, dynMap) - getMissionPoints(b, dateStr, dynMap));
         else if (state.ui.missionSort === "title") filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, "ja"));
         if (state.ui.autoSinkCompleted) {
           const doneOrder = state.ui.completedOrderByPeriod[periodKey(period, dateStr)] || [];
@@ -1041,7 +1065,7 @@
           </div>
           <div class="row">
             <div>
-              <div style="font-size:11px;color:var(--muted)">${PERIOD_LABELS[period]}実績（${escapeHtml(pKeyLabel)}・${capLabel}${cfg.enabled ? "" : "・ボーナスOFF"}）</div>
+              <div style="font-size:11px;color:var(--muted)">${PERIOD_LABELS[period]}実績（${escapeHtml(pKeyLabel)}・${capLabel}${cfg.autoAllocEnabled ? "・自動配分ON" : ""}）</div>
               <div style="font-size:22px;font-weight:800">${net} PT${cfg.capEnabled && rawNet > cfg.cap ? ` <span style="font-size:11px;color:var(--muted)">(累計 ${rawNet} PT)</span>` : ""}</div>
             </div>
             <div style="text-align:right">
@@ -1084,8 +1108,8 @@
           ${filtered.length ? filtered.map((m) => {
             const isForbidden = m.type === "forbidden", count = getMissionCount(m, dateStr), viol = getMissionViolation(m, dateStr);
             const target = Math.max(1, Number(m.target || 1)), isDone = isMissionCompletedOnDate(m, dateStr);
-            const start = Math.max(1, Number(m.penaltyStartCount || 1)), penPt = getPenaltyPerViolation(m);
-            const ptLabel = isForbidden ? `${penPt}PT` : `+${m.points}PT`;
+            const start = Math.max(1, Number(m.penaltyStartCount || 1)), unitPt = getMissionPoints(m, dateStr, dynMap);
+            const ptLabel = isForbidden ? `${unitPt}PT` : `+${unitPt}PT`;
             const schedLabel = m.period === "monthly" ? (m.scheduleType === "one_time" ? `${m.specificMonth || monthStr(dateStr)}限定` : m.untilDate ? `${m.untilDate}まで毎月` : "毎月")
               : m.period === "weekly" ? (m.scheduleType === "one_time" ? `週${m.specificWeek || weekKeyFromDate(dateStr)}限定` : m.untilDate ? `${m.untilDate}まで毎週` : "毎週")
               : (m.scheduleType === "one_time" ? `${m.specificDate}のみ` : m.scheduleType === "weekly" ? `毎週(${(m.daysOfWeek || []).map((d) => DOW_LABELS[d]).join("")})` : m.untilDate ? `${m.untilDate}まで毎日` : "毎日");
@@ -1117,7 +1141,7 @@
                 <div class="row">
                   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                     ${reorderMode ? `<span class="drag-handle" data-drag-handle="1" title="ドラッグで移動">☰</span>` : ""}
-                    <span class="badge ${isForbidden ? "danger" : "gold"}">${isForbidden ? `禁止 ${penPt}PT (${start}回目〜)` : `+${m.points}PT`}</span>
+                    <span class="badge ${isForbidden ? "danger" : "gold"}">${isForbidden ? `禁止 ${unitPt}PT (${start}回目〜)` : `+${unitPt}PT`}</span>
                     ${isDone ? `<span class="badge ok">達成</span>` : ""}
                     ${m.excludeAutoAlloc && !isForbidden ? `<span class="badge">配分対象外</span>` : ""}
                     <span class="badge">${escapeHtml(schedLabel)}</span>
@@ -1182,7 +1206,7 @@
             toast = nextV >= start ? `違反${nextV}回目：${deltaPt} PT` : `警告（${nextV}/${start - 1}回目セーフ）`;
           } else {
             const wasDone = isMissionCompletedOnDate(m, dateStr); setMissionCount(m, dateStr, getMissionCount(m, dateStr) + 1);
-            const deltaPt = Number(m.points || 0);
+            const deltaPt = getMissionPoints(m, dateStr, dynMap);
             appendLedgerPoints(m.period, dateStr, m.id, deltaPt);
             const nowDone = isMissionCompletedOnDate(m, dateStr); if (nowDone) recordCompletionOrder(m.id, m.period, dateStr, true);
             toast = !wasDone && nowDone ? `達成！+${deltaPt} PT` : `+${deltaPt} PT`;
@@ -1200,7 +1224,7 @@
           } else {
             const c = getMissionCount(m, dateStr); if (c <= 0) return;
             setMissionCount(m, dateStr, c - 1);
-            popLedgerPoints(m.period, dateStr, m.id, Number(m.points || 0));
+            popLedgerPoints(m.period, dateStr, m.id, getMissionPoints(m, dateStr, dynMap));
             if (!isMissionCompletedOnDate(m, dateStr)) recordCompletionOrder(m.id, m.period, dateStr, false);
           }
           recalculateBonuses(dateStr); saveState(); render(); showToast("−1 反映しました");
@@ -1215,23 +1239,28 @@
       openModal(`
         <h3 style="margin-top:0">${PERIOD_LABELS[period]} 配分設定</h3>
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
-          今回の基準: <strong>${targetTotal} PT</strong>（過去の確定PTは変動しません）
+          現在の基準: <strong>${targetTotal} PT</strong>（過去の確定PTは変動しません）
         </div>
         <div class="card" style="margin-bottom:10px">
+          <label class="check-row" style="margin-bottom:10px">
+            <input id="autoAllocEn" type="checkbox" ${cfg.autoAllocEnabled ? "checked" : ""} />
+            日/週/月ごとに目標回数で自動配分する
+          </label>
           <div style="font-size:12px;font-weight:700;margin-bottom:6px">大変度ごとの倍率調整</div>
           <div class="modal-grid-3">
             <div class="field"><label>大 倍率</label><input id="wLarge" type="number" step="0.1" min="0" value="${w.large ?? 1.5}" /></div>
             <div class="field"><label>中 倍率</label><input id="wMedium" type="number" step="0.1" min="0" value="${w.medium ?? 1.0}" /></div>
             <div class="field"><label>小 倍率</label><input id="wSmall" type="number" step="0.1" min="0" value="${w.small ?? 0.5}" /></div>
           </div>
-          <button class="btn sm" id="saveWeightsBtn" type="button">倍率だけ保存</button>
+          <button class="btn sm" id="saveWeightsBtn" type="button">設定を保存</button>
         </div>
         <div class="row">
           <button class="btn" id="allocCancel" type="button">閉じる</button>
-          <button class="btn gold" id="runAllocBtn" type="button">⚖ 自動配分を実行</button>
+          <button class="btn gold" id="runAllocBtn" type="button">⚖ 今の表示分を手動反映</button>
         </div>
       `, true);
       const saveWeights = () => {
+        cfg.autoAllocEnabled = !!document.getElementById("autoAllocEn").checked;
         cfg.weights = {
           large: Math.max(0, Number(document.getElementById("wLarge").value ?? 1.5)),
           medium: Math.max(0, Number(document.getElementById("wMedium").value ?? 1.0)),
@@ -1240,7 +1269,7 @@
         saveState();
       };
       document.getElementById("allocCancel").onclick = closeModal;
-      document.getElementById("saveWeightsBtn").onclick = () => { saveWeights(); showToast("倍率を保存しました"); };
+      document.getElementById("saveWeightsBtn").onclick = () => { saveWeights(); closeModal(); render(); showToast("配分設定を保存しました"); };
       document.getElementById("runAllocBtn").onclick = () => {
         saveWeights();
         if (autoAllocatePoints(period, dateStr)) { closeModal(); render(); }
@@ -1381,7 +1410,7 @@
           <div class="field"><label>目標回数</label><input id="mTarget" type="number" min="1" value="${m.target || 1}" /></div>
         </div>
         <div class="modal-grid-2" id="normalPtsRow" style="${isForbidden ? "display:none" : ""}">
-          <div class="field"><label>達成ポイント（手動調整）</label><input id="mPoints" type="number" value="${m.points ?? 100}" /></div>
+          <div class="field"><label>達成ポイント（対象外時のみ手動）</label><input id="mPoints" type="number" value="${m.points ?? 100}" /></div>
           <div class="field" style="display:flex;align-items:flex-end;padding-bottom:6px"><label class="check-row"><input id="mExcludeAlloc" type="checkbox" ${m.excludeAutoAlloc ? "checked" : ""} />自動配分の対象外にする</label></div>
         </div>
         <div class="modal-grid-2" id="forbiddenPtsRow" style="${isForbidden ? "" : "display:none"}">
